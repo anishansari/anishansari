@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web Technology · Unit 1 · Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Control-room skin (matches the IoT deck). Same class names as before; units add their own rules after this. ===== */
+:root{--bg:#0b1024;--bg2:#10173a;--pan:rgba(16,23,52,.84);--pan2:rgba(30,41,86,.62);--line:#2b3768;--ink:#eef1ff;--mut:#a6afd8;
+--b:#5ce1e6;--g:#5be39b;--o:#ffb547;--r:#ff6b8b;--v:#a58bff;--y:#ffd166;--c:#7cc4ff;
+--b2:rgba(92,225,230,.13);--g2:rgba(91,227,155,.13);--o2:rgba(255,181,71,.13);--r2:rgba(255,107,139,.13);--v2:rgba(165,139,255,.14);--y2:rgba(255,209,102,.13);
+--fd:"Chakra Petch","Segoe UI",system-ui,sans-serif;--fb:"Figtree","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--glow:0 0 0 1px rgba(92,225,230,.25),0 0 24px rgba(92,225,230,.18);color-scheme:dark}
+:root[data-theme=light]{--bg:#eef1f8;--bg2:#e3e8f4;--pan:rgba(255,255,255,.9);--pan2:rgba(236,240,250,.9);--line:#c6cde6;--ink:#141a33;--mut:#545d82;
+--b:#0a7f89;--g:#12804a;--o:#b25f00;--r:#c2185b;--v:#6741d9;--y:#8a6400;--c:#1565c0;
+--b2:rgba(10,127,137,.1);--g2:rgba(18,128,74,.1);--o2:rgba(178,95,0,.1);--r2:rgba(194,24,91,.1);--v2:rgba(103,65,217,.1);--y2:rgba(138,100,0,.1);--glow:0 0 0 1px rgba(10,127,137,.3);color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:clamp(14.5px,1.12vw,18px);line-height:1.55;overflow:hidden}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;transition:opacity .6s}
+:root[data-theme=light] #bgfx{opacity:.35}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 120%,rgba(92,225,230,.09),transparent 60%),radial-gradient(ellipse at 10% -10%,rgba(255,181,71,.06),transparent 50%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){color:var(--ink)}
+select option{background:var(--bg2);color:var(--ink)}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.06;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.4vw,5.2rem);letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--o);text-shadow:0 0 40px rgba(255,181,71,.4)}
+h2{font-size:clamp(1.7rem,3vw,2.7rem)}
+h3{font-size:1.06em}
+p{margin:0}
+code,.mono{font-family:var(--fm);font-size:.9em}
+code{background:rgba(92,225,230,.08);border:1px solid var(--line);border-radius:3px;padding:0 .3em;color:var(--b)}
+:root[data-theme=light] code{color:#0a5f67}
+kbd{font-family:var(--fm);font-size:.8em;border:1px solid var(--line);border-bottom-width:3px;border-radius:4px;padding:0 6px;background:var(--pan)}
+[hidden]{display:none!important}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(11,16,36,.96),rgba(11,16,36,.72));backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:40}
+:root[data-theme=light] .top{background:linear-gradient(180deg,rgba(238,241,248,.97),rgba(238,241,248,.8))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.brand i{display:inline-grid;place-items:center;width:28px;height:28px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--o);color:#1a1300;font-style:normal;font-size:12px;font-family:var(--fm);font-weight:700}
+.brand small{font-family:var(--fm);font-weight:400;color:var(--mut);font-size:11px;letter-spacing:.08em}
+.secs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:10px}
+.secs button{border:0;border-bottom:2px solid transparent;background:none;padding:14px 10px 12px;font-family:var(--fm);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.secs button:hover{color:var(--ink)}
+.secs button.on{color:var(--o);border-bottom-color:var(--o)}
+.tb{border:1px solid var(--line);background:var(--pan);border-radius:4px;height:32px;min-width:32px;padding:0 10px;font-family:var(--fm);font-size:11.5px;letter-spacing:.05em}
+.tb:hover{border-color:var(--b)}
+.cnt{font-family:var(--fm);font-size:12px;color:var(--mut);white-space:nowrap}
+.prog{position:fixed;top:52px;left:0;height:2px;background:var(--o);box-shadow:0 0 12px var(--o);z-index:41;transition:width .5s}
+/* bottom transport bar */
+.bot{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:12px;padding:0 max(16px,env(safe-area-inset-left)) env(safe-area-inset-bottom);z-index:40;background:linear-gradient(0deg,rgba(11,16,36,.97),rgba(11,16,36,.6));border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+:root[data-theme=light] .bot{background:linear-gradient(0deg,rgba(238,241,248,.97),rgba(238,241,248,.75))}
+.bot .sp{flex:1}
+.segs{flex:1;display:flex;gap:3px;min-width:0;align-items:center;height:20px}
+.segs i{flex:1;height:5px;background:var(--line);border-radius:1px;cursor:pointer;transition:background .3s,height .3s}
+.segs i.gap{margin-left:7px}
+.segs i.done{background:rgba(92,225,230,.5)}
+.segs i.on{background:var(--o);height:9px;box-shadow:0 0 10px var(--o)}
+.segs i:hover{background:var(--b)}
+.dots{font-family:var(--fm);font-size:11.5px;color:var(--o);letter-spacing:.06em;min-width:80px;text-align:right;white-space:nowrap}
+.dots i{display:none}
+.nb{border:1px solid var(--line);background:var(--pan);border-radius:4px;height:40px;min-width:44px;padding:0 16px;font-family:var(--fd);font-weight:700;letter-spacing:.03em}
+.nb:hover{border-color:var(--b)}
+.nb.pri{background:var(--o);border-color:var(--o);color:#1a1300;box-shadow:0 0 22px rgba(255,181,71,.35)}
+.nb:disabled{opacity:.4}
+/* slides */
+#deck{position:fixed;inset:52px 0 58px 0;z-index:2}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vh,34px) max(16px,4vw) 28px;scrollbar-width:thin}
+.slide.on{display:block;animation:slideIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes sin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.slide.on .s-in>*,.slide.on .two>*{animation:rise .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 110ms + 80ms)}
+.s-in{max-width:1360px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,20px)}
+.kick{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o);animation:led 2s infinite;flex:none}
+@keyframes led{0%{box-shadow:0 0 0 0 rgba(255,181,71,.6)}70%{box-shadow:0 0 0 10px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
+.kick .src{color:var(--mut);letter-spacing:.06em;text-transform:none}
+.added{font-family:var(--fm);font-size:10.5px;letter-spacing:.06em;color:var(--v);border:1px solid var(--v);border-radius:3px;padding:1px 6px;text-transform:uppercase}
+.def{background:linear-gradient(90deg,rgba(92,225,230,.14),rgba(92,225,230,0) 80%);border-left:3px solid var(--b);padding:.55em 1em;font-size:1.1em;max-width:82ch}
+.def b{color:var(--b)}
+.lead{color:var(--mut);font-size:1.1em;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,30px);align-items:start;flex:1}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two.wide{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr)}
+@media (max-width:980px){.two,.two.even,.two.wide{grid-template-columns:1fr}}
+/* HUD panels */
+.card{background:var(--pan);border:1px solid var(--line);border-radius:4px;padding:14px 16px;backdrop-filter:blur(10px)}
+.stage,.lc{position:relative;background:var(--pan);border:1px solid var(--line);border-radius:4px;backdrop-filter:blur(12px)}
+.stage{padding:14px}
+.stage::before,.stage::after,.lc::before,.lc::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
+.stage::before,.lc::before{top:-1px;left:-1px;border-top:2px solid var(--b);border-left:2px solid var(--b)}
+.stage::after,.lc::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--b);border-right:2px solid var(--b)}
+.stage>h3{font-size:.78em;font-family:var(--fm);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--b);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.stage>h3 .live{color:var(--g)}.stage>h3 .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px;animation:blink 1.4s infinite;vertical-align:1px}
+@keyframes blink{50%{opacity:.2}}
+.frag{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.frag.in{opacity:1;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--pan2);border-radius:4px;padding:7px 13px;font-weight:600;font-size:.92em;transition:border-color .15s,background .15s,transform .15s}
+.btn:hover{border-color:var(--b);transform:translateY(-1px)}
+.btn.pri{background:var(--o);border-color:var(--o);color:#1a1300;box-shadow:0 0 18px rgba(255,181,71,.3)}
+.btn.on{background:var(--b2);border-color:var(--b);color:var(--b)}
+.btn.bad{border-color:var(--r);color:var(--r)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--pan2);padding:6px 12px;font-size:.88em;font-weight:600;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--b);color:#04262a}
+.hint{font-size:.85em;color:var(--mut)}
+.pill{display:inline-block;font-family:var(--fm);font-size:.76em;padding:2px 8px;border-radius:3px;background:var(--pan2);border:1px solid var(--line)}
+.ok{color:var(--g)}.bad{color:var(--r)}.warn{color:var(--o)}
+/* learn card = step-through briefing */
+.lc{display:flex;flex-direction:column;overflow:hidden}
+.lc-rail{display:flex;align-items:center;gap:0;padding:14px 16px 6px;position:relative}
+.lc-rail::before{content:"";position:absolute;left:30px;right:30px;top:27px;height:2px;background:var(--line)}
+.lc-rail::after{content:"";position:absolute;left:30px;top:27px;height:2px;background:var(--b);box-shadow:0 0 8px var(--b);width:calc((100% - 60px) * var(--prog,0));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.lc-rail button{position:relative;z-index:1;flex:1;border:0;background:none;padding:0;display:grid;justify-items:center;gap:5px;color:var(--mut);min-width:0}
+.lc-rail button b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--bg2);font-family:var(--fm);font-size:10.5px;transition:all .3s}
+.lc-rail button span{font-family:var(--fm);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lc-rail button.done b{border-color:var(--b);color:var(--b)}
+.lc-rail button.on b{border-color:var(--o);background:var(--o);color:#1a1300;box-shadow:0 0 14px rgba(255,181,71,.55);transform:scale(1.12)}
+.lc-rail button.on span{color:var(--o)}
+.lc-rail button.warn b{border-style:dashed}
+.lc-head{display:flex;align-items:baseline;gap:10px;padding:8px 18px 0;flex-wrap:wrap}
+.lc-n{font-family:var(--fm);font-size:11px;color:var(--mut);letter-spacing:.1em}
+.lc-t{font-family:var(--fd);font-weight:700;font-size:1.35em;color:var(--ink)}
+.lc-s{font-family:var(--fm);font-size:11px;color:var(--b);letter-spacing:.08em;text-transform:uppercase}
+.lc.is-old .lc-t,.lc.is-old .lc-s{color:var(--o)}
+.lc .body{padding:10px 18px 14px;min-height:190px;font-size:1.05em;overflow-wrap:anywhere}
+.lc .body ul{margin:0;padding-left:1.15em;display:grid;gap:6px}
+.lc .body li::marker{color:var(--o)}
+.lc .body p+p,.lc .body p+ul,.lc .body ul+p,.lc .body div+p,.lc .body p+div{margin-top:9px}
+.st-in{opacity:0}
+.lc .body.swap .st-in{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms)}
+.lc-src{font-family:var(--fm);font-size:11px;color:var(--mut);padding:8px 18px 12px;border-top:1px dashed var(--line);margin-top:auto}
+.lc .tabs{display:none}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.dd{grid-template-columns:1fr}}
+.dd>div{border-radius:4px;padding:10px 12px}
+.dd .do{background:var(--g2);border-left:3px solid var(--g)}
+.dd .dont{background:var(--r2);border-left:3px solid var(--r)}
+.dd h4{margin:0 0 6px;font-family:var(--fd);font-size:.95em;letter-spacing:.06em;text-transform:uppercase}
+.dd .do h4{color:var(--g)}.dd .dont h4{color:var(--r)}
+.dd ul{list-style:none;padding:0!important}
+.dd .do li::before{content:"✓ ";color:var(--g);font-weight:800}
+.dd .dont li::before{content:"✗ ";color:var(--r);font-weight:800}
+.ex{display:flex;gap:14px;align-items:flex-start}
+.ex .em{font-size:1.9em;line-height:1;filter:grayscale(.2)}
+.prob{border-left:3px solid var(--o);background:linear-gradient(90deg,var(--o2),transparent);padding:9px 12px;margin-top:4px}
+.prob b{color:var(--o)}
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:.92em}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.t th{color:var(--b);font-family:var(--fm);font-weight:500;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;background:rgba(92,225,230,.05)}
+table.t tr.hl td{background:var(--b2)}
+/* terminal / log */
+.term{background:#060a18;color:#d1d9e0;border:1px solid var(--line);border-radius:4px;font-family:var(--fm);font-size:12.5px;line-height:1.55;padding:10px 12px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+:root[data-theme=light] .term{background:#0f1730}
+.term .k{color:#7cc4ff}.term .s{color:#a5d6ff}.term .n{color:#ffb547}.term .c{color:#7d86ad}.term .g{color:#5be39b}.term .r{color:#ff6b8b}.term .crlf{color:#5b6390;font-size:.85em}
+.log{display:grid;gap:5px;max-height:240px;overflow:auto;font-size:.9em}
+.log>div{padding:6px 10px;border-radius:3px;background:var(--pan2);border-left:3px solid var(--line);animation:sin .35s}
+.log .ok{border-left-color:var(--g);color:var(--ink)}.log .bad{border-left-color:var(--r);color:var(--ink)}.log .info{border-left-color:var(--b);color:var(--ink)}.log .warn{border-left-color:var(--o);color:var(--ink)}
+/* svg diagrams */
+svg.dg{width:100%;height:auto;display:block}
+svg.dg text{font-family:var(--fb);fill:var(--ink)}
+svg.dg .lab{font-size:12px;font-weight:700;font-family:var(--fd)}
+svg.dg .sub{font-size:10px;fill:var(--mut);font-family:var(--fm)}
+svg.dg .nd{fill:rgba(20,30,66,.92);stroke:var(--line);stroke-width:1.5;transition:stroke .25s,fill .25s,filter .25s}
+:root[data-theme=light] svg.dg .nd{fill:#fff}
+svg.dg .nd.hot{stroke:var(--b);fill:rgba(92,225,230,.16);filter:drop-shadow(0 0 8px rgba(92,225,230,.6))}
+svg.dg .nd.okk{stroke:var(--g);fill:var(--g2);filter:drop-shadow(0 0 8px rgba(91,227,155,.5))}
+svg.dg .nd.err{stroke:var(--r);fill:var(--r2);filter:drop-shadow(0 0 8px rgba(255,107,139,.5))}
+svg.dg .wire{stroke:var(--line);stroke-width:2;fill:none}
+svg.dg .wire.hot{stroke:var(--b);stroke-width:3;filter:drop-shadow(0 0 4px rgba(92,225,230,.7))}
+svg.dg .wire.dead{stroke:var(--r);stroke-dasharray:4 4}
+svg.dg circle[r="7"],svg.dg circle[r="8"]{filter:drop-shadow(0 0 6px currentColor)}
+/* quiz */
+.qz{display:grid;gap:14px;max-width:1000px}
+.qz .q{font-family:var(--fd);font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:700}
+.qz .os{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.qz .os{grid-template-columns:1fr}}
+.qz .os button{text-align:left;border:1px solid var(--line);background:var(--pan);border-radius:4px;padding:13px 15px;font-weight:600;display:flex;gap:12px;align-items:center;transition:border-color .2s,transform .2s}
+.qz .os button:hover{border-color:var(--b);transform:translateX(3px)}
+.qz .os button b{display:grid;place-items:center;width:30px;height:30px;border-radius:3px;background:var(--pan2);border:1px solid var(--line);flex:none;font-family:var(--fm);font-size:.85em}
+.qz .os button.r{border-color:var(--g);background:var(--g2)}.qz .os button.w{border-color:var(--r);background:var(--r2)}
+.qz .why{color:var(--mut);min-height:1.5em}
+.score{font-family:var(--fm);font-size:.85em;color:var(--o);letter-spacing:.06em}
+/* chips & sort */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--pan2);border-radius:3px;padding:6px 12px;font-weight:600;font-size:.9em}
+.chip:hover{border-color:var(--b)}
+.chip.ok{border-color:var(--g);background:var(--g2);color:var(--ink)}.chip.no{border-color:var(--r);background:var(--r2);color:var(--ink)}
+.bin{border:1px dashed var(--line);border-radius:4px;padding:10px;min-height:90px;background:rgba(92,225,230,.03)}
+.bin h4{margin:0 0 6px;font-family:var(--fd)}
+/* overview */
+.ov{position:fixed;inset:52px 0 0 0;background:#0b1024;z-index:60;overflow:auto;padding:22px max(16px,3vw) 80px;display:none}
+:root[data-theme=light] .ov{background:#eef1f8}
+.ov.on{display:block;animation:sin .3s}
+.ov .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-width:1400px;margin:0 auto}
+.ov .grid button{text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.ov .grid button:hover{border-color:var(--o)}
+.ov .grid small{display:block;font-family:var(--fm);font-size:11px;color:var(--o)}
+.ov h3{max-width:1400px;margin:16px auto 8px;color:var(--b);font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(10px);background:var(--o);color:#1a1300;font-weight:600;padding:9px 16px;border-radius:4px;opacity:0;transition:.3s;pointer-events:none;z-index:80;font-size:.9em;max-width:90vw;box-shadow:0 0 24px rgba(255,181,71,.4)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.big{font-family:var(--fd);font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:700;line-height:1;color:var(--o);text-shadow:0 0 30px rgba(255,181,71,.35)}
+.tl{display:flex;gap:0;overflow-x:auto;padding:8px 0 4px;scrollbar-width:thin}
+.tl button{flex:none;border:0;background:none;padding:0 4px;display:grid;justify-items:center;gap:4px;min-width:86px;color:var(--ink)}
+.tl button i{width:14px;height:14px;transform:rotate(45deg);background:var(--bg2);border:2px solid var(--line);transition:.25s}
+.tl button b{font-family:var(--fm);font-size:.82em}
+.tl button span{font-size:.72em;color:var(--mut);text-align:center;line-height:1.2}
+.tl button.on i{background:var(--o);border-color:var(--o);box-shadow:0 0 12px var(--o)}
+.tl-line{height:2px;background:var(--line);margin:0 42px -18px}
+/* status badges + outdated tables */
+.stb{display:inline-block;font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.06em;border-radius:3px;padding:1px 6px;white-space:nowrap;border:1px solid}
+.stb.DEPRECATED{color:var(--o);border-color:var(--o);background:var(--o2)}.stb.REMOVED,.stb.OBSOLETE{color:var(--r);border-color:var(--r);background:var(--r2)}.stb.OUTDATED{color:var(--y);border-color:var(--y);background:var(--y2)}.stb.DISCOURAGED{color:var(--v);border-color:var(--v);background:var(--v2)}
+table.ot{width:100%;border-collapse:collapse;font-size:.92em}
+table.ot td,table.ot th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.ot th{font-family:var(--fm);font-weight:500;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--o);background:var(--o2);position:sticky;top:0}
+table.ot td.old{color:var(--mut)}table.ot td.old s{text-decoration-color:var(--r)}
+table.ot td.now{color:var(--ink)}table.ot td.now::before{content:"→ ";color:var(--g);font-weight:800}
+table.ot tr{animation:sin .4s both}
+.chgf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><i>&lt;/&gt;</i><span>Web Technology <small>CSC329 · Unit 1</small></span></div>
+ <nav class="secs" id="secs" aria-label="Sections"></nav>
+ <span class="cnt" id="cnt"></span>
+ <button class="tb" id="ovB" title="All slides (O)">☰ Slides</button>
+ <button class="tb" id="thB" title="Light / dark (T)">◐</button>
+ <button class="tb" id="fsB" title="Full screen (F)">⛶</button>
+</header>
+<div class="prog" id="prog"></div>
+<main id="deck">
+
+<!-- ============ START ============ -->
+<section class="slide" data-sec="Start" data-title="Title" data-init="initTitle"><div class="s-in" style="justify-content:center">
+ <div class="two wide" style="align-items:center;flex:0">
+  <div style="display:grid;gap:14px">
+   <span class="kick">BSc CSIT · 5th semester · CSC329 Web Technology</span>
+   <h1>How the <em>Web</em> works</h1>
+   <p class="lead">Unit 1 · Introduction (3 hrs). From the network cable to the page on your screen: Internet, Web, clients, servers, tiers, HTTP and scripting.</p>
+   <div class="row"><button class="btn pri" onclick="next()">Start the class →</button><span class="hint">or press <kbd>→</kbd> · <kbd>O</kbd> all slides · <kbd>T</kbd> light/dark · <kbd>F</kbd> full screen</span></div>
+   <p class="hint">Sources: textbook (Ramesh Singh Saud, <i>Web Technology</i>, ch.1) and notes (Jagdish Bhatta). <span class="added">ADDED</span> marks topics neither covers. The <span class="stb OUTDATED">⚠️ Outdated → Now</span> tab on each topic shows what has changed since the book.</p>
+  </div>
+  <div class="stage" style="padding:0;background:transparent;border:0"><svg class="dg" id="titleNet" viewBox="0 0 520 360" aria-hidden="true"></svg></div>
+ </div>
+ <div class="card"><h3 style="margin-bottom:8px">Today's map</h3><div class="chips" id="roadmap"></div></div>
+</div></section>
+
+<section class="slide" data-sec="Start" data-title="Warm-up" data-init="initWarm"><div class="s-in">
+ <span class="kick">Warm-up · 2 minutes</span>
+ <h2>You typed a URL and pressed Enter. What happened next?</h2>
+ <p class="lead">Ask the class to shout out every step they can think of. Then type a site they used today: we will trace its full journey at the end of the unit.</p>
+ <div class="two even">
+  <div class="card" style="display:grid;gap:10px"><label class="hint" for="warmUrl">A website someone used today</label>
+   <div class="row"><input id="warmUrl" value="https://www.daraz.com.np/cart" style="flex:1;min-width:220px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--pan2)"><button class="btn pri" id="warmGo">Trace it at the end →</button></div>
+   <div class="chips" id="warmGuess"></div><p class="hint">Click the steps the class guessed. You will meet every one of them in this unit.</p></div>
+  <div class="stage"><h3>Guesses so far</h3><div class="big" id="warmN">0 / 10</div><p class="hint" style="margin-top:6px">Most people name 2 or 3. There are at least 10 distinct steps.</p></div>
+ </div>
+</div></section>
+
+<!-- ============ INTERNET ============ -->
+<section class="slide" data-sec="Internet" data-title="The Internet" data-init="initNet"><div class="s-in">
+ <span class="kick">1.1 Web basics · Internet <span class="src">Notes p2–3</span></span>
+ <h2>The Internet: a network of networks</h2>
+ <div class="two">
+  <div class="lc" data-lc="internet"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Send a packet · then cut a cable</h3>
+   <svg class="dg" id="netSvg" viewBox="0 0 560 330"></svg>
+   <div class="row"><button class="btn pri" id="netSend">▶ Send packets</button><button class="btn" id="netReset">↺ Repair all</button><span class="hint">Click any cable to cut it.</span></div>
+   <div class="log" id="netLog" style="margin-top:8px;max-height:110px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Internet" data-title="Evolution of the Internet" data-init="initTimeline"><div class="s-in">
+ <span class="kick">Internet and its evolution <span class="src">Notes p2–3 · dates</span><span class="added">ADDED detail</span></span>
+ <h2>From 4 computers to 5 billion users</h2>
+ <p class="lead">The notes say "go through the brief history yourself". Click each milestone: what changed, and what problem it solved.</p>
+ <div class="card"><div class="tl-line"></div><div class="tl" id="tl"></div></div>
+ <div class="two even"><div class="card" id="tlBody" style="min-height:160px"></div><div class="stage"><h3>Then → now</h3><div id="tlViz" style="display:grid;place-items:center;min-height:150px"></div></div></div>
+</div></section>
+
+<section class="slide" data-sec="Internet" data-title="Intranet & extranet" data-init="initIntra"><div class="s-in">
+ <span class="kick">Internet vs Intranet vs Extranet <span class="added">ADDED · syllabus</span></span>
+ <h2>Same technology, different doors</h2>
+ <div class="two">
+  <div class="lc" data-lc="intranet"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Who can open the staff portal?</h3>
+   <svg class="dg" id="inSvg" viewBox="0 0 560 300"></svg>
+   <div class="row"><span class="hint">Send a request as:</span><button class="btn" data-who="staff">👩‍💼 Staff in office</button><button class="btn" data-who="public">🌍 Public user</button><button class="btn" data-who="partner">🤝 Partner (extranet)</button><button class="btn" data-who="remote">🏠 Staff at home</button><label class="hint"><input type="checkbox" id="inVpn"> VPN on</label></div>
+   <div class="log" id="inLog" style="margin-top:8px;max-height:96px"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ WEB ============ -->
+<section class="slide" data-sec="Web" data-title="World Wide Web" data-init="initSort"><div class="s-in">
+ <span class="kick">1.1 WWW <span class="src">Notes p3</span></span>
+ <h2>The Web is one app running on the Internet</h2>
+ <div class="two">
+  <div class="lc" data-lc="www"></div>
+  <div class="stage"><h3>Sort it · Uses the Web, or only the Internet?</h3>
+   <p class="hint">Click an activity, then click a box.</p>
+   <div class="chips" id="sortPool" style="margin:8px 0"></div>
+   <div class="two even" style="gap:10px"><div class="bin" id="binWeb"><h4>🌐 Uses the Web<br><small class="hint">browser + HTTP + HTML</small></h4><div class="chips"></div></div><div class="bin" id="binNet"><h4>🔌 Internet, not Web<br><small class="hint">other protocols / apps</small></h4><div class="chips"></div></div></div>
+   <div class="row" style="margin-top:8px"><button class="btn pri" id="sortCheck">Check</button><button class="btn" id="sortReset">↺</button><span id="sortRes" class="hint"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Web" data-title="Web page, website, hypertext" data-init="initHyper"><div class="s-in">
+ <span class="kick">Hypertext · web page · website · W3C <span class="src">Notes p3–4</span></span>
+ <h2>Pages, sites and the links between them</h2>
+ <div class="two">
+  <div class="lc" data-lc="page"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Follow the hypertext · watch which server answers</h3>
+   <div style="border:1px solid var(--line);border-radius:10px;overflow:hidden">
+    <div style="display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--bg2);border-bottom:1px solid var(--line)"><button class="btn" id="hyBack" style="padding:2px 9px">←</button><span class="mono" id="hyUrl" style="flex:1;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></span></div>
+    <div id="hyPage" style="padding:14px 16px;min-height:170px;background:var(--pan)"></div>
+   </div>
+   <div class="row" style="margin-top:8px"><span class="hint">Servers visited:</span><span id="hyTrail" class="chips"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Web" data-title="Static vs dynamic" data-init="initStatic"><div class="s-in">
+ <span class="kick">1.1 Static and dynamic web pages <span class="src">Notes p4–5</span></span>
+ <h2>Same file for everyone, or built just for you?</h2>
+ <div class="two">
+  <div class="lc" data-lc="static"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Visit both sites as different people</h3>
+   <div class="row"><span class="hint">Visitor:</span><div class="seg" id="sdWho"><button class="on" data-v="guest">Guest</button><button data-v="ram">Ram</button><button data-v="sita">Sita</button></div><span class="hint">Time:</span><div class="seg" id="sdTime"><button class="on" data-v="am">9 AM</button><button data-v="pm">8 PM</button></div></div>
+   <div class="two even" style="gap:10px;margin-top:10px">
+    <div><b>Static site</b> <span class="pill">menu.html</span><div id="sdS" class="card" style="margin-top:6px;min-height:150px"></div></div>
+    <div><b>Dynamic site</b> <span class="pill">menu.php + DB</span><div id="sdD" class="card" style="margin-top:6px;min-height:150px"></div></div>
+   </div>
+   <div class="log" id="sdLog" style="margin-top:8px;max-height:100px"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ ADDRESSES ============ -->
+<section class="slide" data-sec="Addresses" data-title="Domain names & DNS" data-init="initDns"><div class="s-in">
+ <span class="kick">Domain names and DNS <span class="src">Notes p5</span> <span class="added">resolution steps ADDED</span></span>
+ <h2>DNS: the phone book of the Internet</h2>
+ <div class="two">
+  <div class="lc" data-lc="dns"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Resolve a name, step by step</h3>
+   <div class="row"><select id="dnsName" class="btn"><option>www.tu.edu.np</option><option>www.daraz.com.np</option><option>www.google.com</option></select><button class="btn pri" id="dnsGo">▶ Resolve</button><button class="btn" id="dnsStep">Step ›</button><button class="btn" id="dnsFlush">🗑 Clear caches</button></div>
+   <svg class="dg" id="dnsSvg" viewBox="0 0 560 250" style="margin-top:6px"></svg>
+   <div class="log" id="dnsLog" style="max-height:120px"></div>
+   <p class="hint">IP addresses here are example addresses (203.0.113.x), not the real ones.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Addresses" data-title="URL anatomy" data-init="initUrl"><div class="s-in">
+ <span class="kick">1.4 URL <span class="src">Notes p5</span></span>
+ <h2>Read any URL like a pro</h2>
+ <div class="two">
+  <div class="lc" data-lc="url"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Type or paste any URL</h3>
+   <input id="urlIn" spellcheck="false" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);font-family:var(--fm);font-size:13px">
+   <div class="row" style="margin-top:6px" id="urlPre"></div>
+   <div id="urlBar" style="margin:12px 0;font-family:var(--fm);font-size:clamp(13px,1.2vw,17px);line-height:2.2;word-break:break-all"></div>
+   <table class="t" id="urlTab"></table>
+   <p class="hint" id="urlNote" style="margin-top:6px"></p>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ CLIENTS & SERVERS ============ -->
+<section class="slide" data-sec="Clients & servers" data-title="Web clients & browsers" data-init="initBrowser"><div class="s-in">
+ <span class="kick">1.2 Web clients · browsers · user agent <span class="src">Notes p7–8</span></span>
+ <h2>The browser: your web client</h2>
+ <div class="two">
+  <div class="lc" data-lc="client"></div>
+  <div class="stage"><h3>Parts of a browser window · click a part</h3>
+   <div id="brMock" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;user-select:none"></div>
+   <div class="card" id="brInfo" style="margin-top:8px;min-height:62px"></div>
+   <div class="term" style="margin-top:8px" id="brUA"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Clients & servers" data-title="Web servers" data-init="initServer"><div class="s-in">
+ <span class="kick">1.2 Web servers <span class="src">Notes p8</span></span>
+ <h2>What a web server does with every request</h2>
+ <div class="two">
+  <div class="lc" data-lc="server"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> One server, one IP, two websites</h3>
+   <div class="row"><span class="hint">Host:</span><select id="svHost" class="btn"><option>momo-house.com.np</option><option>himal-treks.com</option><option>unknown-site.com</option></select><span class="hint">Path:</span><select id="svPath" class="btn"><option>/</option><option>/menu.php</option><option>/logo.png</option><option>/style.css</option><option>/secret.txt</option></select><button class="btn pri" id="svGo">▶ Send</button></div>
+   <div id="svPipe" style="display:grid;gap:6px;margin-top:10px"></div>
+   <div class="term" id="svLogT" style="margin-top:8px;max-height:96px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Clients & servers" data-title="Client/server model" data-init="initCS"><div class="s-in">
+ <span class="kick">1.3 Client/server architecture <span class="src">Notes p6–7, p92–93</span></span>
+ <h2>Clients ask. Servers answer.</h2>
+ <div class="two">
+  <div class="lc" data-lc="cs"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Client/server vs peer-to-peer</h3>
+   <div class="row"><div class="seg" id="csMode"><button class="on" data-v="cs">Client/server</button><button data-v="p2p">Peer-to-peer</button></div><button class="btn pri" id="csSend">▶ Everyone requests</button><button class="btn bad" id="csKill">💥 Server fails</button><button class="btn" id="csFix">↺</button></div>
+   <svg class="dg" id="csSvg" viewBox="0 0 560 260" style="margin-top:6px"></svg>
+   <div class="row" id="csStat"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ TIERS ============ -->
+<section class="slide" data-sec="Tiers" data-title="1, 2, 3 and N-tier" data-init="initTiers"><div class="s-in">
+ <span class="kick">1.3 Single, two, three and multi-tier <span class="src">Notes p93–96 · 1-tier ADDED</span></span>
+ <h2>Splitting an application into tiers</h2>
+ <div class="two">
+  <div class="lc" data-lc="tiers"></div>
+  <div class="stage"><h3>Choose an architecture</h3>
+   <div class="seg" id="tierSel"><button data-v="1">1-tier</button><button data-v="2">2-tier</button><button class="on" data-v="3">3-tier</button><button data-v="n">N-tier</button></div>
+   <svg class="dg" id="tierSvg" viewBox="0 0 560 250" style="margin-top:8px"></svg>
+   <div class="card" id="tierTxt" style="margin-top:6px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Tiers" data-title="Tier lab: sale day" data-init="initLoad"><div class="s-in">
+ <span class="kick">Lab · why tiers matter <span class="added">simulation</span></span>
+ <h2>Sale day at an online shop: which architecture survives?</h2>
+ <div class="two wide">
+  <div class="card" style="display:grid;gap:12px">
+   <div><b>Architecture</b><div class="seg" id="ldArch" style="margin-top:6px"><button data-v="2">2-tier</button><button class="on" data-v="3">3-tier</button><button data-v="n">N-tier</button></div></div>
+   <label>Users online: <b id="ldUv">500</b><input type="range" id="ldU" min="50" max="5000" step="50" value="500" style="width:100%"></label>
+   <label id="ldAppL">App servers (N-tier): <b id="ldAv">3</b><input type="range" id="ldA" min="2" max="8" value="3" style="width:100%"></label>
+   <label><input type="checkbox" id="ldCache"> Add a cache tier (N-tier)</label>
+   <p class="hint">Simplified model for teaching: each app server handles ~1,000 users; the database ~2,500 queries; a cache answers 60% of reads.</p>
+   <div class="row"><button class="btn" data-preset="500">Normal day</button><button class="btn" data-preset="2500">Evening rush</button><button class="btn" data-preset="5000">Dashain sale 🎉</button></div>
+  </div>
+  <div class="stage"><h3><span class="live">LIVE</span> Server load</h3><div id="ldBars" style="display:grid;gap:8px"></div><div class="card" id="ldVerdict" style="margin-top:10px"></div></div>
+ </div>
+</div></section>
+
+<!-- ============ HTTP ============ -->
+<section class="slide" data-sec="HTTP" data-title="HTTP basics" data-init="initHttp6"><div class="s-in">
+ <span class="kick">1.4 HTTP <span class="src">Notes p6, p89</span></span>
+ <h2>HTTP: ask, answer, forget</h2>
+ <div class="two">
+  <div class="lc" data-lc="http"></div>
+  <div class="stage"><h3>Typical browser–server interaction (notes p6) · 6 steps</h3>
+   <svg class="dg" id="h6Svg" viewBox="0 0 560 220"></svg>
+   <div class="row"><button class="btn pri" id="h6Next">Next step ›</button><button class="btn" id="h6Auto">▶ Play all</button><button class="btn" id="h6Reset">↺</button></div>
+   <ol id="h6List" style="margin:8px 0 0;padding-left:1.3em;display:grid;gap:3px"></ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="HTTP" data-title="HTTP request & response lab" data-init="initHttpLab"><div class="s-in">
+ <span class="kick">HTTP request and response messages <span class="src">Notes p90–91</span> <span class="added">methods &amp; status table ADDED</span></span>
+ <h2>Build a request. Read the raw response.</h2>
+ <div class="two even">
+  <div class="card" style="display:grid;gap:9px">
+   <div class="row"><select id="hlM" class="btn"><option>GET</option><option>POST</option><option>HEAD</option><option>PUT</option><option>DELETE</option></select><select id="hlP" class="btn" style="flex:1"><option>/index.html</option><option>/login</option><option>/old-page</option><option>/admin</option><option>/notes.pdf</option><option>/missing</option><option>/crash</option></select><button class="btn pri" id="hlSend">Send ⏎</button></div>
+   <label class="hint">Headers (one per line, Name: value)<textarea id="hlH" rows="3" style="width:100%;font-family:var(--fm);font-size:12px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--pan2)"></textarea></label>
+   <label class="hint" id="hlBL">Body<textarea id="hlB" rows="2" style="width:100%;font-family:var(--fm);font-size:12px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--pan2)"></textarea></label>
+   <div><b class="hint">REQUEST as sent</b><div class="term" id="hlReq"></div></div>
+   <p class="hint">Structure (notes p90): initial line CRLF · header lines CRLF · blank line CRLF · optional body. <span class="crlf">↵</span> = CRLF (ASCII 13, 10).</p>
+  </div>
+  <div style="display:grid;gap:9px;align-content:start">
+   <div><b class="hint">RESPONSE from server</b><div class="term" id="hlRes" style="min-height:150px"></div></div>
+   <div class="card" id="hlExp"></div>
+   <details class="card"><summary><b>Methods &amp; status codes cheat sheet</b></summary><table class="t" style="margin-top:6px"><tr><th>Method</th><th>Use</th></tr><tr><td>GET</td><td>read a resource (data in URL)</td></tr><tr><td>POST</td><td>send data (form, login) in body</td></tr><tr><td>HEAD</td><td>headers only, no body</td></tr><tr><td>PUT / DELETE</td><td>replace / remove a resource (APIs)</td></tr></table><table class="t" style="margin-top:6px"><tr><th>Code</th><th>Meaning</th></tr><tr><td>1xx</td><td>information</td></tr><tr><td class="ok">2xx</td><td>success · 200 OK, 201 Created</td></tr><tr><td>3xx</td><td>redirect · 301 Moved, 304 Not Modified</td></tr><tr><td class="warn">4xx</td><td>client error · 400, 401, 403, 404</td></tr><tr><td class="bad">5xx</td><td>server error · 500, 503</td></tr></table></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="HTTP" data-title="Stateless: sessions & cookies" data-init="initCart"><div class="s-in">
+ <span class="kick">HTTP is stateless · HTTP session <span class="src">Notes p89, p91</span> <span class="added">cookies ADDED</span></span>
+ <h2>Why the shop forgets you (and how cookies fix it)</h2>
+ <div class="two">
+  <div class="lc" data-lc="state"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Shop at Momo Mart</h3>
+   <div class="row"><label class="hint"><input type="checkbox" id="ckOn"> Browser stores cookies</label><button class="btn" data-add="Chicken momo">+ Chicken momo</button><button class="btn" data-add="Masala tea">+ Masala tea</button><button class="btn pri" id="ckView">🛒 View cart</button><button class="btn" id="ckReset">↺</button></div>
+   <div class="two even" style="gap:10px;margin-top:8px">
+    <div><b class="hint">BROWSER</b><div class="card" id="ckBrowser" style="min-height:110px"></div></div>
+    <div><b class="hint">SERVER MEMORY (sessions)</b><div class="card" id="ckServer" style="min-height:110px"></div></div>
+   </div>
+   <div class="term" id="ckWire" style="margin-top:8px;max-height:120px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="HTTP" data-title="FTP" data-init="initFtp"><div class="s-in">
+ <span class="kick">File Transfer Protocol <span class="src">Notes p91–92</span></span>
+ <h2>FTP: two connections, two modes</h2>
+ <div class="two">
+  <div class="lc" data-lc="ftp"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Upload index.html</h3>
+   <div class="row"><div class="seg" id="ftpMode"><button class="on" data-v="active">Active</button><button data-v="passive">Passive</button></div><label class="hint"><input type="checkbox" id="ftpFw"> Client behind a firewall/NAT</label><button class="btn pri" id="ftpGo">▶ Upload</button></div>
+   <svg class="dg" id="ftpSvg" viewBox="0 0 560 230" style="margin-top:6px"></svg>
+   <div class="log" id="ftpLog" style="max-height:120px"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ SCRIPTING ============ -->
+<section class="slide" data-sec="Scripting" data-title="Client-side scripting" data-init="initClientSide"><div class="s-in">
+ <span class="kick">1.5 Client-side scripting <span class="src">Notes p8–9</span></span>
+ <h2>Scripts that run in the browser</h2>
+ <div class="two">
+  <div class="lc" data-lc="csscript"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Sign-up form: check in the browser vs on the server</h3>
+   <div class="seg" id="vMode"><button class="on" data-v="client">JavaScript check (client)</button><button data-v="server">Server check only</button></div>
+   <div class="card" style="margin-top:8px;display:grid;gap:8px">
+    <label>Username <input id="vU" style="width:100%;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--pan2)"></label>
+    <label>Password <input id="vP" type="password" style="width:100%;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--pan2)"></label>
+    <div id="vMsg" class="hint" style="min-height:1.4em"></div>
+    <div class="row"><button class="btn pri" id="vSub">Sign up</button><span class="pill">Trips to server: <b id="vTrips">0</b></span><span class="pill">Time waiting: <b id="vWait">0.0</b> s</span></div>
+   </div>
+   <details class="card" style="margin-top:8px"><summary><b>View page source</b> (anyone can do this)</summary><div class="term" id="vSrc" style="margin-top:6px"></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Scripting" data-title="Server-side scripting" data-init="initServerSide"><div class="s-in">
+ <span class="kick">1.5 Server-side scripting <span class="src">Notes p9</span></span>
+ <h2>Scripts that run on the server</h2>
+ <div class="two">
+  <div class="lc" data-lc="ssscript"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Same PHP file, different users</h3>
+   <div class="row"><span class="hint">Logged-in user:</span><div class="seg" id="ssWho"><button class="on" data-v="ram">Ram (student)</button><button data-v="sita">Sita (student)</button><button data-v="admin">Admin</button><button data-v="none">Not logged in</button></div></div>
+   <div class="two even" style="gap:10px;margin-top:8px">
+    <div><b class="hint">ON THE SERVER · result.php</b><div class="term" id="ssCode"></div></div>
+    <div><b class="hint">WHAT THE BROWSER RECEIVES</b><div class="term" id="ssOut"></div><div class="card" id="ssView" style="margin-top:6px"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Scripting" data-title="Client vs server side" data-init="initCmp"><div class="s-in">
+ <span class="kick">Compare · exam favourite <span class="src">Notes p8–9</span></span>
+ <h2>Client-side or server-side? Decide for each task</h2>
+ <div class="two even">
+  <table class="t card" style="padding:0;overflow:hidden">
+   <tr><th></th><th>Client-side</th><th>Server-side</th></tr>
+   <tr><td><b>Runs on</b></td><td>user's browser</td><td>web server</td></tr>
+   <tr><td><b>Languages</b></td><td>JavaScript (VBScript, JScript, applets: old)</td><td>PHP, JSP, ASP.NET, Python, Node.js</td></tr>
+   <tr><td><b>Code visible?</b></td><td class="bad">yes, view source</td><td class="ok">no, only output</td></tr>
+   <tr><td><b>Database access</b></td><td class="bad">no (directly)</td><td class="ok">yes</td></tr>
+   <tr><td><b>Speed of feedback</b></td><td class="ok">instant</td><td>needs a round trip</td></tr>
+   <tr><td><b>Server load</b></td><td class="ok">none</td><td>uses server CPU</td></tr>
+   <tr><td><b>Can be disabled/edited by user</b></td><td class="bad">yes</td><td class="ok">no</td></tr>
+   <tr><td><b>Best for</b></td><td>UI, effects, quick validation hints</td><td>data, login, payments, security</td></tr>
+  </table>
+  <div class="stage"><h3>Quick decide · click your answer</h3><div id="cmpQ" style="display:grid;gap:8px"></div><p class="score" id="cmpS" style="margin-top:6px"></p></div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Scripting" data-title="Content, style, behaviour" data-init="initLayers"><div class="s-in">
+ <span class="kick">Architectural issues of the web layer <span class="src">Notes p88–89</span></span>
+ <h2>Three layers: HTML · CSS · JavaScript</h2>
+ <div class="two">
+  <div class="lc" data-lc="layers"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Switch the layers off</h3>
+   <div class="row"><label class="btn on"><input type="checkbox" id="lyH" checked disabled> HTML content</label><label class="btn"><input type="checkbox" id="lyC" checked> CSS style</label><label class="btn"><input type="checkbox" id="lyJ" checked> JS behaviour</label></div>
+   <div id="lyDemo" style="margin-top:10px"></div>
+   <p class="hint" id="lyNote" style="margin-top:8px"></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Scripting" data-title="Web 1.0 vs Web 2.0" data-init="initWeb2"><div class="s-in">
+ <span class="kick">1.6 Web 1.0 and Web 2.0 <span class="src">Notes p9 · Web 1.0/3.0 ADDED</span></span>
+ <h2>From reading the Web to writing it</h2>
+ <div class="two">
+  <div class="lc" data-lc="web2"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> The same news site in two eras</h3>
+   <div class="seg" id="w2Mode"><button data-v="1">Web 1.0 (1998)</button><button class="on" data-v="2">Web 2.0 (today)</button></div>
+   <div id="w2Box" style="margin-top:10px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Scripting" data-title="Email: SMTP & POP" data-init="initMail"><div class="s-in">
+ <span class="kick">SMTP · POP <span class="src">Notes p10 (self-study) · IMAP ADDED</span></span>
+ <h2>Email: push with SMTP, pull with POP or IMAP</h2>
+ <div class="two">
+  <div class="lc" data-lc="email"></div>
+  <div class="stage"><h3><span class="live">LIVE</span> Ram emails Sita, who reads on 2 devices</h3>
+   <div class="row"><div class="seg" id="mlP"><button class="on" data-v="pop">POP3</button><button data-v="imap">IMAP</button></div><button class="btn pri" id="mlSend">✉ Ram sends</button><button class="btn" id="mlLap">💻 Sita checks laptop</button><button class="btn" id="mlPh">📱 Sita checks phone</button><button class="btn" id="mlR">↺</button></div>
+   <svg class="dg" id="mlSvg" viewBox="0 0 560 210" style="margin-top:6px"></svg>
+   <div class="log" id="mlLog" style="max-height:100px"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ============ WRAP-UP ============ -->
+<section class="slide" data-sec="Wrap-up" data-title="The full journey" data-init="initJourney"><div class="s-in">
+ <span class="kick">Putting it all together <span class="added">capstone</span></span>
+ <h2>What happens when you press Enter</h2>
+ <div class="row"><input id="jUrl" spellcheck="false" style="flex:1;min-width:240px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);font-family:var(--fm)"><button class="btn pri" id="jGo">▶ Play</button><button class="btn" id="jStep">Step ›</button><button class="btn" id="jReset">↺</button></div>
+ <div class="two wide">
+  <ol id="jList" style="margin:0;padding:0;list-style:none;display:grid;gap:5px"></ol>
+  <div class="stage"><svg class="dg" id="jSvg" viewBox="0 0 600 330"></svg><div class="card" id="jTxt" style="margin-top:6px;min-height:84px"></div></div>
+ </div>
+</div></section>
+
+<section class="slide" data-sec="Wrap-up" data-title="Outdated in the book" data-init="initChanges"><div class="s-in">
+ <span class="kick">Textbook check · Ramesh Singh Saud, Web Technology (ch.1) + notes</span>
+ <h2>What is outdated, and what replaces it</h2>
+ <p class="lead">Every item the textbook or notes still teach that has since been deprecated, removed or overtaken. Tell students: answer the exam from the book, then add one line on the modern replacement.</p>
+ <div class="chgf" id="chgF"></div>
+ <div class="card" style="padding:0;overflow:auto" id="chgT"></div>
+</div></section>
+<section class="slide" data-sec="Wrap-up" data-title="Quiz" data-init="initQuiz"><div class="s-in">
+ <span class="kick">Unit 1 quiz · 12 questions</span>
+ <div id="quiz" class="qz"></div>
+</div></section>
+
+<section class="slide" data-sec="Wrap-up" data-title="Exam corner" data-init="initExam"><div class="s-in">
+ <span class="kick">Exam corner · practice questions</span>
+ <h2>Questions to practise, with answer outlines</h2>
+ <p class="hint">Written in the style of TU questions for this unit (not copied from past papers). Click to reveal; "Open slide" jumps to the explanation.</p>
+ <div id="exam" style="display:grid;gap:8px"></div>
+</div></section>
+
+<section class="slide" data-sec="Wrap-up" data-title="One-page summary" data-init="initSummary"><div class="s-in">
+ <span class="kick">Revision · one page</span>
+ <h2>Unit 1 on one screen</h2>
+ <div id="sum" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px"></div>
+</div></section>
+</main>
+<div class="bot"><button class="nb" id="prvB" aria-label="Previous">←</button><div class="dots" id="dots"></div><span class="sp"></span><button class="nb pri" id="nxtB">Next →</button></div>
+<div class="ov" id="ov"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== Learn-card content: what · why · how · example · do/don't · when ===== */
+const LC={
+internet:{title:'Internet',
+ what:`<p>The <b>Internet</b> (short for <i>internetwork</i>) is a global <b>network of networks</b>: millions of private, campus, business and government networks joined by routers and gateways. Any connected computer can talk to any other, using a shared set of rules called <b>protocols</b> (TCP/IP).</p><p>No single owner runs it. Names and numbers are coordinated by <b>ICANN</b>.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> before the Internet, each network was an island. A computer at one university could not talk to a computer at another unless both were on the same network.</div><p>The Internet joins the islands, and because data is split into <b>packets</b> that can take any route, the network keeps working even if some links fail.</p>`,
+ how:`<ul><li>Your data is cut into small <b>packets</b>.</li><li>Each packet carries the destination <b>IP address</b>.</li><li><b>Routers</b> pass packets hop by hop toward that address, each choosing a working path.</li><li>The receiver puts the packets back in order (TCP) and the message is whole again.</li></ul>`,
+ ex:`<div class="ex"><span class="em">📱</span><p>A student in Pokhara opens a YouTube video. Packets travel from her phone → Wi-Fi router → ISP (e.g. WorldLink / NTC) → international links → Google's servers, and back. All of those are <b>different networks</b>, joined into one Internet.</p></div>`,
+ dd:{do:['Say "network of networks": that is the exam keyword','Name TCP/IP as the common language','Mention packet switching and routers'],dont:['Use "Internet" and "Web" as the same thing','Say one company or government owns the Internet','Forget that the Internet carries more than web pages (email, calls, games)']},
+ when:`<p>Whenever two machines on <b>different networks</b> must communicate.</p><p><b>Uses of the Internet (book p3–4):</b> information and research, news, email, chatting, social networking, online banking, e-commerce, m-commerce, mobile wallets, entertainment, remote work.</p>`,
+ src:'Notes p2–3',
+ old:[['3G/4G as the newest fast mobile Internet (book p4)','OUTDATED','4G LTE is now the baseline; 5G networks are being rolled out worldwide'],['Flipkart/Amazon (India) and HSBC/SBI as the e-commerce and net-banking examples (book p4)','OUTDATED','Local examples students use: Daraz, eSewa, Khalti, Fonepay QR, mobile banking apps']]},
+intranet:{title:'Intranet',
+ what:`<p>An <b>intranet</b> is a <b>private network inside one organisation</b> that uses the same technologies as the Internet (TCP/IP, HTTP, browsers, web servers) but is open <b>only to its own members</b>.</p><p>An <b>extranet</b> is part of an intranet opened to <b>selected outsiders</b> (partners, suppliers) with a login.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> companies needed to share internal documents, forms and tools with staff quickly, without exposing them to the whole world.</div><p>Using web technology means staff need nothing new: just a browser.</p>`,
+ how:`<ul><li>Servers sit on the organisation's LAN.</li><li>A <b>firewall</b> blocks requests from the public Internet.</li><li>Remote staff connect through a <b>VPN</b>, which makes them "inside".</li><li>Extranet users log in and see only the pages shared with them.</li></ul>`,
+ ex:`<div class="ex"><span class="em">🏦</span><p><b>Intranet:</b> a bank's staff portal for leave requests and internal circulars. <b>Extranet:</b> the same bank lets its card-supplier log in to check orders. <b>Internet:</b> the bank's public website with interest rates.</p></div>`,
+ dd:{do:['Keep sensitive internal tools on the intranet','Use a VPN for staff working from home','Give extranet partners their own accounts and limited access'],dont:['Put salary or customer data on the public website','Share one password among all partners','Assume "internal" means safe: insiders and malware still need security']},
+ when:`<p>Use an intranet for <b>employees only</b>, an extranet for <b>trusted partners</b>, and the Internet for <b>everyone</b>.</p><p><b>Uses of an intranet (book p4):</b> streamline repeated tasks, centralise company data, easier collaboration, personalised content by role, internal news and directories, quick access to policies and benefits.</p>`,
+ src:'Book ch.1 p4 (notes do not cover it)'},
+www:{title:'WWW',
+ what:`<p>The <b>World Wide Web</b> is a system of <b>interlinked hypertext documents</b> (web pages) accessed over the Internet using <b>HTTP</b> and viewed in a <b>web browser</b>.</p><p>The Web is <b>one application running on the Internet</b>, just like email or video calling.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> information on the Internet was scattered in separate files and systems with no easy way to jump from one to another.</div><p>Tim Berners-Lee (CERN, 1989) added <b>hyperlinks + URLs + HTTP + HTML</b>, so any document could point to any other, anywhere in the world.</p>`,
+ how:`<ul><li><b>HTML</b> describes the page and its links.</li><li><b>URL</b> gives every resource a unique address.</li><li><b>HTTP</b> carries the request and the page.</li><li>The <b>browser</b> displays it and follows links.</li></ul><p><b>Hypertext</b> = text with links you can select to jump to another place, document or even another computer.</p>`,
+ ex:`<div class="ex"><span class="em">🔗</span><p>On Wikipedia, clicking "Kathmandu" inside the "Nepal" article jumps to another page, maybe on another server. That jump is hypertext. Sending a WhatsApp message uses the <b>Internet</b> but not the <b>Web</b>.</p></div>`,
+ dd:{do:['Say: "the Web is a service on the Internet"','Mention HTTP, HTML, URL and browser as its four parts','Credit W3C for web standards'],dont:['Write "WWW = Internet"','Say email is part of the Web (webmail pages are, the SMTP protocol is not)','Forget that hyperlinks can cross computers']},
+ when:`<p>Use the Web when information must be <b>published and linked</b> so anyone with a browser can reach it.</p>`,
+ src:'Notes p3',
+ old:[['Internet Explorer as a typical browser (book p5)','REMOVED','Microsoft retired Internet Explorer on 15 June 2022 → Edge, Chrome, Firefox, Safari']]},
+page:{title:'Web page / W3C',
+ what:`<ul><li><b>Web page:</b> one document (usually HTML) that a browser can display, possibly with images, styles and scripts.</li><li><b>Website:</b> a collection of related web pages under one domain, e.g. <code>tu.edu.np</code>.</li><li><b>Home page:</b> the first page of a website.</li><li><b>W3C</b> (World Wide Web Consortium): the main standards body for the Web.</li></ul>`,
+ why:`<div class="prob"><b>Problem W3C solved:</b> in the 1990s each browser company invented its own version of HTML, so pages looked broken in other browsers.</div><p>W3C gets vendors to agree on <b>one standard</b> that every browser supports.</p>`,
+ how:`<p>A browser requests the page's HTML, then also requests every resource it refers to (CSS, JS, images) and combines them into the final view. Pages can come from a remote web server or from the local computer.</p>`,
+ ex:`<div class="ex"><span class="em">🏫</span><p>"Results" page = one web page. tu.edu.np with all its pages = website. W3C's HTML standard is why the same result page looks the same in Chrome and Firefox.</p></div>`,
+ dd:{do:['Validate your HTML against W3C rules','Keep one theme across all pages of a site','Give each page a clear title'],dont:['Build pages that work in only one browser','Confuse "web page" with "website"','Make the home page a dead end with no navigation']},
+ when:`<p>Use one page per topic; group them into a website with consistent navigation.</p>`,
+ src:'Notes p3–4',
+ old:[['XHTML as the usual web page format (book p5)','OUTDATED','HTML5, maintained as the WHATWG HTML Living Standard'],['W3C alone writes the HTML standard','OUTDATED','Since 2019 WHATWG maintains HTML and DOM as Living Standards; W3C still publishes CSS and many other standards']]},
+static:{title:'Static vs dynamic',
+ what:`<p>A <b>static web page</b> is stored as a ready-made file and is sent <b>exactly as stored</b>: every visitor sees the same content until someone edits the file.</p><p>A <b>dynamic web page</b> is <b>built on the fly</b> by a program on the server (often from a database), so content can change per user, time or input.</p>`,
+ why:`<div class="prob"><b>Problem dynamic pages solve:</b> a shop with 10,000 products cannot hand-write 10,000 HTML files, and "Hello, Ram, your cart has 3 items" cannot be a fixed file.</div><p>Static pages remain the best choice when content rarely changes: they are faster, cheaper and safer.</p>`,
+ how:`<ul><li><b>Static:</b> request → server finds <code>about.html</code> → sends file.</li><li><b>Dynamic:</b> request → server runs a script (PHP, JSP, ASP.NET, Node) → script queries the database → builds HTML → sends it.</li><li>The notes split dynamic into <b>dynamic code</b> (invisible, behind the scenes) and <b>dynamic content</b> (what the user sees change).</li></ul>`,
+ ex:`<div class="ex"><span class="em">🛒</span><p><b>Static:</b> a college brochure site, a personal portfolio, documentation. <b>Dynamic:</b> Daraz product pages, eSewa balance, Facebook feed, TU exam results by symbol number.</p></div>`,
+ dd:{do:['Choose static for brochures, portfolios and docs','Choose dynamic when content depends on the user or a database','Cache dynamic pages that many people see'],dont:['Build a database app for a 3-page brochure site','Hand-edit hundreds of static product pages','Think static means "no CSS or JavaScript": it means the server sends the same file']},
+ when:`<table class="t"><tr><th></th><th>Static</th><th>Dynamic</th></tr><tr><td>Speed</td><td class="ok">Fastest</td><td>Slower (runs code)</td></tr><tr><td>Cost/hosting</td><td class="ok">Cheap</td><td>Needs server + DB</td></tr><tr><td>Updating</td><td class="bad">Manual edit</td><td class="ok">Automatic</td></tr><tr><td>Personalised</td><td class="bad">No</td><td class="ok">Yes</td></tr><tr><td>Security risk</td><td class="ok">Low</td><td>Higher</td></tr></table>`,
+ src:'Notes p4–5'},
+dns:{title:'DNS',
+ what:`<p>A <b>domain name</b> is a human-friendly name for a computer on the Internet (<code>www.tu.edu.np</code>). <b>DNS</b> (Domain Name System) translates domain names into <b>IP addresses</b>. The notes call it the <b>"phone book of the Internet"</b>.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> computers find each other by IP address (<code>202.70.x.x</code>), which people cannot remember, and the IP can change when a site moves servers.</div><p>DNS lets people use names, and lets the owner change the IP without changing the name.</p>`,
+ how:`<ul><li>Browser/OS checks its <b>cache</b>.</li><li>Asks a <b>resolver</b> (usually your ISP's or 8.8.8.8).</li><li>Resolver asks a <b>root server</b> → which points to the <b>TLD server</b> (.np) → which points to the <b>authoritative server</b> for the domain.</li><li>Answer (IP) is returned and cached for a time (TTL).</li></ul>`,
+ ex:`<div class="ex"><span class="em">📖</span><p>You save "Mom" in your phone instead of her number. If she changes SIM, you update the contact once and still tap "Mom". DNS does the same for websites.</p></div>`,
+ dd:{do:['Explain DNS as name → IP translation','Mention caching and TTL for speed','Know the hierarchy: root → TLD → authoritative'],dont:['Say DNS stores web pages','Say DNS is needed for every packet (only for the lookup)','Forget that a wrong DNS answer sends users to the wrong site (DNS spoofing)']},
+ when:`<p>Every time you use a name instead of an IP: browsing, email (MX records), apps calling APIs.</p>`,
+ src:'Notes p5'},
+url:{title:'URL',
+ what:`<p>A <b>URL</b> (Uniform Resource Locator) is the full <b>address of a resource</b> on the Web. General syntax from the notes: <code>scheme:scheme-dependent-part</code>.</p><p>Full form: <code>scheme://host:port/path?query#fragment</code></p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> a domain name finds a computer, but a computer holds millions of files. The URL says <b>which protocol</b>, <b>which computer</b> and <b>which resource</b>, all in one line.</div>`,
+ how:`<ul><li><b>scheme</b>: protocol (http, https, ftp, mailto)</li><li><b>host</b>: domain name or IP</li><li><b>port</b>: optional, default 80 (http) / 443 (https)</li><li><b>path</b>: resource on the server</li><li><b>query</b>: <code>?key=value&amp;…</code> data for the server</li><li><b>fragment</b>: <code>#section</code>, handled only by the browser</li></ul>`,
+ ex:`<div class="ex"><span class="em">🔎</span><p><code>https://www.google.com/search?q=tu+result#top</code> → secure HTTP, to google.com, run "search", with q = "tu result", then jump to "top".</p></div>`,
+ dd:{do:['Use https for anything with login or payment','Use readable paths: /notes/web-tech','Encode spaces and special characters (%20 or +)'],dont:['Put passwords or card numbers in the query string','Expect the server to receive the #fragment','Mix up URL (address) and domain (just the host part)']},
+ when:`<p>Every link, image source, form action, bookmark and API call uses a URL.</p>`,
+ src:'Notes p5'},
+client:{title:'Web client',
+ what:`<p>A <b>web client</b> is software that <b>creates HTTP requests and processes HTTP responses</b>, usually a <b>web browser</b>. Any client that lets a user reach web servers is a <b>user agent</b>.</p><p>Browsers: Chrome, Firefox, Safari, Edge, Opera (notes also list Internet Explorer and Netscape, now discontinued).</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> raw HTTP and HTML are text. Users need a program that fetches them, draws the page, runs its scripts and lets them click links.</div>`,
+ how:`<ul><li>Turns your URL into an HTTP request (adds headers like <code>User-Agent</code>).</li><li>Receives HTML → builds the <b>DOM</b>; CSS → styles; runs JavaScript.</li><li>Paints the result in the <b>client area</b>.</li></ul><p>Browser parts from the notes: title bar, menu bar, navigation toolbar, address bar, client area, scroll bars, status bar.</p>`,
+ ex:`<div class="ex"><span class="em">🧭</span><p>Chrome on your laptop, Safari on an iPhone, and the in-app browser inside Facebook are all web clients. So is a search-engine crawler (Googlebot).</p></div>`,
+ dd:{do:['Test pages in more than one browser','Keep browsers updated (security fixes)','Check the User-Agent only for statistics'],dont:['Build features for one browser only','Trust the User-Agent string: clients can fake it','Install unknown browser extensions']},
+ when:`<p>Any time a person (or bot) reads the Web.</p>`,
+ src:'Notes p7–8',
+ old:[['Internet Explorer and Netscape Navigator in the browser list (book p10, notes p7)','REMOVED','Netscape ended in 2008 and IE in 2022 → Chrome, Edge, Firefox, Safari, Opera, Brave'],['Blue title bar, always-visible menu bar and status bar (book p7)','OUTDATED','Modern browsers use tabs, hide the menu bar behind ☰, and show a link URL only in a small pop-up at the bottom-left']]},
+server:{title:'Web server',
+ what:`<p>A <b>web server</b> is software (and the computer running it) that <b>waits for HTTP requests and sends back responses</b>: files, or the output of programs.</p><p>Examples: <b>Apache</b>, <b>Microsoft IIS</b> (notes), plus <b>Nginx</b>, LiteSpeed, Node.js servers.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> a website must answer thousands of visitors at any hour, with the right file type, from one machine that may host many sites.</div>`,
+ how:`<ul><li>Receives the HTTP request via TCP (port 80/443).</li><li>Reads the <code>Host</code> header → picks the right <b>virtual host</b> (many sites can share one IP).</li><li>Maps the request path to a <b>file</b> (send it) or a <b>program</b> (run it, send output).</li><li>Sets <code>Content-Type</code> from the file's <b>MIME type</b>.</li><li><b>Logs</b> every request.</li></ul>`,
+ ex:`<div class="ex"><span class="em">🖥️</span><p>A Kathmandu hosting company runs one Apache server for 200 small business sites. The <code>Host</code> header tells it whether you asked for <i>momo-house.com.np</i> or <i>himal-treks.com</i>.</p></div>`,
+ dd:{do:['Serve the correct MIME type','Keep access/error logs for debugging and security','Use HTTPS and keep server software patched'],dont:['Leave directory listing on (exposes files)','Run the server as an administrator account','Show detailed error messages to the public']},
+ when:`<p>Every website needs one. Static sites can use simple/managed hosting; dynamic sites need a server that can run code.</p>`,
+ src:'Notes p8 (market share figures in the notes date from ~2016)',
+ old:[['Apache ≈ 47%, IIS ≈ 25% of the market (book p8, notes p8)','OUTDATED','Shares change every year; Nginx, Apache, Cloudflare and LiteSpeed lead today. Quote a current survey (W3Techs, Netcraft) if asked']]},
+cs:{title:'Client/server',
+ what:`<p>The <b>client/server model</b> divides work between <b>servers</b> (service providers that share resources) and <b>clients</b> (service requesters that do not share). Clients <b>start</b> the conversation; servers <b>wait</b> for requests.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> copying whole files or databases to every PC wastes the network and creates conflicting copies.</div><p>With client/server, data lives in <b>one central place</b>; clients send small queries and get small answers.</p>`,
+ how:`<ul><li>Client sends a request (e.g. SQL query or HTTP GET).</li><li>Server processes it using its own resources.</li><li>Server returns only the result.</li></ul>`,
+ ex:`<div class="ex"><span class="em">🏧</span><p>ATM (client) asks the bank server "balance of account X?". The server answers "Rs 12,340". It does not send the whole bank database to the ATM.</p></div>`,
+ dd:{do:['List advantages: less traffic, central security, easy admin, multi-user updates','List disadvantages: single point of failure, cost, admin effort','Compare with peer-to-peer (P2P)'],dont:['Say a client shares its resources','Forget that one machine can be both client and server','Ignore server failure: plan backups / replicas']},
+ when:`<p>When data must be <b>shared, consistent and secured centrally</b>: banking, email, the Web. P2P suits file sharing among equals.</p>`,
+ src:'Notes p6, p92–93'},
+tiers:{title:'Tiers',
+ what:`<p>A <b>tier</b> is a separate layer (often a separate machine) in a client/server system. The three classic layers of an app are <b>presentation</b> (UI), <b>business logic</b> (rules) and <b>data</b> (database).</p><ul><li><b>1-tier:</b> all three on one machine.</li><li><b>2-tier:</b> client ↔ database server.</li><li><b>3-tier:</b> client ↔ application server ↔ database server.</li><li><b>N-tier:</b> the middle tier split into more servers.</li></ul>`,
+ why:`<div class="prob"><b>Problem tiers solve:</b> as users grow, one box doing everything becomes slow, hard to change and hard to secure.</div><p>Separating tiers lets you change the UI without touching the database, scale only the busy part, and keep the database hidden from users.</p>`,
+ how:`<ul><li><b>2-tier:</b> business logic sits on the client, the server, or both.</li><li><b>3-tier:</b> the app server (middleware) holds the logic and calls the data server.</li><li><b>N-tier:</b> e.g. web server → app servers → cache → DB, with <b>load balancing</b>.</li></ul>`,
+ ex:`<div class="ex"><span class="em">🏗️</span><p><b>1-tier:</b> MS Access app on one PC. <b>2-tier:</b> a shop's billing desktop app connected to a SQL server in the back room. <b>3-tier:</b> eSewa: phone app → eSewa servers → bank databases. <b>N-tier:</b> Daraz on sale day with many app servers behind a load balancer.</p></div>`,
+ dd:{do:['Use 3-tier for most web apps','Go N-tier when traffic needs load balancing','Keep the database unreachable from the browser'],dont:['Let browsers talk to the database directly','Build N-tier for a tiny app: complexity costs time','Put all business rules only in the client (easy to bypass)']},
+ when:`<table class="t"><tr><th>Tier</th><th>Use when…</th></tr><tr><td>1</td><td>single user, offline tool</td></tr><tr><td>2</td><td>small office, few users on a LAN</td></tr><tr><td>3</td><td>web apps, many users, security needed</td></tr><tr><td>N</td><td>large scale, high traffic, separate teams</td></tr></table>`,
+ src:'Notes p93–96 (1-tier added from syllabus)'},
+http:{title:'HTTP',
+ what:`<p><b>HTTP</b> (HyperText Transfer Protocol) is the TCP/IP-based protocol that carries web resources (HTML, images, query results…) between <b>client</b> and <b>server</b>, using a <b>request–response</b> model. Default port <b>80</b> (HTTPS: <b>443</b>).</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> browsers and servers from different companies need one simple, shared language to ask for and deliver resources.</div>`,
+ how:`<p>Three key properties (notes):</p><ul><li><b>Connectionless:</b> client sends request, server responds, connection closes (HTTP/1.0 behaviour; HTTP/1.1 can keep it open).</li><li><b>Media independent:</b> any data type can be sent; <b>MIME</b> type says what it is.</li><li><b>Stateless:</b> the server remembers nothing between requests.</li></ul>`,
+ ex:`<div class="ex"><span class="em">🍽️</span><p>Like ordering in a restaurant where the waiter forgets you after every order: each order (request) must contain everything needed. Cookies are the "table number" that reminds him.</p></div>`,
+ dd:{do:['Use HTTPS (HTTP over TLS) everywhere','Use GET to read and POST to send/change data','Return the right status code (200, 404, 500)'],dont:['Send passwords over plain HTTP','Use GET for deleting or paying (can be repeated or cached)','Assume the server remembers the previous request']},
+ when:`<p>All browser ↔ server communication, and most APIs (REST).</p>`,
+ src:'Notes p6, p89–91',
+ old:[['Connectionless: the connection closes after every response','OUTDATED','That was HTTP/1.0. HTTP/1.1 keeps connections alive, HTTP/2 multiplexes many requests on one connection, HTTP/3 runs over QUIC (UDP)'],['Plain HTTP on port 80 for normal sites','DISCOURAGED','HTTPS (port 443) for every site; browsers label plain HTTP pages "Not secure"']]},
+state:{title:'State',
+ what:`<p>Because HTTP is <b>stateless</b>, the server needs extra tools to remember a user across requests:</p><ul><li><b>Cookie:</b> small data the server asks the browser to store and send back with every request.</li><li><b>Session:</b> data kept on the server, found using an ID stored in a cookie.</li><li><b>HTTP session</b> (notes): a sequence of request–response transactions.</li></ul>`,
+ why:`<div class="prob"><b>Problem it solves:</b> without state, a shop forgets your cart on every click and you would have to log in on every page.</div>`,
+ how:`<ul><li>Login → server creates session → sends <code>Set-Cookie: SID=abc</code>.</li><li>Every later request carries <code>Cookie: SID=abc</code>.</li><li>Server looks up session abc → "this is Ram, cart = 2 items".</li></ul>`,
+ ex:`<div class="ex"><span class="em">🛍️</span><p>Daraz keeps your cart even after you close the tab; Facebook keeps you logged in for weeks. Both use cookies.</p></div>`,
+ dd:{do:['Store only a session ID in the cookie','Mark login cookies HttpOnly and Secure','Expire sessions after inactivity'],dont:['Store passwords or balances in cookies','Trust cookie values without checking on the server','Forget to clear the session on logout']},
+ when:`<p>Logins, carts, language preferences, "remember me".</p>`,
+ src:'Notes p91 (cookie mechanism added)', added:true},
+ftp:{title:'FTP',
+ what:`<p><b>FTP</b> (File Transfer Protocol) transfers <b>files</b> between computers and offers simple remote file management. URL scheme <code>ftp://</code>.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> moving large files (text or binary) between systems with user login and access control, long before the Web existed.</div><p>Today mainly used to <b>upload website files</b> to a server.</p>`,
+ how:`<ul><li><b>Control connection</b> (port 21): user ID, password, commands.</li><li><b>Data connection</b> (separate TCP connection): the file itself.</li><li><b>Active mode:</b> server opens the data connection to the client.</li><li><b>Passive mode (PASV):</b> client opens it, used when the client is behind a firewall.</li><li>Transfer modes: stream, block, compressed.</li></ul>`,
+ ex:`<div class="ex"><span class="em">📤</span><p>A web developer opens FileZilla, logs in to the hosting server and drags the <code>index.html</code> file up to <code>public_html/</code>.</p></div>`,
+ dd:{do:['Use SFTP/FTPS (encrypted) instead of plain FTP','Use passive mode behind firewalls/NAT','Give each user access only to their folder'],dont:['Send FTP passwords over the open Internet (plain text)','Allow anonymous upload','Confuse FTP with HTTP downloads']},
+ when:`<p>Bulk uploading site files, server backups, legacy systems.</p>`,
+ src:'Notes p91–92',
+ old:[['Opening ftp:// links in a web browser','REMOVED','Chrome 95 and Firefox 90 (2021) removed built-in FTP → download over HTTPS'],['Plain FTP with the password sent in clear text','DISCOURAGED','SFTP (over SSH) or FTPS (FTP over TLS); many hosts also deploy with Git']]},
+csscript:{title:'Client-side scripting',
+ what:`<p><b>Client-side scripting</b>: programs (scripts) sent with the page and <b>run by the user's browser</b>. Examples: <b>JavaScript</b> (by far the most used), VBScript, JScript, Java applets (obsolete).</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> every small action (checking an empty field, opening a menu) used to need a full round trip to the server and a page reload.</div><p>Client scripts react <b>instantly</b>, without contacting the server.</p>`,
+ how:`<ul><li>Server sends HTML containing or linking <code>&lt;script&gt;</code>.</li><li>Browser downloads and runs it.</li><li>Script reads/changes the page (DOM) and responds to events (click, key, submit).</li></ul>`,
+ ex:`<div class="ex"><span class="em">⚡</span><p>Typing in Google shows suggestions instantly; the "password too short" warning on a signup form appears before you submit; image sliders, menus, calculators.</p></div>`,
+ dd:{do:['Use it for instant feedback, UI effects, validation hints','Keep scripts in external .js files','Make the page usable even if JavaScript fails'],dont:['Rely on it for security: users can see and change it','Put secret keys or passwords in JavaScript','Trust client-side validation alone']},
+ when:`<p>UI behaviour, quick checks, animations, anything that does not need the server's data or secrets.</p>`,
+ src:'Notes p8–9',
+ old:[['VBScript as a client-side language','DEPRECATED','Only ever ran in Internet Explorer; Microsoft deprecated it in 2023 → JavaScript'],['JScript','OBSOLETE','Microsoft\'s IE-only dialect → standard JavaScript (ECMAScript)'],['Java applets','REMOVED','Browsers dropped the plug-ins applets need (by ~2017) and Java deprecated the Applet API → JavaScript or WebAssembly']]},
+ssscript:{title:'Server-side scripting',
+ what:`<p><b>Server-side scripting</b>: programs <b>run by the web server</b> when a request arrives, to process input or generate the page. Examples: <b>PHP</b>, JSP, ASP/ASP.NET, Python, Node.js.</p>`,
+ why:`<div class="prob"><b>Problem it solved:</b> pages that depend on databases, logins and access rights cannot be built in the browser, because the browser must never see the database or secrets.</div><p>Main advantage (notes): the response can be <b>customised</b> to the user's requirements, access rights or database queries.</p>`,
+ how:`<ul><li>Request reaches the server.</li><li>Server runs the script (e.g. <code>result.php</code>).</li><li>Script reads the database, applies rules.</li><li>Sends <b>only the resulting HTML</b>: the user never sees the code.</li></ul>`,
+ ex:`<div class="ex"><span class="em">🎓</span><p>TU result: you enter a symbol number; a server script looks it up in the database and returns your marks only. Login, payment, search, dashboards: all server-side.</p></div>`,
+ dd:{do:['Validate every input again on the server','Keep passwords hashed and DB credentials on the server','Use it for anything involving data, money or permissions'],dont:['Trust data just because the browser already validated it','Build SQL by gluing user input (SQL injection)','Use server scripts for pure UI effects (needless round trips)']},
+ when:`<p>Database access, authentication, payments, generating personalised pages, sending email.</p>`,
+ src:'Notes p9',
+ old:[['ASP (Classic ASP) in the list of server languages','OUTDATED','Classic ASP is legacy; Microsoft\'s current platform is ASP.NET Core'],['JSP as a main choice','OUTDATED','Still runs, but new Java web apps mostly use Spring Boot with templates such as Thymeleaf']]},
+layers:{title:'Web layers',
+ what:`<p>The <b>web layer</b> (UI layer) has three sub-layers that should be kept <b>separate</b>:</p><ul><li><b>HTML</b>: content layer (text, images, structure)</li><li><b>CSS</b>: style layer (how it looks)</li><li><b>JavaScript</b>: behaviour layer (what it does)</li></ul>`,
+ why:`<div class="prob"><b>Problem it solves:</b> mixing content, style and script in one file makes every change risky and every page repeat the same code.</div>`,
+ how:`<p>Benefits listed in the notes: <b>shared resources</b> (one CSS file for all pages), <b>faster downloads</b> (cached), <b>multi-person teams</b>, <b>accessibility</b>, <b>backwards compatibility</b> (page still readable without CSS/JS).</p>`,
+ ex:`<div class="ex"><span class="em">🏠</span><p>A house: HTML is the walls and rooms, CSS is the paint and furniture, JavaScript is the electricity and switches. Repainting should not require rebuilding walls.</p></div>`,
+ dd:{do:['Put CSS in external .css files and JS in .js files','Make content readable with CSS/JS turned off','Use classes instead of inline styles'],dont:['Write style="…" on every element','Put onclick code all over the HTML','Hide essential content behind JavaScript only']},
+ when:`<p>Always: it is the standard way to build pages (also called "progressive enhancement").</p>`,
+ src:'Notes p88–89'},
+web2:{title:'Web 1.0/2.0',
+ what:`<ul><li><b>Web 1.0</b> (~1991–2004): <b>read-only</b> web. Owners publish static pages; visitors only read.</li><li><b>Web 2.0</b> (~2004–): <b>read-write</b>, participatory web: users create content, share, comment and collaborate.</li><li><b>Web 3.0</b> (emerging): semantic / decentralised web.</li></ul>`,
+ why:`<div class="prob"><b>Problem Web 2.0 solved:</b> in Web 1.0 only the site owner could add content, so information grew slowly and users had no voice.</div>`,
+ how:`<p><b>Features (book p11):</b> read-write instead of read-only, "guide on the side" instead of top-down, users create, share and collaborate. <b>Advantages:</b> available anywhere, many media, easy to use, active learning communities, every edit tracked, real-time discussion.</p><p>Web 2.0 uses dynamic pages, databases, AJAX and APIs so that users can post, like, edit and share in real time. Key ideas (notes): participatory sharing, <b>interoperability</b>, <b>user-centred design</b>, <b>collaboration</b>, <b>user-generated content</b>.</p>`,
+ ex:`<div class="ex"><span class="em">💬</span><p><b>Web 1.0:</b> old personal homepages, online brochures, early Yahoo directory. <b>Web 2.0:</b> Facebook, YouTube, Wikipedia, blogs, TikTok, Google Docs.</p></div>`,
+ dd:{do:['Say "read-only vs read-write"','Give examples for both','Mention user-generated content and collaboration'],dont:['Say Web 2.0 is a new version of HTTP or HTML','Claim Web 1.0 pages had no links','Mix Web 3.0 claims into exam answers unless asked']},
+ when:`<p>Web 1.0 style still fits simple information sites; Web 2.0 fits communities, social apps and collaborative tools.</p>`,
+ src:'Notes p9 (Web 1.0 and 3.0 added)',
+ old:[['Web 2.0 described as the newest generation (book p11)','OUTDATED','Web 2.0 still dominates, but Web 3.0 ideas (semantic web, decentralised/blockchain apps) and AI-generated content are now discussed too']]},
+email:{title:'Email',
+ what:`<ul><li><b>SMTP</b> (Simple Mail Transfer Protocol): <b>sends</b> email from client to server and between mail servers.</li><li><b>POP</b> (Post Office Protocol, POP3): email client <b>downloads</b> mail from the server (usually then removes it).</li><li><b>IMAP</b>: client <b>syncs</b> mail, which stays on the server.</li></ul>`,
+ why:`<div class="prob"><b>Problem solved:</b> the receiver's computer is not always online, so mail must wait in a server mailbox and be collected later.</div>`,
+ how:`<p>Sender → (SMTP) → sender's mail server → (SMTP) → receiver's mail server → (POP3/IMAP) → receiver's client.</p>`,
+ ex:`<div class="ex"><span class="em">✉️</span><p>Outlook on a laptop sends via SMTP and reads via IMAP, so Gmail on the phone shows the same inbox.</p></div>`,
+ dd:{do:['Remember: SMTP = push/send, POP/IMAP = pull/receive','Prefer IMAP when using many devices','Use encrypted ports (SMTPS/IMAPS)'],dont:['Say SMTP downloads mail','Use POP if you need mail on several devices','Confuse webmail pages (HTTP) with mail protocols']},
+ when:`<p>Any email system; webmail like Gmail also uses SMTP between servers.</p>`,
+ src:'Notes p10 (IMAP added)',
+ old:[['POP for reading mail (book/notes)','OUTDATED','IMAP (or the provider\'s app) keeps mail in sync across phone and laptop'],['SMTP on port 25 for sending from a mail client','DISCOURAGED','Mail submission on port 587 with STARTTLS, or 465 with TLS; port 25 is for server-to-server']]}
+};
+/* ================= ENGINE ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const NS='http://www.w3.org/2000/svg';
+function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||2600)}
+function logTo(el,kind,html){const d=document.createElement('div');d.className=kind;d.innerHTML=html;el.appendChild(d);el.scrollTop=1e9;return d}
+/* svg helpers */
+function sNode(id,x,y,w,h,lab,sub,ic){return `<g id="${id}"><rect class="nd" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10"/>${ic?`<text x="${x}" y="${y-(sub?8:2)}" text-anchor="middle" style="font-size:18px">${ic}</text>`:''}<text class="lab" x="${x}" y="${y+(ic?(sub?10:16):(sub?-2:4))}" text-anchor="middle">${lab}</text>${sub?`<text class="sub" x="${x}" y="${y+(ic?23:13)}" text-anchor="middle">${sub}</text>`:''}</g>`}
+function nodeCls(svg,id,cls){const g=$('#'+id,svg);if(!g)return;const r=$('rect',g);r.classList.remove('hot','okk','err');if(cls)r.classList.add(cls)}
+function dot(svg,color,r){const c=document.createElementNS(NS,'circle');c.setAttribute('r',r||7);c.setAttribute('fill',color||'var(--b)');c.setAttribute('cx',-50);c.setAttribute('cy',-50);svg.appendChild(c);return c}
+function fly(svg,pts,ms,color,label){const raf=document.hidden?f=>setTimeout(()=>f(performance.now()),16):requestAnimationFrame;return new Promise(res=>{const c=dot(svg,color);let t=null;if(label){t=document.createElementNS(NS,'text');t.setAttribute('class','sub');t.setAttribute('text-anchor','middle');t.style.fontWeight='700';t.style.fill=color||'var(--b)';t.textContent=label;svg.appendChild(t)}
+ const seg=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}
+ const t0=performance.now();const step=now=>{let p=Math.min(1,(now-t0)/ms),dist=p*tot,i=0;while(i<seg.length-1&&dist>seg[i]){dist-=seg[i];i++}
+  const f=seg[i]?dist/seg[i]:1,x=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;c.setAttribute('cx',x);c.setAttribute('cy',y);if(t){t.setAttribute('x',x);t.setAttribute('y',y-12)}
+  if(p<1)raf(step);else{c.remove();t&&t.remove();res()}};raf(step)})}
+function segBind(sel,fn){$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
+/* learn cards */
+const TABS=[['what','What','the idea'],['why','Why','the problem it solved'],['how','How','how it works'],['ex','Example','in real life'],['dd','Do · Don\'t','good practice'],['when','When','when to use it'],['old','Now','what changed since the book']];
+const OLDROWS=(rows,withTopic)=>`<table class="ot"><tr>${withTopic?'<th>Topic</th>':''}<th>In the book / notes</th><th>Status</th><th>Use now</th></tr>${rows.map((r,i)=>`<tr style="animation-delay:${Math.min(i,20)*40}ms">${withTopic?`<td><b>${r.topic}</b></td>`:''}<td class="old"><s>${r[0]}</s></td><td><span class="stb ${r[1]}">${r[1]}</span></td><td class="now">${r[2]}${r[3]?`<div class="hint" style="margin-top:3px">${r[3]}</div>`:''}</td></tr>`).join('')}</table>`;
+function lcBody(t,v){return t==='old'?`<p class="hint" style="margin-bottom:8px">Taught in the textbook or notes, but no longer current. Answer the exam from the book, then add the modern replacement.</p>${OLDROWS(v)}`:t==='dd'?`<div class="dd"><div class="do"><h4>Do</h4><ul>${v.do.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="dont"><h4>Don't</h4><ul>${v.dont.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:v}
+function renderLC(el){const k=el.dataset.lc,d=LC[k];if(!d)return;const T=TABS.filter(t=>d[t[0]]);
+ el.innerHTML=`<div class="lc-rail" role="tablist">${T.map((t,i)=>`<button role="tab" data-i="${i}" class="${t[0]==='old'?'warn':''}" title="${t[1]}: ${t[2]}"><b>${String(i+1).padStart(2,'0')}</b><span>${t[1]}</span></button>`).join('')}</div><div class="lc-head"><span class="lc-n"></span><span class="lc-t"></span><span class="lc-s"></span></div><div class="body"></div><div class="lc-src">SOURCE · ${d.src}${d.added?' <span class="added">ADDED</span>':''}</div>`;
+ el._n=T.length;el._step=0;
+ el.go=i=>{i=Math.max(0,Math.min(T.length-1,i));el._step=i;const t=T[i];
+  $$('.lc-rail button',el).forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});
+  el.style.setProperty('--prog',i/((T.length-1)||1));
+  $('.lc-n',el).textContent=String(i+1).padStart(2,'0')+' / '+String(T.length).padStart(2,'0');$('.lc-t',el).textContent=t[1];$('.lc-s',el).textContent=t[2];
+  el.classList.toggle('is-old',t[0]==='old');
+  const b=$('.body',el);b.classList.remove('swap');b.innerHTML=lcBody(t[0],d[t[0]]);
+  let n=0;[...b.children].forEach(x=>{if(x.tagName==='UL'||x.tagName==='OL'||x.classList.contains('dd')){[...x.querySelectorAll('li')].forEach(li=>{li.classList.add('st-in');li.style.setProperty('--i',n++)})}else{x.classList.add('st-in');x.style.setProperty('--i',n++)}});
+  void b.offsetWidth;b.classList.add('swap');if(typeof updBar==='function')updBar()};
+ $$('.lc-rail button',el).forEach(b=>b.onclick=()=>el.go(+b.dataset.i));el.go(0)}
+/* deck */
+const SL=$$('.slide'),ST={i:0,f:0,inited:new Set()};
+const SECS=[...new Set(SL.map(s=>s.dataset.sec))];
+$('#secs').innerHTML=SECS.map(s=>`<button data-s="${s}">${s}</button>`).join('');
+$$('#secs button').forEach(b=>b.onclick=()=>go(SL.findIndex(s=>s.dataset.sec===b.dataset.s)));
+$('#dots').insertAdjacentHTML('beforebegin','<div class="segs" id="segs"></div>');
+$('#segs').innerHTML=SL.map((s,i)=>`<i data-i="${i}" title="${esc(s.dataset.title)}" class="${i&&s.dataset.sec!==SL[i-1].dataset.sec?'gap':''}"></i>`).join('');
+$$('#segs i').forEach(x=>x.onclick=()=>go(+x.dataset.i));
+$$('.lc').forEach(renderLC);
+function frags(s){return $$('.frag',s)}
+function lcOf(s){const l=$('.lc',s);return l&&l.go?l:null}
+function updBar(){const s=SL[ST.i];if(!s)return;const n=frags(s).length,lc=lcOf(s);
+ $('#dots').textContent=n&&ST.f<n?`REVEAL ${ST.f}/${n}`:lc?`STEP ${lc._step+1}/${lc._n}`:'';
+ const more=(ST.f<n)||(lc&&lc._step<lc._n-1);
+ $('#nxtB').textContent=more?'Next step ›':ST.i<SL.length-1?'Next slide →':'End';
+ $('#prvB').disabled=ST.i===0&&ST.f===0&&!(lc&&lc._step>0);
+ $$('#segs i').forEach((x,j)=>{x.classList.toggle('on',j===ST.i);x.classList.toggle('done',j<ST.i)})}
+function render(){const s=SL[ST.i];SL.forEach((x,j)=>x.classList.toggle('on',j===ST.i));
+ frags(s).forEach((f,k)=>f.classList.toggle('in',k<ST.f));
+ if(!ST.inited.has(ST.i)){ST.inited.add(ST.i);const fn=s.dataset.init&&window[s.dataset.init];if(fn)try{fn(s)}catch(e){console.error(s.dataset.init,e)}}
+ $('#cnt').textContent=`${String(ST.i+1).padStart(2,'0')} / ${SL.length}`;$('#prog').style.width=((ST.i+1)/SL.length*100)+'%';
+ $$('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s.dataset.sec));
+ updBar();try{window.BGFX&&BGFX.sec(SECS.indexOf(s.dataset.sec))}catch(e){}
+ try{history.replaceState(null,'','#'+(ST.i+1))}catch(e){}try{localStorage.setItem('wt-u1',ST.i)}catch(e){}}
+function go(i,f,back){const ch=i!==ST.i;ST.i=Math.max(0,Math.min(SL.length-1,i));ST.f=f||0;const s=SL[ST.i];s.scrollTop=0;
+ let k=0;$$('.s-in>*',s).forEach(x=>{if(x.classList.contains('two'))[...x.children].forEach(y=>y.style.setProperty('--k',k++));else x.style.setProperty('--k',k++)});
+ const lc=lcOf(s);if(lc&&(ch||back))lc.go(back?lc._n-1:0);render()}
+function next(){const s=SL[ST.i],n=frags(s).length,lc=lcOf(s);if(ST.f<n){ST.f++;render()}else if(lc&&lc._step<lc._n-1){lc.go(lc._step+1)}else if(ST.i<SL.length-1)go(ST.i+1)}
+function prev(){const s=SL[ST.i],lc=lcOf(s);if(lc&&lc._step>0){lc.go(lc._step-1)}else if(ST.f>0){ST.f--;render()}else if(ST.i>0)go(ST.i-1,frags(SL[ST.i-1]).length,true)}
+function goTitle(t){const i=SL.findIndex(s=>s.dataset.title===t);if(i>=0)go(i)}
+$('#nxtB').onclick=next;$('#prvB').onclick=prev;
+$('#fsB').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#thB').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('wt-theme',r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem('wt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+function buildOv(){$('#ov').innerHTML=SECS.map(sec=>`<h3>${sec}</h3><div class="grid">${SL.map((s,i)=>s.dataset.sec===sec?`<button data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small>${esc(s.dataset.title)}</button>`:'').join('')}</div>`).join('');$$('#ov [data-i]').forEach(b=>b.onclick=()=>{toggleOv(false);go(+b.dataset.i)})}
+function toggleOv(on){const o=$('#ov');on=on===undefined?!o.classList.contains('on'):on;if(on)buildOv();o.classList.toggle('on',on)}
+$('#ovB').onclick=()=>toggleOv();
+/* animated control-room backdrop */
+const BGFX=(function(){if(/jsdom/i.test(navigator.userAgent))return null;const c=document.createElement('canvas');c.id='bgfx';document.body.prepend(c);const gr=document.createElement('div');gr.className='grain';document.body.prepend(gr);
+ let x;try{x=c.getContext('2d')}catch(e){}if(!x)return null;
+ const HUES=[[92,225,230],[255,181,71],[165,139,255],[91,227,155],[255,107,139],[124,196,255],[255,209,102]];let col=HUES[0],tcol=HUES[0];
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,dpr=1,N=[],P=[],t0=performance.now(),last=0;
+ function size(){dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  N=Array.from({length:Math.round(Math.min(46,W/30))},()=>({x:Math.random()*W,y:Math.random()*H*.62,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.12,r:1+Math.random()*1.8}))}
+ size();addEventListener('resize',size);
+ function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<33)return;last=now;const t=(now-t0)/1000;
+  col=col.map((v,i)=>v+(tcol[i]-v)*.05);const C=(a)=>`rgba(${col[0]|0},${col[1]|0},${col[2]|0},${a})`;
+  x.clearRect(0,0,W,H);
+  /* perspective floor */
+  const hz=H*.64,vx=W/2;x.lineWidth=1;
+  for(let i=-14;i<=14;i++){x.strokeStyle=C(.07);x.beginPath();x.moveTo(vx+i*W*.012,hz);x.lineTo(vx+i*W*.16,H);x.stroke()}
+  const off=still?0:(t*.35)%1;for(let j=0;j<14;j++){const p=Math.pow((j+off)/14,2.2),y=hz+(H-hz)*p;x.strokeStyle=C(.03+p*.1);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+  const g=x.createLinearGradient(0,hz-60,0,hz+40);g.addColorStop(0,C(0));g.addColorStop(.6,C(.08));g.addColorStop(1,C(0));x.fillStyle=g;x.fillRect(0,hz-60,W,100);
+  /* nodes + links */
+  if(!still)N.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H*.62)n.vy*=-1});
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=C(.12*(1-d/150));x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  N.forEach(n=>{x.fillStyle=C(.5);x.beginPath();x.arc(n.x,n.y,n.r,0,7);x.fill()});
+  /* packets travelling along links */
+  if(!still&&Math.random()<.08&&P.length<10){const a=N[Math.random()*N.length|0];let best=null,bd=1e9;N.forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(b!==a&&d<bd){bd=d;best=b}});if(best)P.push({a,b:best,p:0})}
+  P=P.filter(k=>{k.p+=.025;const px=k.a.x+(k.b.x-k.a.x)*k.p,py=k.a.y+(k.b.y-k.a.y)*k.p;x.fillStyle=C(.9);x.shadowColor=C(1);x.shadowBlur=10;x.beginPath();x.arc(px,py,2.2,0,7);x.fill();x.shadowBlur=0;return k.p<1})}
+ requestAnimationFrame(frame);
+ return{sec:i=>{tcol=HUES[(i<0?0:i)%HUES.length]}}})();
+window.BGFX=BGFX;
+addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable))return;if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next()}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if(k==='o'||k==='O')toggleOv();else if(k==='t'||k==='T')$('#thB').click();else if(k==='f'||k==='F')$('#fsB').click();else if(k==='Escape')toggleOv(false);else if(k==='Home')go(0);else if(k==='End')go(SL.length-1)});
+/* ================= SIMS 1 ================= */
+function initTitle(s){const svg=$('#titleNet');const N=[[60,180],[150,80],[160,280],[270,170],[380,70],[390,290],[470,180],[260,40],[270,320]];
+ const E=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6],[1,7],[7,4],[2,8],[8,5]];
+ svg.innerHTML=E.map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" class="wire"/>`).join('')+N.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===0||i===6?16:10}" fill="${i===0?'var(--o)':i===6?'var(--g)':'var(--pan2)'}" stroke="var(--line)" stroke-width="2"/>`).join('')+`<text x="60" y="215" text-anchor="middle" class="sub">you</text><text x="470" y="215" text-anchor="middle" class="sub">server</text>`;
+ const routes=[[0,1,3,4,6],[0,2,3,5,6],[0,1,7,4,6],[0,2,8,5,6]];let k=0;
+ setInterval(()=>{if(!s.classList.contains('on'))return;const r=routes[k++%routes.length];fly(svg,r.map(i=>N[i]),1600,k%2?'var(--b)':'var(--v)').then(()=>fly(svg,r.slice().reverse().map(i=>N[i]),1600,'var(--g)'))},1500);
+ $('#roadmap').innerHTML=SECS.filter(x=>x!=='Start').map(x=>`<button class="chip" data-s="${x}">${x}</button>`).join('');
+ $$('#roadmap button').forEach(b=>b.onclick=()=>go(SL.findIndex(z=>z.dataset.sec===b.dataset.s)))}
+
+const STEPS10=['Check browser cache','DNS lookup (name → IP)','TCP connection','TLS handshake (https)','HTTP request sent','Server picks virtual host','Server-side script runs','Database query','HTTP response (200 OK)','Browser renders HTML, CSS, JS'];
+function initWarm(){let n=0;$('#warmGuess').innerHTML=STEPS10.map((t,i)=>`<button class="chip" data-i="${i}">${i+1}. ${t}</button>`).join('');
+ $$('#warmGuess .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('ok');n=$$('#warmGuess .chip.ok').length;$('#warmN').textContent=n+' / 10'});
+ $('#warmGo').onclick=()=>{JURL=$('#warmUrl').value.trim()||JURL;toast('Saved. We will trace '+JURL+' on the "full journey" slide.')}}
+
+/* Internet routing */
+function initNet(){const svg=$('#netSvg');
+ const P={ph:[40,165,'📱','Your phone','Wi-Fi + 4G'],a:[150,70,'🏢','ISP 1','fibre'],b:[150,260,'📶','ISP 2','mobile'],x:[290,165,'🔀','Exchange','IXP'],i1:[410,70,'🌐','Intl link 1','undersea/land'],i2:[410,260,'🌐','Intl link 2','undersea/land'],sv:[520,165,'🖥️','Video server','another country']};
+ const E=[['ph','a'],['ph','b'],['a','x'],['b','x'],['a','i1'],['b','i2'],['x','i1'],['x','i2'],['i1','sv'],['i2','sv']];const dead=new Set();
+ const draw=()=>{svg.innerHTML=E.map(([u,v],k)=>`<line data-k="${k}" x1="${P[u][0]}" y1="${P[u][1]}" x2="${P[v][0]}" y2="${P[v][1]}" class="wire ${dead.has(k)?'dead':''}" style="stroke-width:7;stroke-opacity:${dead.has(k)?1:.6};cursor:pointer"/>`).join('')+Object.entries(P).map(([id,[x,y,ic,l,s]])=>sNode('n_'+id,x,y,id==='ph'||id==='sv'?80:84,54,l,s,ic)).join('');
+  $$('line',svg).forEach(l=>l.onclick=()=>{const k=+l.dataset.k;dead.has(k)?dead.delete(k):dead.add(k);draw();logTo($('#netLog'),'warn',`✂ Cable ${P[E[k][0]][3]} ↔ ${P[E[k][1]][3]} ${dead.has(k)?'cut':'repaired'}.`)})};
+ const route=()=>{const adj={};E.forEach(([u,v],k)=>{if(dead.has(k))return;(adj[u]=adj[u]||[]).push(v);(adj[v]=adj[v]||[]).push(u)});const prev={ph:null},q=['ph'];while(q.length){const u=q.shift();if(u==='sv')break;(adj[u]||[]).forEach(v=>{if(!(v in prev)){prev[v]=u;q.push(v)}})}if(!('sv' in prev))return null;const p=[];for(let u='sv';u;u=prev[u])p.unshift(u);return p};
+ draw();let busy=false;
+ $('#netSend').onclick=async()=>{if(busy)return;busy=true;const r=route();if(!r){logTo($('#netLog'),'bad','✖ No working path. The video cannot load. (Every route is cut.)');busy=false;return}
+  logTo($('#netLog'),'info',`Route chosen by routers: ${r.map(x=>P[x][3]).join(' → ')}`);
+  for(let p=1;p<=3;p++){fly(svg,r.map(x=>P[x]),1300,'var(--b)','#'+p);await sleep(300)}await sleep(1100);
+  logTo($('#netLog'),'ok','✓ 3 packets arrived and were put back in order (TCP). Cut a cable on this route and send again.');busy=false};
+ $('#netReset').onclick=()=>{dead.clear();draw();$('#netLog').innerHTML=''}}
+
+const TL=[['1969','ARPANET','4 university computers in the USA linked by packet switching.','Problem: sharing scarce, expensive computers between research sites.','🖧 4 hosts'],
+ ['1971','Email','Ray Tomlinson sends the first network email using @.','Problem: messages between people on different machines.','✉️'],
+ ['1983','TCP/IP','ARPANET switches to TCP/IP on 1 January 1983: the "Internet" is born.','Problem: different networks spoke different languages.','🔌 one language'],
+ ['1989','WWW idea','Tim Berners-Lee at CERN proposes hypertext over the Internet.','Problem: researchers could not find or link each other\'s documents.','📄🔗📄'],
+ ['1991','First website','The Web is opened to the public; first site at CERN.','Problem: publishing needed to be open to anyone.','🌐'],
+ ['1993','Mosaic','First popular graphical browser: images inside pages.','Problem: text-only browsers scared ordinary users away.','🖼️'],
+ ['1994','W3C','World Wide Web Consortium founded to create common standards.','Problem: browser vendors were inventing incompatible HTML.','📏'],
+ ['mid-1990s','Nepal online','Commercial Internet and email services start in Nepal.','Problem: international communication was by costly phone and fax.','🇳🇵'],
+ ['2004','Web 2.0','Term popularised: users create content (blogs, wikis, social media).','Problem: only site owners could publish.','💬'],
+ ['2007','Mobile web','Smartphones bring the full Web to pockets.','Problem: the Web was tied to desks.','📱'],
+ ['2014','HTML5','HTML5 becomes a W3C Recommendation: video, audio, canvas without plug-ins.','Problem: Flash and other plug-ins were slow and insecure.','🎬'],
+ ['today','5.5 billion users','About two-thirds of the world is online (ITU estimate, 2024).','Problem now: speed, security, privacy and reaching the last third.','🌍']];
+function initTimeline(){$('#tl').innerHTML=TL.map((t,i)=>`<button data-i="${i}"><i></i><b>${t[0]}</b><span>${t[1]}</span></button>`).join('');
+ const show=i=>{$$('#tl button').forEach((b,j)=>b.classList.toggle('on',j<=i));const t=TL[i];$('#tlBody').innerHTML=`<span class="pill">${t[0]}</span><h3 style="font-size:1.4em;margin:8px 0">${t[1]}</h3><p>${t[2]}</p><div class="prob"><b>${t[3].split(':')[0]}:</b>${t[3].split(':').slice(1).join(':')}</div>`;$('#tlViz').innerHTML=`<div class="big" style="font-size:3.4rem">${t[4]}</div>`};
+ $$('#tl button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0)}
+
+/* Intranet */
+function initIntra(){const svg=$('#inSvg');
+ svg.innerHTML=`<rect x="250" y="12" width="300" height="276" rx="14" fill="var(--g2)" stroke="var(--g)" stroke-dasharray="5 4"/><text x="400" y="30" text-anchor="middle" class="lab" style="fill:var(--g)">Company network (intranet)</text>
+ <rect x="410" y="200" width="130" height="80" rx="10" fill="var(--v2)" stroke="var(--v)" stroke-dasharray="4 3"/><text x="475" y="216" text-anchor="middle" class="sub" style="fill:var(--v)">extranet area</text>
+ <ellipse cx="80" cy="150" rx="70" ry="44" fill="var(--b2)" stroke="var(--b)"/><text x="80" y="155" text-anchor="middle" class="lab">Internet</text>`+
+ sNode('fw',260,150,62,70,'Firewall','','🧱')+sNode('portal',470,100,120,56,'Staff portal','leave, salary','🗂️')+sNode('ext',475,252,110,46,'Order status','for partners','📦')+sNode('staff',340,230,90,48,'Staff PC','in office','👩‍💼')+
+ sNode('public',40,40,70,44,'Public','','🌍')+sNode('partner',40,260,70,44,'Partner','','🤝')+sNode('remote',150,260,74,44,'Staff','at home','🏠');
+ const L=$('#inLog'),P={fw:[260,150],portal:[470,100],ext:[475,252],staff:[340,230],public:[40,40],partner:[40,260],remote:[150,260],net:[80,150]};
+ let busy=false;
+ $$('[data-who]').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;const w=b.dataset.who,vpn=$('#inVpn').checked;['fw','portal','ext'].forEach(i=>nodeCls(svg,i));
+  if(w==='staff'){await fly(svg,[P.staff,P.portal],800,'var(--g)');nodeCls(svg,'portal','okk');logTo(L,'ok','✓ Staff PC is inside the LAN: portal opens. No firewall crossing needed.')}
+  else if(w==='public'){await fly(svg,[P.public,P.net,P.fw],900,'var(--r)');nodeCls(svg,'fw','err');logTo(L,'bad','✖ Blocked by the firewall. The staff portal is not published on the Internet.')}
+  else if(w==='partner'){await fly(svg,[P.partner,P.net,P.fw,P.ext],1100,'var(--v)');nodeCls(svg,'ext','okk');logTo(L,'warn','🔑 Partner logs in to the extranet: sees order status only. Staff portal stays hidden.')}
+  else{if(!vpn){await fly(svg,[P.remote,P.net,P.fw],900,'var(--r)');nodeCls(svg,'fw','err');logTo(L,'bad','✖ Staff at home is "outside": blocked. Tick "VPN on" and try again.')}
+   else{await fly(svg,[P.remote,P.net,P.fw,P.portal],1200,'var(--g)');nodeCls(svg,'portal','okk');logTo(L,'ok','🔒 VPN tunnel makes the home laptop part of the company network: portal opens.')}}
+  busy=false})}
+
+/* Web vs Internet sort */
+const SORT=[['Reading Wikipedia in Chrome','web'],['Watching YouTube in a browser','web'],['Filling the TU exam form online','web'],['Gmail opened in a browser','web'],['Google search','web'],['WhatsApp chat','net'],['Outlook app sending mail (SMTP)','net'],['Online multiplayer game','net'],['Zoom / Viber video call','net'],['Uploading files with FTP','net']];
+function initSort(){let sel=null;const reset=()=>{sel=null;const items=SORT.map(x=>x).sort(()=>Math.random()-.5);$('#sortPool').innerHTML=items.map(([t,c])=>`<button class="chip" data-c="${c}">${t}</button>`).join('');$$('.bin .chips').forEach(b=>b.innerHTML='');$('#sortRes').textContent='';bind()};
+ const bind=()=>$$('#sortPool .chip, .bin .chip').forEach(c=>c.onclick=e=>{e.stopPropagation();$$('.chip.on').forEach(x=>x.classList.remove('on'));sel=c;c.classList.add('on')});
+ $$('.bin').forEach(b=>b.onclick=()=>{if(!sel)return;sel.classList.remove('on','ok','no');$('.chips',b).appendChild(sel);sel=null});
+ $('#sortCheck').onclick=()=>{let ok=0,tot=0;$$('.bin .chip').forEach(c=>{tot++;const r=(c.closest('.bin').id==='binWeb')===(c.dataset.c==='web');c.classList.toggle('ok',r);c.classList.toggle('no',!r);if(r)ok++});$('#sortRes').innerHTML=`${ok} / ${SORT.length} correct${tot<SORT.length?' (place all)':''}. Rule: if it is a browser showing pages over HTTP, it is the Web.`};
+ $('#sortReset').onclick=reset;reset()}
+
+/* Hypertext */
+const HY={'http://encyclopedia.example/nepal':{sv:'encyclopedia.example',t:'Nepal',b:'<b>Nepal</b> is a country in South Asia. Its capital is <a data-go="http://encyclopedia.example/kathmandu">Kathmandu</a>. It is home to <a data-go="http://tourism.example/everest">Mount Everest</a>. Higher education: <a data-go="http://university.example/about">Tribhuvan University</a>.'},
+ 'http://encyclopedia.example/kathmandu':{sv:'encyclopedia.example',t:'Kathmandu',b:'<b>Kathmandu</b> is the capital of <a data-go="http://encyclopedia.example/nepal">Nepal</a>. Same server, different page.'},
+ 'http://tourism.example/everest':{sv:'tourism.example',t:'Everest treks',b:'<b>Mount Everest</b> (8,849 m). Trekking season: spring and autumn. This page lives on a <i>different server</i>. Back to <a data-go="http://encyclopedia.example/nepal">Nepal</a>.'},
+ 'http://university.example/about':{sv:'university.example',t:'About the university',b:'<b>Tribhuvan University</b> runs the BSc CSIT programme. Third server, reached by one click. See <a data-go="http://encyclopedia.example/kathmandu">Kathmandu</a>.'}};
+function initHyper(){const hist=[];const open=(u,push)=>{const p=HY[u];if(push!==false)hist.push(u);$('#hyUrl').textContent=u;$('#hyPage').innerHTML=`<h3 style="margin-bottom:8px">${p.t}</h3><p style="line-height:1.8">${p.b}</p>`;
+  $$('#hyPage a').forEach(a=>{a.style.cssText='color:var(--b);text-decoration:underline;cursor:pointer';a.onclick=()=>open(a.dataset.go)});
+  $('#hyTrail').insertAdjacentHTML('beforeend',`<span class="chip" style="padding:2px 8px;font-size:.8em">${p.sv}</span>`)};
+ $('#hyBack').onclick=()=>{if(hist.length>1){hist.pop();open(hist[hist.length-1],false)}};open('http://encyclopedia.example/nepal')}
+
+/* Static vs dynamic */
+function initStatic(){let who='guest',tm='am';const U={guest:null,ram:{n:'Ram',fav:'Buff momo',orders:14},sita:{n:'Sita',fav:'Veg thukpa',orders:3}};
+ const draw=()=>{const u=U[who];
+  $('#sdS').innerHTML=`<b>Momo House · Menu</b><p class="hint">last edited 3 months ago</p><ul style="margin:6px 0 0;padding-left:1.1em"><li>Chicken momo · Rs 180</li><li>Veg momo · Rs 150</li><li>Thukpa · Rs 200</li></ul><p class="hint" style="margin-top:6px">Everyone sees exactly this.</p>`;
+  const meal=tm==='am'?'Breakfast specials (until 11 AM)':'Dinner specials';
+  $('#sdD').innerHTML=`<b>${u?'Namaste, '+u.n+'! 👋':'Welcome, guest'}</b><p class="hint">${meal}</p><ul style="margin:6px 0 0;padding-left:1.1em">${tm==='am'?'<li>Sel roti + tea · Rs 120</li><li>Aloo paratha · Rs 150</li>':'<li>Chicken momo · Rs 180</li><li>Thakali set · Rs 450</li>'}${u?`<li><b>Your usual: ${u.fav}</b></li>`:''}</ul>${u?`<p class="hint" style="margin-top:6px">⭐ ${u.orders} orders · ${u.orders>10?'10% loyalty discount applied':'4 more orders for a discount'}</p>`:'<p class="hint" style="margin-top:6px">Log in for your favourites.</p>'}`;
+  const L=$('#sdLog');L.innerHTML='';logTo(L,'info','<b>Static:</b> GET /menu.html → server finds the file → sends it unchanged.');
+  logTo(L,'ok',`<b>Dynamic:</b> GET /menu.php → PHP runs → reads cookie (${u?'user='+u.n:'no login'}) → checks time (${tm==='am'?'9 AM':'8 PM'}) → SELECT from database → builds HTML just for this visitor.`)};
+ segBind('#sdWho',v=>{who=v;draw()});segBind('#sdTime',v=>{tm=v;draw()});draw()}
+/* ================= SIMS 2 ================= */
+/* DNS */
+function initDns(){const svg=$('#dnsSvg'),L=$('#dnsLog');const P={br:[60,125],rs:[220,125],root:[420,35],tld:[470,125],au:[420,215]};
+ const IP={'www.tu.edu.np':'203.0.113.25','www.daraz.com.np':'203.0.113.80','www.google.com':'203.0.113.142'};
+ let bc={},rc={},q=[],busy=false;
+ const draw=()=>{svg.innerHTML=[['br','rs'],['rs','root'],['rs','tld'],['rs','au']].map(([a,b])=>`<line class="wire" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')+
+  sNode('d_br',...P.br,100,62,'Browser + OS','cache','🧭')+sNode('d_rs',...P.rs,110,62,'Resolver','ISP / 8.8.8.8','🔁')+sNode('d_root',...P.root,110,54,'Root server','"."','🌳')+sNode('d_tld',...P.tld,110,54,'TLD server','top-level domain','🏷️')+sNode('d_au',...P.au,130,54,'Authoritative','domain\'s own NS','📒')};
+ const plan=name=>{const tld='.'+name.split('.').pop(),dom=name.split('.').slice(1).join('.'),ip=IP[name];const S=[];
+  S.push({f:'br',t:'br',m:`Browser/OS cache: is ${name} there?`,run:()=>bc[name]?'hit':'miss'});
+  return S.concat([{f:'br',t:'rs',m:`Browser → resolver: "IP of ${name}?"`,need:'miss'},
+   {f:'rs',t:'rs',m:'Resolver checks its own cache',run:()=>rc[name]?'rhit':'rmiss',need:'miss'},
+   {f:'rs',t:'root',m:`Resolver → root: "who handles ${tld}?" · root: "ask the ${tld} TLD server"`,need:'rmiss',back:true},
+   {f:'rs',t:'tld',m:`Resolver → ${tld} TLD: "who handles ${dom}?" · TLD: "ask ns1.${dom}"`,need:'rmiss',back:true,lab:tld},
+   {f:'rs',t:'au',m:`Resolver → ns1.${dom}: "IP of ${name}?" · answer: <b>${ip}</b> (TTL 3600 s)`,need:'rmiss',back:true},
+   {f:'rs',t:'br',m:`Resolver → browser: <b>${name} = ${ip}</b> (both cache it)`,need:'miss',fin:true}])};
+ let state='',cur='';
+ const step=async()=>{if(busy)return false;if(!q.length)return false;busy=true;const s=q.shift();
+  if(s.need==='miss'&&state==='hit'){busy=false;return step()} if(s.need==='rmiss'&&state==='rhit'){busy=false;return step()}
+  if(s.lab){const t=$('#d_tld .sub',svg);if(t)t.textContent=s.lab+' TLD'}
+  ['d_br','d_rs','d_root','d_tld','d_au'].forEach(i=>nodeCls(svg,i));nodeCls(svg,'d_'+s.t,'hot');
+  if(s.f!==s.t){await fly(svg,[P[s.f],P[s.t]],650,'var(--b)');if(s.back)await fly(svg,[P[s.t],P[s.f]],550,'var(--g)')}else await sleep(300);
+  if(s.run){const r=s.run();if(r==='hit'){state='hit';logTo(L,'ok',`✓ ${s.m} <b>Yes</b> (cached ${bc[cur]}). Done in ~0 ms, no network needed.`);q=[];busy=false;return false}
+   if(r==='rhit'){state='rhit';logTo(L,'ok',`✓ ${s.m}: <b>hit</b>, answers immediately (${rc[cur]}).`)}else{if(state!=='hit')state=r==='miss'?'miss':state;logTo(L,'info',`${s.m}: miss`)}}
+  else logTo(L,s.fin?'ok':'info',s.m);
+  if(s.fin){bc[cur]=IP[cur];rc[cur]=IP[cur];logTo(L,'warn','Now press Resolve again: the second lookup comes from cache.')}
+  busy=false;return q.length>0};
+ const start=()=>{cur=$('#dnsName').value;q=plan(cur);state='';L.innerHTML='';draw()};
+ $('#dnsGo').onclick=async()=>{start();while(await step()){await sleep(250)}};
+ $('#dnsStep').onclick=()=>{if(!q.length)start();step()};
+ $('#dnsFlush').onclick=()=>{bc={};rc={};q=[];L.innerHTML='';draw();toast('Browser and resolver caches cleared')};draw()}
+
+/* URL */
+function initUrl(){const inp=$('#urlIn');const pres=['https://www.google.com/search?q=tu+result&hl=en#top','http://localhost:8080/admin/index.php?id=5','https://user:pass@shop.example.com.np:8443/cart/items?sort=price#reviews','ftp://files.example.com/notes/unit1.pdf','mailto:info@example.com'];
+ $('#urlPre').innerHTML=pres.map(p=>`<button class="btn" style="font-family:var(--fm);font-size:11px;padding:3px 8px">${esc(p.length>34?p.slice(0,32)+'…':p)}</button>`).join('');
+ $$('#urlPre button').forEach((b,i)=>b.onclick=()=>{inp.value=pres[i];draw()});
+ const C={scheme:'var(--o)',user:'var(--r)',host:'var(--b)',port:'var(--y)',path:'var(--g)',query:'var(--v)',frag:'var(--c)'};
+ const M={scheme:'Protocol to use',user:'Login in the URL (unsafe: visible everywhere)',host:'Domain name (or IP) → found with DNS',port:'TCP port on the server',path:'Which resource on that server',query:'Data sent to the server (key=value pairs)',frag:'Spot inside the page: handled by the browser only'};
+ const draw=()=>{let u;try{u=new URL(inp.value.trim())}catch(e){$('#urlBar').innerHTML='<span class="bad">Not a valid absolute URL. It needs a scheme, e.g. https://</span>';$('#urlTab').innerHTML='';$('#urlNote').textContent='';return}
+  const parts=[];parts.push(['scheme',u.protocol]);
+  if(u.host||u.protocol.match(/^(https?|ftp):/)){parts.push(['sep','//']);if(u.username)parts.push(['user',u.username+(u.password?':'+u.password:'')+'@']);parts.push(['host',u.hostname]);if(u.port)parts.push(['port',':'+u.port]);parts.push(['path',u.pathname])}else parts.push(['path',u.pathname]);
+  if(u.search)parts.push(['query',u.search]);if(u.hash)parts.push(['frag',u.hash]);
+  $('#urlBar').innerHTML=parts.map(([k,v])=>k==='sep'?`<span style="color:var(--mut)">${esc(v)}</span>`:`<span style="color:${C[k]};border-bottom:3px solid ${C[k]};padding-bottom:2px">${esc(v)}</span>`).join('');
+  const def={'http:':'80','https:':'443','ftp:':'21'}[u.protocol];
+  $('#urlTab').innerHTML='<tr><th>Part</th><th>Value</th><th>Meaning</th></tr>'+parts.filter(p=>p[0]!=='sep').map(([k,v])=>`<tr><td style="color:${C[k]};font-weight:700">${k}</td><td class="mono">${esc(v)}</td><td>${M[k]}</td></tr>`).join('')+
+   (!u.port&&def?`<tr><td style="color:${C.port};font-weight:700">port</td><td class="mono">(${def})</td><td>Not written, so the default for ${u.protocol.replace(':','')} is used</td></tr>`:'')+
+   [...u.searchParams].map(([a,b])=>`<tr><td></td><td class="mono">${esc(a)} = ${esc(b)}</td><td>query parameter</td></tr>`).join('');
+  const n=[];if(u.hash)n.push('The #fragment is never sent to the server.');if(u.protocol==='http:')n.push('http:// is not encrypted: avoid for logins.');if(u.username)n.push('Never put passwords in URLs: they end up in history and logs.');if(u.hostname==='localhost')n.push('localhost = this computer (127.0.0.1), used while developing.');$('#urlNote').textContent=n.join(' ')};
+ inp.value=pres[0];inp.oninput=draw;draw()}
+
+/* Browser */
+function initBrowser(){const parts=[['title','Title bar','Shows the title of the current page (from the &lt;title&gt; tag). Notes p8.','#2b3a55','Momo House · Menu — Browser'],['menu','Menu bar','Drop-down menus: File, Edit, View, History, Bookmarks, Help. Modern browsers hide it behind ☰.','var(--pan2)','File   Edit   View   History   Bookmarks   Help'],['nav','Navigation toolbar','Back, forward, refresh/reload, home, print. Lets the user move between pages.','var(--pan2)','◀  ▶  ⟳  ⌂'],['addr','Address bar','Where you type or see the URL. Also shows 🔒 for HTTPS.','var(--pan2)','🔒 https://momo-house.com.np/menu'],['client','Client area','The display window where the page itself is drawn (rendered HTML + CSS + JS).','var(--scr,#fff)',''],['scroll','Scroll bars','Move up/down or sideways to see the rest of the page.','var(--pan2)',''],['status','Status bar','Bottom bar: shows loading progress and the URL of the link under the mouse.','var(--pan2)','Waiting for momo-house.com.np…']];
+ $('#brMock').innerHTML=`<div data-p="title" style="background:#2b3a55;color:#fff;padding:5px 9px;font-weight:700">${parts[0][4]}</div><div data-p="menu" style="padding:3px 9px;border-bottom:1px solid var(--line);background:var(--pan2)">${parts[1][4]}</div><div style="display:flex;gap:6px;padding:5px 7px;background:var(--pan2);border-bottom:1px solid var(--line)"><span data-p="nav" style="padding:2px 6px">${parts[2][4]}</span><span data-p="addr" style="flex:1;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:2px 10px">${parts[3][4]}</span></div><div style="display:flex;height:120px"><div data-p="client" style="flex:1;padding:10px;background:var(--pan)"><b>Momo House</b><p class="hint">Chicken momo · Rs 180</p><p class="hint" style="color:var(--b);text-decoration:underline">See full menu</p></div><div data-p="scroll" style="width:14px;background:var(--pan2);border-left:1px solid var(--line);position:relative"><div style="position:absolute;top:6px;left:2px;right:2px;height:40px;border-radius:5px;background:var(--line)"></div></div></div><div data-p="status" style="padding:3px 9px;border-top:1px solid var(--line);background:var(--pan2);color:var(--mut)">${parts[6][4]}</div>`;
+ $$('#brMock [data-p]').forEach(el=>{el.style.cursor='pointer';el.style.transition='box-shadow .2s';el.onclick=()=>{$$('#brMock [data-p]').forEach(x=>x.style.boxShadow='');el.style.boxShadow='inset 0 0 0 3px var(--o)';const p=parts.find(x=>x[0]===el.dataset.p);$('#brInfo').innerHTML=`<b style="color:var(--o)">${p[1]}</b><p>${p[2]}</p>`}});
+ $('#brInfo').innerHTML='<span class="hint">Click any part of the window above.</span>';
+ const n=navigator;$('#brUA').innerHTML=`<span class="c">// YOUR browser, right now, as a server sees it</span>\n<span class="k">User-Agent:</span> <span class="s">${esc(n.userAgent)}</span>\n<span class="k">Accept-Language:</span> ${esc(n.language||'')}\n<span class="k">Cookies enabled:</span> ${n.cookieEnabled}   <span class="k">Screen:</span> ${screen.width}×${screen.height}`}
+
+/* Web server */
+function initServer(){const V={'momo-house.com.np':{root:'/var/www/momo',f:{'/':['index.html','text/html',2048],'/menu.php':['menu.php','PROGRAM',1532],'/logo.png':['logo.png','image/png',18420],'/style.css':['style.css','text/css',3310],'/secret.txt':['secret.txt','DENY',0]}},
+ 'himal-treks.com':{root:'/var/www/himal',f:{'/':['index.html','text/html',4120],'/logo.png':['logo.png','image/png',22011],'/style.css':['style.css','text/css',2804],'/secret.txt':['secret.txt','DENY',0]}}};
+ const pipe=$('#svPipe');const row=(n,t,cls)=>`<div class="log"><div class="${cls||'info'}"><b>${n}.</b> ${t}</div></div>`;let busy=false;
+ $('#svGo').onclick=async()=>{if(busy)return;busy=true;const h=$('#svHost').value,p=$('#svPath').value;pipe.innerHTML='';const add=async(n,t,c)=>{pipe.insertAdjacentHTML('beforeend',row(n,t,c));await sleep(420)};
+  await add(1,`Receive request via TCP port 80: <code>GET ${p} HTTP/1.1</code> · <code>Host: ${h}</code>`);
+  const vh=V[h];let code,ct='-',len=0;
+  if(!vh){await add(2,`Host <code>${h}</code> matches no virtual host on this server`,'bad');code=404;await add(3,'Respond <b>404 Not Found</b> (or the server\'s default site)','bad')}
+  else{await add(2,`Host header → virtual host <b>${h}</b> (document root <code>${vh.root}</code>). Both sites share one IP address.`,'ok');const r=vh.f[p];
+   if(!r){code=404;await add(3,`Map <code>${p}</code> → <code>${vh.root}${p}</code>: file does not exist`,'bad');await add(4,'Respond <b>404 Not Found</b>','bad')}
+   else if(r[1]==='DENY'){code=403;await add(3,`Map <code>${p}</code> → protected file`,'warn');await add(4,'Access rule says no → <b>403 Forbidden</b>','bad')}
+   else if(r[1]==='PROGRAM'){code=200;ct='text/html';len=r[2];await add(3,`Map <code>${p}</code> → a <b>program</b>: run PHP, capture its output`,'warn');await add(4,'Output is HTML → <code>Content-Type: text/html</code>','ok');await add(5,`Respond <b>200 OK</b>, ${len} bytes generated`,'ok')}
+   else{code=200;ct=r[1];len=r[2];await add(3,`Map <code>${p}</code> → <b>file</b> <code>${vh.root}/${r[0]}</code>`,'ok');await add(4,`MIME type of .${r[0].split('.').pop()} → <code>Content-Type: ${ct}</code>`,'ok');await add(5,`Respond <b>200 OK</b>, send ${len} bytes`,'ok')}}
+  const d=new Date(),pad=x=>String(x).padStart(2,'0'),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  $('#svLogT').insertAdjacentHTML('beforeend',`<span class="c">${h}</span> 203.0.113.7 - - [${pad(d.getDate())}/${mo}/${d.getFullYear()}:${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} +0545] "GET ${p} HTTP/1.1" <span class="${code===200?'g':'r'}">${code}</span> ${len||'-'}\n`);$('#svLogT').scrollTop=1e9;busy=false};
+ $('#svLogT').innerHTML='<span class="c"># access.log : every request is logged (step 6)</span>\n'}
+
+/* Client/server vs P2P */
+function initCS(){const svg=$('#csSvg');let mode='cs',down=false,busy=false;const C=[[60,50],[60,210],[280,230],[500,210],[500,50]],S=[280,110];
+ const draw=()=>{let h='';if(mode==='cs'){C.forEach(c=>h+=`<line class="wire ${down?'dead':''}" x1="${c[0]}" y1="${c[1]}" x2="${S[0]}" y2="${S[1]}"/>`);h+=sNode('cs_s',...S,110,62,'Server',down?'DOWN':'shares data','🖥️')}
+  else{for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)h+=`<line class="wire" x1="${C[i][0]}" y1="${C[i][1]}" x2="${C[j][0]}" y2="${C[j][1]}"/>`}
+  C.forEach((c,i)=>h+=sNode('cs_c'+i,...c,84,46,mode==='cs'?'Client '+(i+1):'Peer '+(i+1),mode==='cs'?'requests':(down&&i===2?'offline':'has part '+(i+1)),'💻'));svg.innerHTML=h;if(down&&mode==='cs')nodeCls(svg,'cs_s','err');if(down&&mode==='p2p')nodeCls(svg,'cs_c2','err')};
+ const stat=(a,b,t)=>$('#csStat').innerHTML=`<span class="pill">Succeeded: <b class="ok">${a}</b></span><span class="pill">Failed: <b class="bad">${b}</b></span><span class="hint">${t}</span>`;
+ segBind('#csMode',v=>{mode=v;down=false;draw();stat(0,0,'')});
+ $('#csSend').onclick=async()=>{if(busy)return;busy=true;let ok=0,bad=0;
+  if(mode==='cs'){await Promise.all(C.map(async(c,i)=>{await sleep(i*120);if(down){await fly(svg,[c,[(c[0]+S[0])/2,(c[1]+S[1])/2]],500,'var(--r)');nodeCls(svg,'cs_c'+i,'err');bad++}else{await fly(svg,[c,S],600,'var(--b)');await fly(svg,[S,c],600,'var(--g)');nodeCls(svg,'cs_c'+i,'okk');ok++}}));
+   stat(ok,bad,down?'Single point of failure: one server down → nobody is served.':'Each client sent a small query and got a small answer. Data stays in one place.')}
+  else{await Promise.all(C.map(async(c,i)=>{if(down&&i===2)return;const others=C.map((x,j)=>j).filter(j=>j!==i&&!(down&&j===2));await sleep(i*100);await Promise.all(others.slice(0,2).map(j=>fly(svg,[C[j],c],700,'var(--v)')));nodeCls(svg,'cs_c'+i,'okk');ok++}));
+   stat(ok,down?1:0,down?'One peer offline, the rest still share. But no central control, backup or security.':'Every peer is both client and server: they share parts with each other.')}
+  busy=false};
+ $('#csKill').onclick=()=>{down=true;draw();toast(mode==='cs'?'The server crashed. Now send requests.':'Peer 3 went offline. Now send requests.')};
+ $('#csFix').onclick=()=>{down=false;draw();stat(0,0,'')};draw();stat(0,0,'')}
+
+/* Tiers */
+function initTiers(){const svg=$('#tierSvg');const box=(x,y,w,h,t,s,c)=>{const ty=h>=100?y+22:y+h/2-3;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--pan2)" stroke="${c}" stroke-width="2"/><text x="${x+w/2}" y="${ty}" text-anchor="middle" class="lab">${t}</text><text x="${x+w/2}" y="${ty+15}" text-anchor="middle" class="sub">${s}</text>`};
+ const lay=(x,y,w,txt,c)=>`<rect x="${x}" y="${y}" width="${w}" height="22" rx="5" fill="${c}" opacity=".25"/><text x="${x+w/2}" y="${y+15}" text-anchor="middle" class="sub" style="fill:var(--ink);font-weight:700">${txt}</text>`;
+ const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mut)" stroke-width="2" marker-end="url(#ta)" marker-start="url(#ta)"/>`;
+ const defs=`<defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>`;
+ const P='var(--b)',L='var(--o)',D='var(--g)';
+ const T={1:{svg:box(180,40,200,170,'One computer','','var(--line)')+lay(195,100,170,'Presentation (UI)',P)+lay(195,130,170,'Business logic',L)+lay(195,160,170,'Data (file / local DB)',D),
+   t:'<b>Single tier:</b> UI, logic and data all on one machine. <b>Example:</b> MS Access or a stand-alone billing program on one shop PC. <span class="ok">Simple, fast, no network.</span> <span class="bad">One user, no sharing, data lost if the PC dies.</span> <span class="added">ADDED</span>'},
+  2:{svg:box(30,50,180,150,'Client','fat client','var(--line)')+lay(45,110,150,'Presentation',P)+lay(45,140,150,'Business logic (some)',L)+arr(215,125,345,125)+`<text x="280" y="115" text-anchor="middle" class="sub">SQL requests / replies</text>`+box(350,50,180,150,'Database server','','var(--line)')+lay(365,110,150,'Business logic (some)',L)+lay(365,140,150,'Data',D),
+   t:'<b>Two tier</b> (notes p93): client requests, the server answers directly from its own resources. Client = <b>presentation</b>, server = <b>data</b>; business logic on either or split. <b>Example:</b> office desktop app + SQL Server. <span class="ok">Simple, good for small LANs.</span> <span class="bad">Every client talks to the DB: hard to scale, logic updates need reinstalling every client.</span>'},
+  3:{svg:box(15,70,150,110,'Client','browser','var(--line)')+lay(25,130,130,'Presentation',P)+arr(170,125,200,125)+box(205,70,150,110,'Application server','middleware','var(--line)')+lay(215,130,130,'Business logic',L)+arr(360,125,390,125)+box(395,70,150,110,'Data server','database','var(--line)')+lay(405,130,130,'Data',D),
+   t:'<b>Three tier</b> (notes p94): client (UI, usually a browser) → <b>application server / middleware</b> (calls another server) → <b>data server</b>. <b>Example:</b> eSewa, TU online forms. <span class="ok">DB hidden from users, logic updated in one place.</span> <span class="bad">More servers to run.</span>'},
+  n:{svg:box(10,95,110,70,'Client','browser','var(--line)')+arr(125,130,150,130)+box(155,95,95,70,'Load balancer','','var(--line)')+[0,1,2].map(i=>arr(255,130,285,60+i*70)+box(290,35+i*70,110,52,'App server '+(i+1),'logic',L)).join('')+arr(405,130,430,130)+box(435,40,115,60,'Cache','fast reads','var(--line)')+box(435,130,115,70,'Database','data',D),
+   t:'<b>N-tier</b> (notes p94–96): the middle tier is split into more servers. <span class="ok">Load balancing, scale only the busy tier, UI and logic change independently, DB connections pooled.</span> <span class="bad">Harder to program and test.</span> <b>Example:</b> Daraz on sale day.'}};
+ segBind('#tierSel',v=>{svg.innerHTML=defs+T[v].svg;$('#tierTxt').innerHTML=T[v].t});svg.innerHTML=defs+T[3].svg;$('#tierTxt').innerHTML=T[3].t}
+
+/* Load lab */
+function initLoad(){let arch='3';const U=$('#ldU'),A=$('#ldA'),K=$('#ldCache');
+ const bar=(n,p,s)=>{const c=p>100?'var(--r)':p>75?'var(--o)':'var(--g)';return `<div><div class="row" style="justify-content:space-between"><b>${n}</b><span class="mono" style="color:${c}">${Math.round(p)}%</span></div><div style="height:16px;border-radius:8px;background:var(--pan2);overflow:hidden;border:1px solid var(--line)"><div style="height:100%;width:${Math.min(100,p)}%;background:${c};transition:width .4s"></div></div>${s?`<small class="hint">${s}</small>`:''}</div>`};
+ const draw=()=>{const u=+U.value,k=+A.value,c=K.checked&&arch==='n';$('#ldUv').textContent=u;$('#ldAv').textContent=k;$('#ldAppL').style.opacity=arch==='n'?1:.4;A.disabled=arch!=='n';K.disabled=arch!=='n';
+  let bars=[],sec='',worst=0;
+  if(arch==='2'){const db=u*1.6/2500*100;bars.push(bar('Database server',db,'every client keeps its own DB connection (no pooling) and runs queries directly'));worst=db;sec='<span class="bad">⚠ Every client can reach the database directly.</span>'}
+  else if(arch==='3'){const ap=u/1000*100,db=u/2500*100;bars.push(bar('Application server',ap),bar('Database server',db,'connections pooled by the app server'));worst=Math.max(ap,db);sec='<span class="ok">✓ Database hidden behind the app server.</span>'}
+  else{const ap=u/(1000*k)*100,db=u*(c?.4:1)/2500*100;bars.push(bar('Load balancer',u/20000*100,'spreads users across app servers'));for(let i=0;i<k;i++)bars.push(bar('App server '+(i+1),ap));if(c)bars.push(bar('Cache',u/10000*100,'answers 60% of reads'));bars.push(bar('Database',db));worst=Math.max(ap,db);sec='<span class="ok">✓ Database hidden; scale by adding servers.</span>'}
+  $('#ldBars').innerHTML=bars.join('');
+  $('#ldVerdict').innerHTML=(worst>100?`<b class="bad">💥 Overloaded:</b> pages time out, carts fail. ${arch==='n'?'Add app servers or a cache.':arch==='3'?'Switch to N-tier and add servers.':'2-tier cannot grow: move logic to an app server (3-tier).'}`:worst>75?'<b class="warn">⚠ Close to the limit:</b> slow at peak.':'<b class="ok">✓ Comfortable.</b>')+'<br>'+sec};
+ segBind('#ldArch',v=>{arch=v;draw()});[U,A,K].forEach(x=>x.oninput=draw);$$('[data-preset]').forEach(b=>b.onclick=()=>{U.value=b.dataset.preset;draw()});draw()}
+/* ================= SIMS 3 ================= */
+/* HTTP 6 steps */
+function initHttp6(){const svg=$('#h6Svg');const P={br:[90,110],dns:[300,40],sv:[480,110]};
+ svg.innerHTML=`<line class="wire" x1="90" y1="110" x2="300" y2="40"/><line class="wire" x1="90" y1="110" x2="480" y2="110"/>`+sNode('h_br',...P.br,130,70,'Browser','client','🧭')+sNode('h_dns',...P.dns,110,54,'DNS','name → IP','📒')+sNode('h_sv',...P.sv,130,70,'Web server','203.0.113.25:80','🖥️')+`<text id="h_cap" x="280" y="200" text-anchor="middle" class="lab" style="fill:var(--b)"></text>`;
+ const S=[['User enters a web address in the browser','www.tu.edu.np ⏎',async()=>{nodeCls(svg,'h_br','hot')}],
+  ['Browser uses DNS to locate the IP address','"IP of www.tu.edu.np?" → 203.0.113.25',async()=>{await fly(svg,[P.br,P.dns],600,'var(--b)');nodeCls(svg,'h_dns','hot');await fly(svg,[P.dns,P.br],600,'var(--g)')}],
+  ['Browser opens a TCP connection to the server (port 80)','SYN → SYN-ACK → ACK',async()=>{await fly(svg,[P.br,P.sv],500,'var(--y)','SYN');await fly(svg,[P.sv,P.br],500,'var(--y)','SYN-ACK');await fly(svg,[P.br,P.sv],500,'var(--y)','ACK')}],
+  ['Browser sends the HTTP request over the connection','GET / HTTP/1.1 · Host: www.tu.edu.np',async()=>{await fly(svg,[P.br,P.sv],800,'var(--b)','GET /');nodeCls(svg,'h_sv','hot')}],
+  ['Server sends the HTTP response over the connection','HTTP/1.1 200 OK + HTML',async()=>{await fly(svg,[P.sv,P.br],800,'var(--g)','200 OK');nodeCls(svg,'h_sv','okk')}],
+  ['Browser displays the body in its client area','page appears · server forgets you (stateless)',async()=>{nodeCls(svg,'h_br','okk')}]];
+ let i=0,busy=false;$('#h6List').innerHTML=S.map(s=>`<li style="opacity:.4">${s[0]}</li>`).join('');
+ const nx=async()=>{if(busy||i>=S.length)return;busy=true;const s=S[i];$$('#h6List li').forEach((l,j)=>{l.style.opacity=j<=i?1:.4;l.style.fontWeight=j===i?700:400});$('#h_cap',svg).textContent=s[1];await s[2]();i++;busy=false};
+ $('#h6Next').onclick=nx;$('#h6Auto').onclick=async()=>{while(i<S.length){await nx();await sleep(500)}};
+ $('#h6Reset').onclick=()=>{i=0;['h_br','h_dns','h_sv'].forEach(x=>nodeCls(svg,x));$('#h_cap',svg).textContent='';$$('#h6List li').forEach(l=>{l.style.opacity=.4;l.style.fontWeight=400})}}
+
+/* HTTP lab */
+function initHttpLab(){const M=$('#hlM'),Pa=$('#hlP'),H=$('#hlH'),B=$('#hlB');H.value='Host: momo-house.com.np\nUser-Agent: Mozilla/5.0\nAccept: text/html';
+ const cr='<span class="crlf">↵</span>';
+ const reqText=()=>{const body=['POST','PUT'].includes(M.value)?B.value:'';const hs=H.value.split('\n').map(s=>s.trim()).filter(Boolean);if(body&&!hs.some(h=>/^content-length/i.test(h)))hs.push('Content-Type: application/x-www-form-urlencoded','Content-Length: '+body.length);return{line:`${M.value} ${Pa.value} HTTP/1.1`,hs,body}};
+ const showReq=()=>{$('#hlBL').style.display=['POST','PUT'].includes(M.value)?'':'none';const r=reqText();$('#hlReq').innerHTML=`<span class="k">${esc(r.line)}</span>${cr}\n`+r.hs.map(h=>{const [a,...b]=h.split(':');return `<span class="n">${esc(a)}</span>:${esc(b.join(':'))}${cr}`}).join('\n')+`\n${cr} <span class="c">← blank line ends the headers</span>`+(r.body?`\n<span class="s">${esc(r.body)}</span>`:'')};
+ const respond=()=>{const m=M.value,p=Pa.value,r=reqText(),auth=r.hs.some(h=>/^authorization:/i.test(h));let c,txt,hs=[],body='',ex;
+  const html=t=>`<html><body><h1>${t}</h1></body></html>`;
+  if((m==='PUT'||m==='DELETE')){c=405;txt='Method Not Allowed';hs=['Allow: GET, POST, HEAD'];body=html('405');ex='This server does not let browsers change or delete pages. APIs may allow PUT/DELETE with authentication.'}
+  else if(p==='/index.html'){c=200;txt='OK';hs=['Content-Type: text/html; charset=UTF-8','Content-Length: 2048','Last-Modified: Fri, 01 Nov 2026 10:00:00 GMT'];body=html('Momo House');ex='Success. The body carries the HTML page.'}
+  else if(p==='/login'&&m==='POST'){if(/user=\w+/.test(r.body)&&/pass=\w+/.test(r.body)){c=302;txt='Found';hs=['Location: /dashboard','Set-Cookie: SID=a91f3c; HttpOnly; Secure'];ex='Login data travelled in the <b>body</b> (POST). Server sets a session cookie and redirects. Use HTTPS so the password is encrypted.'}else{c=400;txt='Bad Request';body=html('user and pass are required');ex='Body missing user=…&pass=… . Try: <code>user=ram&pass=momo123</code>'}}
+  else if(p==='/login'){c=200;txt='OK';hs=['Content-Type: text/html'];body='<form method="post" action="/login">…</form>';ex='GET returns the login form. Change the method to POST to submit it.'}
+  else if(p==='/old-page'){c=301;txt='Moved Permanently';hs=['Location: /index.html'];ex='Redirect: the browser automatically requests the new Location.'}
+  else if(p==='/admin'){if(auth){c=200;txt='OK';hs=['Content-Type: text/html'];body=html('Admin panel');ex='The Authorization header proved who you are.'}else{c=401;txt='Unauthorized';hs=['WWW-Authenticate: Basic realm="admin"'];body=html('Login required');ex='Add a header line <code>Authorization: Basic …</code> and send again.'}}
+  else if(p==='/notes.pdf'){c=200;txt='OK';hs=['Content-Type: application/pdf','Content-Length: 482113'];body='%PDF-1.7 … (binary data) …';ex='<b>Media independent:</b> HTTP carried a PDF, not HTML. The Content-Type (MIME) tells the browser how to handle it.'}
+  else if(p==='/missing'){c=404;txt='Not Found';hs=['Content-Type: text/html'];body=html('404 Not Found');ex='Client error: that path does not exist on this server.'}
+  else{c=500;txt='Internal Server Error';hs=['Content-Type: text/html'];body=html('Something went wrong');ex='Server error: the server-side script crashed. Not the user\'s fault.'}
+  if(m==='HEAD'){body='';ex+=' <b>HEAD</b> returns the same headers with no body.'}
+  hs=['Date: '+new Date().toUTCString(),'Server: Apache/2.4',...hs];
+  const col=c<300?'g':c<400?'s':'r';
+  $('#hlRes').innerHTML=`<span class="k">HTTP/1.1</span> <span class="${col}">${c} ${txt}</span>${cr}\n`+hs.map(h=>{const [a,...b]=h.split(':');return `<span class="n">${esc(a)}</span>:${esc(b.join(':'))}${cr}`}).join('\n')+`\n${cr}`+(body?`\n<span class="s">${esc(body)}</span>`:'');
+  const cls=c<300?'2xx Success':c<400?'3xx Redirection':c<500?'4xx Client error':'5xx Server error';
+  $('#hlExp').innerHTML=`<b class="${c<300?'ok':c<400?'':c<500?'warn':'bad'}">${c} · ${cls}</b><p style="margin-top:4px">${ex}</p><p class="hint" style="margin-top:4px">Status line = version · code · reason phrase (notes p90).</p>`};
+ M.onchange=()=>{if(M.value==='POST'&&!B.value){Pa.value='/login';B.value='user=ram&pass=momo123'}showReq()};[Pa,H,B].forEach(x=>x.oninput=showReq);Pa.onchange=showReq;
+ $('#hlSend').onclick=()=>{showReq();respond()};showReq();respond()}
+
+/* Cookies cart */
+function initCart(){let jar=null,sessions={},n=0;const wire=$('#ckWire');
+ const draw=()=>{$('#ckBrowser').innerHTML=`<b>Cookie jar:</b> ${jar?`<code>SID=${jar}</code>`:'<span class="hint">empty</span>'}`;
+  $('#ckServer').innerHTML=Object.keys(sessions).length?Object.entries(sessions).map(([k,v])=>`<div><code>${k}</code> → ${v.length?v.join(', '):'<span class="hint">empty cart</span>'}</div>`).join(''):'<span class="hint">no sessions</span>'};
+ const req=(path,item)=>{const on=$('#ckOn').checked;let sid=on?jar:null;const hdr=[`GET ${path} HTTP/1.1`,'Host: momomart.example'];if(sid)hdr.push('Cookie: SID='+sid);
+  let newS=false;if(!sid||!sessions[sid]){sid='s'+(++n).toString(16).padStart(3,'0');sessions[sid]=[];newS=true}
+  if(item)sessions[sid].push(item);const res=['HTTP/1.1 200 OK'];if(newS)res.push('Set-Cookie: SID='+sid);
+  if(on&&newS)jar=sid;
+  const cart=sessions[sid];wire.innerHTML=`<span class="k">${esc(hdr.join('\n'))}</span>\n<span class="c">${newS?'// server: no cookie → never seen you → new session '+sid:'// server: cookie SID='+sid+' → found your session'}</span>\n<span class="g">${esc(res.join('\n'))}</span>${newS&&!on?'\n<span class="r">// browser ignores Set-Cookie (cookies off) → next request is a stranger again</span>':''}\n<span class="s">${path==='/cart'?'Your cart: '+(cart.length?cart.join(', '):'EMPTY 😕'):'Added: '+item}</span>`;
+  draw();if(path==='/cart')toast(cart.length?'Cart: '+cart.join(', '):'Cart is empty: the server did not recognise you')};
+ $$('[data-add]').forEach(b=>b.onclick=()=>req('/add?item='+encodeURIComponent(b.dataset.add),b.dataset.add));
+ $('#ckView').onclick=()=>req('/cart');$('#ckReset').onclick=()=>{jar=null;sessions={};n=0;wire.innerHTML='';draw()};
+ $('#ckOn').onchange=()=>{if(!$('#ckOn').checked)jar=null;draw()};draw();wire.innerHTML='<span class="c">// Cookies are OFF. Add two items, then View cart. Then tick the box and repeat.</span>'}
+
+/* FTP */
+function initFtp(){const svg=$('#ftpSvg'),L=$('#ftpLog');let mode='active',busy=false;const C=[90,115],S=[470,115],F=[230,115];
+ const draw=()=>{const fw=$('#ftpFw').checked;svg.innerHTML=`<line class="wire" x1="90" y1="85" x2="470" y2="85"/><text x="280" y="76" text-anchor="middle" class="sub">control connection · port 21</text><line class="wire" id="ftpData" x1="90" y1="150" x2="470" y2="150" stroke-dasharray="5 5"/><text x="280" y="170" text-anchor="middle" class="sub" id="ftpDl">data connection</text>`+sNode('f_c',...C,120,80,'FTP client','FileZilla','💻')+sNode('f_s',...S,120,80,'FTP server','your host','🗄️')+(fw?sNode('f_fw',...F,76,96,'Firewall','','🧱'):'')};
+ segBind('#ftpMode',v=>{mode=v;draw()});$('#ftpFw').onchange=draw;
+ $('#ftpGo').onclick=async()=>{if(busy)return;busy=true;draw();L.innerHTML='';const fw=$('#ftpFw').checked;const ctl=async(a,b,t,col)=>{await fly(svg,[[a[0],85],[b[0],85]],500,col||'var(--b)');logTo(L,'info',t)};
+  await ctl(C,S,'→ <code>USER anish</code> · <code>PASS ••••</code> <span class="warn">(plain FTP sends this unencrypted)</span>');await ctl(S,C,'← <code>230 Login successful</code>','var(--g)');
+  if(mode==='active'){await ctl(C,S,'→ <code>PORT</code> "connect back to me on port 50123"');logTo(L,'info','Server (port 20) opens the data connection TO the client…');
+   if(fw){await fly(svg,[[S[0],150],[F[0]+30,150]],600,'var(--r)');nodeCls(svg,'f_fw','err');logTo(L,'bad','✖ Firewall blocks the incoming connection. Upload hangs. Fix: switch to <b>passive mode</b>.');busy=false;return}
+   await fly(svg,[[S[0],150],[C[0],150]],600,'var(--y)','open')}
+  else{await ctl(C,S,'→ <code>PASV</code>');await ctl(S,C,'← <code>227 Entering Passive Mode</code> "connect to me on port 50000"','var(--g)');logTo(L,'info','Client opens the data connection TO the server (outgoing, so the firewall allows it).');await fly(svg,[[C[0],150],[S[0],150]],600,'var(--y)','open')}
+  $('#ftpData',svg).classList.add('hot');await ctl(C,S,'→ <code>STOR index.html</code>');await fly(svg,[[C[0],150],[S[0],150]],900,'var(--o)','index.html');
+  await ctl(S,C,'← <code>226 Transfer complete</code> · data connection closed, control stays open for the next command','var(--g)');busy=false};draw()}
+
+/* Client-side validation */
+function initClientSide(){let mode='client',trips=0,wait=0;const U=$('#vU'),P=$('#vP'),M=$('#vMsg');
+ const check=()=>{const e=[];if(U.value.length<3)e.push('Username needs 3+ characters');else if(!/^[a-z0-9_]+$/i.test(U.value))e.push('Username: letters, numbers, _ only');if(P.value.length<8)e.push('Password needs 8+ characters');else if(!/\d/.test(P.value))e.push('Password needs a digit');return e};
+ const live=()=>{if(mode!=='client'){M.textContent='';return}const e=check();M.innerHTML=e.length?`<span class="bad">✗ ${e[0]}</span> <span class="hint">(checked instantly in your browser)</span>`:'<span class="ok">✓ Looks good</span>'};
+ const upd=()=>{$('#vTrips').textContent=trips;$('#vWait').textContent=wait.toFixed(1)};
+ U.oninput=live;P.oninput=live;segBind('#vMode',v=>{mode=v;trips=0;wait=0;upd();live();M.textContent=v==='server'?'No hints now. Errors only come back after a server round trip.':''});
+ $('#vSub').onclick=async()=>{const e=check();if(mode==='client'&&e.length){M.innerHTML=`<span class="bad">✗ ${e[0]}</span> <span class="hint">(blocked in the browser, no request sent)</span>`;return}
+  M.innerHTML='<span class="hint">⏳ Sending to server…</span>';$('#vSub').disabled=true;await sleep(1200);trips++;wait+=1.2;upd();$('#vSub').disabled=false;
+  const e2=check();M.innerHTML=e2.length?`<span class="bad">Server says: ✗ ${e2[0]}</span>`:'<span class="ok">Server says: ✓ Account created (server re-checked the data too)</span>'};
+ $('#vSrc').innerHTML=esc(`<form id="f">…</form>
+<script>
+  pw.oninput = () => {
+    if (pw.value.length < 8)
+      msg.textContent = "Password needs 8+ characters";
+  };
+<\/script>`)+'\n<span class="c">// visible to every user, and they can switch it off or edit it in DevTools.\n// So the server MUST check again.</span>'}
+
+/* Server-side */
+function initServerSide(){const D={ram:{n:'Ram Shrestha',sym:'7812345',m:[['Web Technology',72],['DBMS',65]]},sita:{n:'Sita Rai',sym:'7812346',m:[['Web Technology',88],['DBMS',81]]}};
+ $('#ssCode').innerHTML=`<span class="c">&lt;?php</span>
+session_start();
+<span class="k">if</span> (!isset($_SESSION[<span class="s">'user'</span>])) {
+  header(<span class="s">"Location: /login"</span>); exit;
+}
+$u = $_SESSION[<span class="s">'user'</span>];
+$db = <span class="k">new</span> PDO(<span class="s">"mysql:host=db;dbname=exam"</span>,
+              <span class="s">"exam_app"</span>, <span class="s">"S3cr3t!"</span>);
+<span class="k">if</span> ($u[<span class="s">'role'</span>] == <span class="s">'admin'</span>) {
+  $rows = $db->query(<span class="s">"SELECT * FROM marks"</span>);
+} <span class="k">else</span> {
+  $q = $db->prepare(<span class="s">"SELECT * FROM marks WHERE sym=?"</span>);
+  $q->execute([$u[<span class="s">'sym'</span>]]);
+  $rows = $q->fetchAll();
+}
+<span class="k">foreach</span> ($rows <span class="k">as</span> $r) echo <span class="s">"&lt;tr&gt;…&lt;/tr&gt;"</span>;
+<span class="c">?&gt;</span>`;
+ const show=w=>{let html,view;
+  if(w==='none'){html='HTTP/1.1 302 Found\nLocation: /login';view='<span class="hint">Redirected to the login page. No marks leave the server.</span>'}
+  else if(w==='admin'){const rows=Object.values(D);html='<table>\n'+rows.map(r=>`  <tr><td>${r.sym}</td><td>${r.n}</td><td>${r.m.map(x=>x[1]).join(', ')}</td></tr>`).join('\n')+'\n</table>';view='<b>All students</b>'+rows.map(r=>`<div>${r.sym} · ${r.n} · ${r.m.map(x=>x[1]).join(', ')}</div>`).join('')}
+  else{const r=D[w];html=`<h2>${r.n} (${r.sym})</h2>\n<table>\n`+r.m.map(x=>`  <tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('\n')+'\n</table>';view=`<b>${r.n}</b>`+r.m.map(x=>`<div>${x[0]}: <b>${x[1]}</b></div>`).join('')}
+  $('#ssOut').innerHTML=esc(html)+'\n<span class="c">// no PHP, no SQL, no DB password: only the result</span>';$('#ssView').innerHTML=view};
+ segBind('#ssWho',show);show('ram')}
+
+/* Compare quiz */
+function initCmp(){const Q=[['Show/hide the password (👁 icon)','c'],['Check if a username is already taken','s'],['Deduct Rs 500 from an eSewa wallet','s'],['Image slider on the home page','c'],['Warn instantly that the email box is empty','c'],['Send a password-reset email','s'],['Show the logged-in student\'s marks','s'],['Update the cart total while typing quantity','c']];let sc=0,done=0;
+ $('#cmpQ').innerHTML=Q.map(([t],i)=>`<div class="row" data-i="${i}" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 10px"><span>${t}</span><span class="row"><button class="btn" data-a="c">Client</button><button class="btn" data-a="s">Server</button></span></div>`).join('');
+ $$('#cmpQ [data-i]').forEach(r=>$$('button',r).forEach(b=>b.onclick=()=>{if(r.dataset.d)return;r.dataset.d=1;done++;const ok=b.dataset.a===Q[r.dataset.i][1];if(ok)sc++;b.classList.add(ok?'on':'bad');r.style.borderColor=ok?'var(--g)':'var(--r)';
+  $('#cmpS').textContent=`${sc} / ${done} correct`+(done===Q.length?' · Rule: secrets, money and data → server. Instant UI → client (and re-check on server).':'')}))}
+
+/* Layers */
+function initLayers(){const f=document.createElement('iframe');f.title='Layer demo';f.style.cssText='width:100%;height:230px;border:1px solid var(--line);border-radius:10px;background:#fff';$('#lyDemo').appendChild(f);
+ const draw=()=>{const css=$('#lyC').checked,js=$('#lyJ').checked;
+  const st=`<style>body{font-family:system-ui,sans-serif;margin:0;background:#fdf6ec;color:#3b2a1a}header{background:#c0392b;color:#fff;padding:12px 16px}h1{margin:0;font-size:20px}main{padding:12px 16px}.btn{background:#27ae60;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}ul{padding-left:18px}#hours{background:#fff;border-radius:8px;padding:8px;margin-top:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}</style>`;
+  const sc=`<script>var h=document.getElementById('hours');h.hidden=true;var b=document.getElementById('b');b.hidden=false;b.onclick=function(){h.hidden=!h.hidden;b.textContent=h.hidden?'Show opening hours':'Hide opening hours'}<\/script>`;
+  f.srcdoc=`<!doctype html><html><head>${css?st:''}</head><body><header><h1>Momo House</h1></header><main><p>Fresh momos in Patan since 2010.</p><ul><li>Chicken momo – Rs 180</li><li>Veg momo – Rs 150</li></ul><button id="b" class="btn" hidden>Show opening hours</button><div id="hours">Open 10 AM – 9 PM, every day.</div></main>${js?sc:''}</body></html>`;
+  $('#lyNote').innerHTML=!css&&!js?'Only HTML: plain, but <b>every word is still there</b>. That is backwards compatibility and accessibility (notes p89).':!css?'No CSS: browser default look, but content and behaviour still work.':!js?'No JavaScript: the hours are simply shown. Nothing is lost (progressive enhancement).':'All three layers: content + style + behaviour, each in its own place.';
+  $$('#lyC,#lyJ').forEach(x=>x.parentNode.classList.toggle('on',x.checked))};
+ ['lyC','lyJ'].forEach(id=>$('#'+id).onchange=draw);draw()}
+
+/* Web 1.0 vs 2.0 */
+function initWeb2(){let likes=24,cm=[['Bikash','Finally! My daily walk is safer.'],['Anita','Will it have street lights?']];
+ const draw=m=>{const box=$('#w2Box');
+  if(m==='1'){box.innerHTML=`<div style="border:3px ridge #999;background:#fffff0;color:#000;padding:12px;font-family:'Times New Roman',serif"><center><h2 style="font-family:inherit;color:#000080">LALITPUR NEWS</h2><marquee>Welcome to our homepage!</marquee></center><h3 style="font-family:inherit;color:#000">New footpath opens</h3><p>The new footpath near Patan Durbar Square opened today.</p><p><i>To give feedback, email the webmaster.</i></p><center><small>You are visitor number 004213 · Best viewed in 800×600</small></center></div><p class="hint" style="margin-top:6px"><b>Read-only:</b> the owner writes, you read. Updates by hand-editing HTML.</p>`;return}
+  box.innerHTML=`<div class="card"><b>Lalitpur News</b> <span class="hint">· 2 h ago</span><h3 style="margin:6px 0">New footpath opens near Patan Durbar Square</h3><p class="hint">Photo shared by a reader 📷 · <a style="color:var(--b)">Suggest an edit</a></p><div class="row" style="margin:8px 0"><button class="btn" id="w2L">👍 ${likes}</button><button class="btn" id="w2S">↗ Share</button></div><div id="w2C" style="display:grid;gap:5px">${cm.map(c=>`<div><b>${esc(c[0])}</b> ${esc(c[1])}</div>`).join('')}</div><div class="row" style="margin-top:8px"><input id="w2I" placeholder="Write a comment…" style="flex:1;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--pan2)"><button class="btn pri" id="w2P">Post</button></div></div><p class="hint" style="margin-top:6px"><b>Read-write:</b> users create content (comments, photos, edits). Saved in a database, shown to everyone.</p>`;
+  $('#w2L').onclick=()=>{likes++;draw('2')};$('#w2S').onclick=()=>toast('Shared to your timeline (user-generated distribution)');
+  $('#w2P').onclick=()=>{const v=$('#w2I').value.trim();if(v){cm.push(['You',v]);draw('2')}}};
+ segBind('#w2Mode',draw);draw('2')}
+
+/* Email */
+function initMail(){const svg=$('#mlSvg'),L=$('#mlLog');let proto='pop',box=[],lap=[],ph=[],busy=false;const P={r:[60,100],s1:[200,100],s2:[360,100],l:[500,45],p:[500,160]};
+ const draw=()=>{svg.innerHTML=[['r','s1'],['s1','s2'],['s2','l'],['s2','p']].map(([a,b])=>`<line class="wire" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')+sNode('m_r',...P.r,90,56,'Ram','mail client','🧑')+sNode('m_s1',...P.s1,110,56,"Ram's server",'SMTP','📮')+sNode('m_s2',...P.s2,110,62,"Sita's server",'mailbox: '+box.length,'📬')+sNode('m_l',...P.l,100,50,'Laptop','inbox: '+lap.length,'💻')+sNode('m_p',...P.p,100,50,'Phone','inbox: '+ph.length,'📱')+`<text x="130" y="88" class="sub" text-anchor="middle">SMTP</text><text x="280" y="88" class="sub" text-anchor="middle">SMTP</text><text x="450" y="95" class="sub" text-anchor="middle">${proto.toUpperCase()}</text>`};
+ segBind('#mlP',v=>{proto=v;box=[];lap=[];ph=[];L.innerHTML='';draw()});
+ $('#mlSend').onclick=async()=>{if(busy)return;busy=true;await fly(svg,[P.r,P.s1],600,'var(--b)','SMTP');await fly(svg,[P.s1,P.s2],600,'var(--b)','SMTP');box.push('Hi Sita');draw();logTo(L,'info','SMTP pushed the mail to Sita\'s mailbox. It waits there until Sita checks.');busy=false};
+ const chk=async(dev)=>{if(busy)return;busy=true;const t=dev==='l'?lap:ph;await fly(svg,[P[dev],P.s2],500,'var(--y)');
+  if(!box.length){await fly(svg,[P.s2,P[dev]],400,'var(--mut)');logTo(L,'warn',`${dev==='l'?'Laptop':'Phone'}: no messages on the server.${proto==='pop'&&(lap.length||ph.length)?' POP already downloaded and deleted it on the other device!':''}`)}
+  else{await fly(svg,[P.s2,P[dev]],600,'var(--g)','mail');if(proto==='pop'){t.push(...box);box=[];logTo(L,'ok',`POP3: downloaded to the ${dev==='l'?'laptop':'phone'} and removed from the server.`)}else{box.forEach(m=>{if(!t.includes(m))t.push(m)});logTo(L,'ok',`IMAP: synced to the ${dev==='l'?'laptop':'phone'}; the mail stays on the server.`)}}
+  draw();busy=false};
+ $('#mlLap').onclick=()=>chk('l');$('#mlPh').onclick=()=>chk('p');$('#mlR').onclick=()=>{box=[];lap=[];ph=[];L.innerHTML='';draw()};draw()}
+/* ================= SIMS 4: journey, quiz, exam, summary ================= */
+let JURL='https://www.daraz.com.np/cart';
+function initJourney(s){const svg=$('#jSvg'),inp=$('#jUrl');const X={br:60,dns:180,ws:300,app:420,db:540};
+ const lanes=[['br','Browser','🧭'],['dns','DNS','📒'],['ws','Web server','🖥️'],['app','App / script','⚙️'],['db','Database','🗄️']];
+ const base=()=>lanes.map(([k,l,ic])=>`<text x="${X[k]}" y="22" text-anchor="middle" style="font-size:18px">${ic}</text><text x="${X[k]}" y="40" text-anchor="middle" class="lab">${l}</text><line x1="${X[k]}" y1="48" x2="${X[k]}" y2="325" stroke="var(--line)" stroke-dasharray="4 4"/>`).join('');
+ let steps=[],i=0,busy=false;
+ const build=()=>{let u;try{u=new URL(inp.value.trim())}catch(e){u=new URL('https://www.daraz.com.np/cart');inp.value=u.href}
+  const https=u.protocol==='https:',stat=/\.(html?|css|js|png|jpe?g|pdf)$/i.test(u.pathname),port=u.port||(https?443:80);
+  steps=[
+   ['Parse the URL',`scheme <b>${u.protocol.replace(':','')}</b>, host <b>${u.hostname}</b>, path <b>${esc(u.pathname)}</b>${u.search?', query '+esc(u.search):''}.`,'br','br','URL anatomy'],
+   ['Check browser cache',`Is a fresh copy of this page, or the IP of ${u.hostname}, already saved? Assume not.`,'br','br','Web clients & browsers'],
+   ['DNS lookup',`"What is the IP of ${u.hostname}?" Resolver → root → TLD → authoritative → e.g. 203.0.113.80.`,'br','dns','Domain names & DNS',true],
+   ['TCP connection',`Three-way handshake (SYN, SYN-ACK, ACK) to port <b>${port}</b>.`,'br','ws','HTTP basics',true],
+   ['TLS handshake',https?'HTTPS: certificate checked, encryption keys agreed. The 🔒 appears.':'Skipped: plain http:// is not encrypted.','br','ws','HTTP basics',true,!https],
+   ['HTTP request',`<code>GET ${esc(u.pathname+u.search)} HTTP/1.1</code> with <code>Host: ${u.hostname}</code>, <code>User-Agent</code> and any <code>Cookie</code>.`,'br','ws','HTTP request & response lab'],
+   ['Web server maps the request','Host header → virtual host; path → '+(stat?'a <b>static file</b>.':'a <b>program</b> (dynamic page).'),'ws','ws','Web servers'],
+   ['Server-side script runs',stat?'Skipped: static file, no code to run.':'e.g. PHP reads the session cookie, applies business rules.','ws','app','Server-side scripting',false,stat],
+   ['Database query',stat?'Skipped: static page.':'App tier asks the data tier: SELECT the cart items for this session (3-tier).','app','db','1, 2, 3 and N-tier',true,stat],
+   ['HTTP response','<code>HTTP/1.1 200 OK</code>, <code>Content-Type: text/html</code>, maybe <code>Set-Cookie</code>, then the HTML body.','ws','br','Stateless: sessions & cookies'],
+   ['Browser renders','Builds the page from HTML, requests the CSS, JS and images it links to, runs client-side scripts, paints the client area. Server forgets you (stateless).','br','br','Content, style, behaviour']];
+  i=0;svg.innerHTML=base();$('#jTxt').innerHTML='<span class="hint">Press ▶ Play or Step.</span>';
+  $('#jList').innerHTML=steps.map((st,k)=>`<li data-k="${k}" style="display:flex;gap:8px;align-items:center;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--pan);opacity:.45"><span class="pill">${k+1}</span><span style="flex:1">${st[0]}${st[6]?' <span class="hint">(skipped)</span>':''}</span><button class="btn" style="padding:1px 8px;font-size:.78em" data-g="${esc(st[4])}">slide ↗</button></li>`).join('');
+  $$('#jList [data-g]').forEach(b=>b.onclick=()=>goTitle(b.dataset.g))};
+ const one=async()=>{if(busy||i>=steps.length)return false;busy=true;const [t,d,a,b,,back,skip]=steps[i];const y=60+i*24;
+  $$('#jList li').forEach((l,k)=>{l.style.opacity=k<=i?1:.45;l.style.borderColor=k===i?'var(--b)':'var(--line)'});
+  $('#jTxt').innerHTML=`<b>${i+1}. ${t}</b><p style="margin-top:4px">${d}</p>`;
+  const col=skip?'var(--mut)':['var(--b)','var(--b)','var(--y)','var(--y)','var(--v)','var(--b)','var(--o)','var(--o)','var(--g)','var(--g)','var(--c)'][i];
+  if(skip){svg.insertAdjacentHTML('beforeend',`<text x="${X[a]+8}" y="${y+4}" class="sub">— skipped</text>`)}
+  else if(a===b){svg.insertAdjacentHTML('beforeend',`<circle cx="${X[a]}" cy="${y}" r="7" fill="${col}"/><text x="${X[a]+12}" y="${y+4}" class="sub">${t}</text>`);await sleep(350)}
+  else{await fly(svg,[[X[a],y],[X[b],y]],650,col);svg.insertAdjacentHTML('beforeend',`<line x1="${X[a]}" y1="${y}" x2="${X[b]}" y2="${y}" stroke="${col}" stroke-width="2.5"/><text x="${(X[a]+X[b])/2}" y="${y-4}" text-anchor="middle" class="sub">${t}</text>`);
+   if(back){await fly(svg,[[X[b],y+8],[X[a],y+8]],500,'var(--g)');svg.insertAdjacentHTML('beforeend',`<line x1="${X[b]}" y1="${y+8}" x2="${X[a]}" y2="${y+8}" stroke="var(--g)" stroke-width="1.5" stroke-dasharray="4 3"/>`)}}
+  i++;busy=false;return i<steps.length};
+ $('#jGo').onclick=async()=>{if(i>=steps.length)build();while(await one())await sleep(350)};
+ $('#jStep').onclick=()=>{if(i>=steps.length)build();one()};$('#jReset').onclick=build;inp.onchange=build;
+ inp.value=JURL;build();
+ new MutationObserver(()=>{if(s.classList.contains('on')&&inp.value!==JURL&&i===0){inp.value=JURL;build()}}).observe(s,{attributes:true,attributeFilter:['class']})}
+
+
+function initChanges(){const rows=[];Object.entries(LC).forEach(([k,d])=>(d.old||[]).forEach(r=>{const x=r.slice();x.topic=(d.title||k);rows.push(x)}));(window.EXTRA_OLD||[]).forEach(r=>rows.push(r));
+ const ST=['ALL','REMOVED','OBSOLETE','DEPRECATED','OUTDATED','DISCOURAGED'].filter(t=>t==='ALL'||rows.some(r=>r[1]===t));
+ const draw=f=>{$$('#chgF button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));$('#chgT').innerHTML=OLDROWS(rows.filter(r=>f==='ALL'||r[1]===f),true)};
+ $('#chgF').innerHTML=ST.map(t=>`<button class="btn" data-f="${t}">${t==='ALL'?'All':`<span class="stb ${t}">${t}</span>`} <b>${t==='ALL'?rows.length:rows.filter(r=>r[1]===t).length}</b></button>`).join('')+'<span class="hint" style="align-self:center">REMOVED/OBSOLETE: no longer works or no longer in the standard · DEPRECATED: still works, scheduled to go · OUTDATED: facts or examples that have changed · DISCOURAGED: works, but bad practice</span>';
+ $$('#chgF button').forEach(b=>b.onclick=()=>draw(b.dataset.f));draw('ALL')}
+const QZ=[['The Internet is best described as…',['a single network owned by ICANN','a network of networks using TCP/IP','the same thing as the World Wide Web','a collection of web pages'],1,'"Network of networks" joined by routers, all speaking TCP/IP.'],
+ ['Which one uses the Internet but is NOT the Web?',['Reading Wikipedia in Chrome','Searching on Google','A WhatsApp voice call','Opening tu.edu.np'],2,'The Web = browser + HTTP + HTML pages. WhatsApp uses its own protocols over the Internet.'],
+ ['A college brochure that changes twice a year is best built as…',['a static website','a dynamic website with a database','an intranet','an FTP server'],0,'Rarely changing, same for everyone → static: faster, cheaper, safer.'],
+ ['DNS translates…',['IP addresses into MAC addresses','domain names into IP addresses','HTML into the DOM','HTTP into TCP'],1,'DNS is the "phone book": name → IP.'],
+ ['In https://shop.example.com:8443/cart?id=7#top, which part is NEVER sent to the server?',[':8443','/cart','?id=7','#top'],3,'The fragment is used by the browser only.'],
+ ['A web server uses the Host header to…',['choose the virtual host (site) for a shared IP','encrypt the response','find the user\'s IP','set the cookie'],0,'Many sites can share one IP; Host says which one you want.'],
+ ['"HTTP is stateless" means…',['it cannot carry images','the server remembers nothing between requests','it only works without TCP','every page is static'],1,'Each request stands alone; cookies/sessions add memory on top.'],
+ ['Which status code means the requested page does not exist?',['200','301','404','500'],2,'4xx = client error; 404 Not Found.'],
+ ['In 3-tier architecture, business logic lives on the…',['client','application server (middleware)','database server','DNS server'],1,'Client = presentation, app server = logic, data server = data.'],
+ ['Main advantage of N-tier over 3-tier?',['simpler to program','load balancing and easier scaling','no database needed','works offline'],1,'Spread logic over many servers and scale only the busy tier.'],
+ ['Which task MUST be done on the server?',['show/hide password','image slider','deducting money from a wallet','instant "field empty" warning'],2,'Money, data and secrets: server-side. Client code can be edited by users.'],
+ ['Web 2.0 is mainly about…',['a new version of HTTP','read-only brochure sites','user-generated content and collaboration','replacing HTML with XML'],2,'Read-write web: social media, wikis, blogs, comments.']];
+function initQuiz(){let k=0,sc=0;const box=$('#quiz');
+ const show=()=>{if(k>=QZ.length){box.innerHTML=`<div class="big">${sc} / ${QZ.length}</div><p class="lead">${sc>=10?'Excellent: ready for the exam.':sc>=7?'Good. Revisit the slides for the ones you missed.':'Go back through the live demos, then try again.'}</p><div class="row"><button class="btn pri" id="qzR">Try again</button></div>`;$('#qzR').onclick=()=>{k=0;sc=0;show()};return}
+  const [q,os,a,why]=QZ[k];box.innerHTML=`<span class="score">Question ${k+1} of ${QZ.length} · score ${sc}</span><div class="q">${q}</div><div class="os">${os.map((o,i)=>`<button data-o="${i}"><b>${'ABCD'[i]}</b>${esc(o)}</button>`).join('')}</div><div class="why"></div><div class="row"><button class="btn pri" id="qzN" hidden>Next question →</button></div>`;
+  $$('.os button',box).forEach(b=>b.onclick=()=>{if(box.dataset.done==k)return;box.dataset.done=k;const o=+b.dataset.o;if(o===a)sc++;b.classList.add(o===a?'r':'w');$$('.os button',box)[a].classList.add('r');$('.why',box).innerHTML=(o===a?'<b class="ok">Correct.</b> ':'<b class="bad">Not quite.</b> ')+why;$('#qzN').hidden=false;$('#qzN').onclick=()=>{k++;show()}})};show()}
+
+const EXQ=[['Differentiate between the Internet and the World Wide Web. (5)','Internet = global network of networks (infrastructure, TCP/IP, ICANN). WWW = service on top: hypertext documents linked by URLs, carried by HTTP, shown in browsers (Berners-Lee, W3C). Example: email/VoIP use the Internet, not the Web. Table: scope, protocols, invented, examples.','World Wide Web'],
+ ['What are static and dynamic web pages? When would you use each? (5)','Static: stored file, same for all, manual update (brochure, portfolio). Dynamic: generated at request time by server code + database, personalised (shop, results, social). Notes: dynamic code vs dynamic content. Compare speed, cost, security, updating.','Static vs dynamic'],
+ ['Explain client/server architecture with its advantages and disadvantages. (5)','Server = service provider, client = requester; clients initiate. Adv: less network traffic (query response not whole files), multi-user updating via GUI, central security, simplified admin. Disadv: single point of failure, expensive servers, admin effort. Diagram: clients ↔ Internet ↔ server.','Client/server model'],
+ ['Explain 2-tier, 3-tier and N-tier architectures with diagrams. (10)','2-tier: client (presentation) ↔ server (data), logic on either. 3-tier: client ↔ application server/middleware ↔ data server. N-tier: middle tier split, load balancing, scalable but complex. Add advantages of multi-tier (independent UI/logic changes, fewer bottlenecks, client insulated from DB, connection pooling, DB independence).','1, 2, 3 and N-tier'],
+ ['What is HTTP? Explain the structure of HTTP request and response messages. (5)','Request-response protocol over TCP, port 80; connectionless, media independent, stateless. Message: initial line CRLF, header lines CRLF, blank line, optional body. Request line: method path version (GET /index.html HTTP/1.0). Status line: version code reason (HTTP/1.0 200 OK). Header format Name: value.','HTTP request & response lab'],
+ ['Explain the steps of a typical browser–server interaction. (3)','1 user enters address · 2 DNS lookup · 3 TCP connection · 4 HTTP request · 5 HTTP response · 6 browser displays body in client area (notes p6).','HTTP basics'],
+ ['Differentiate client-side and server-side scripting with examples. (5)','Where it runs, languages (JS vs PHP/JSP/ASP), visibility of code, DB access, speed of feedback, server load, security. Client: validation hints, effects. Server: DB, login, personalised pages. Always validate on the server too.','Client vs server side'],
+ ['What are domain names, DNS and URLs? (5)','Domain name = readable name for an IP. DNS = translates names to IPs, phone book, hierarchy root → TLD → authoritative, caching. URL = address of a resource: scheme://host:port/path?query#fragment; syntax scheme:scheme-dependent-part.','Domain names & DNS'],
+ ['Write short notes on: (a) Web 2.0 (b) web server (c) web client. (2.5 each)','Web 2.0: participatory, user-generated content, collaboration, examples. Web server: receives request, virtual host via Host header, maps URI to file/program, MIME type, logs; Apache, IIS, Nginx. Web client: browser/user agent creating requests and processing responses; parts of a browser.','Web 1.0 vs Web 2.0'],
+ ['Differentiate Internet, intranet and extranet. (5)','Same TCP/IP & web technology; Internet = public; intranet = private to an organisation, behind firewall, VPN for remote staff; extranet = part of intranet opened to partners with login. Examples: bank public site / staff portal / supplier portal.','Intranet & extranet']];
+function initExam(){$('#exam').innerHTML=EXQ.map(([q,a,t],i)=>`<div class="card" style="cursor:pointer" data-i="${i}"><b>${i+1}. ${esc(q)}</b><div class="a" hidden style="margin-top:6px;color:var(--mut)">${esc(a)}<div class="row" style="margin-top:6px"><button class="btn" data-g="${esc(t)}">Open slide ↗</button></div></div></div>`).join('');
+ $$('#exam .card').forEach(c=>c.onclick=e=>{const g=e.target.closest('[data-g]');if(g){goTitle(g.dataset.g);return}const a=$('.a',c);a.hidden=!a.hidden})}
+
+function initSummary(){const S=[['Internet','Network of networks · TCP/IP · packets & routers · ICANN for names'],['Intranet / extranet','Private web inside an organisation / opened to partners with login'],['WWW','Hypertext pages over HTTP, addressed by URLs, shown in browsers · W3C standards'],['Static vs dynamic','Same stored file for all vs page built per request from code + DB'],['DNS & URL','Name → IP (root → TLD → authoritative, cached) · scheme://host:port/path?query#fragment'],['Web client','Browser / user agent: makes requests, renders responses'],['Web server','Host → virtual host · path → file or program · MIME type · logs · Apache, IIS, Nginx'],['Client/server','Clients request, servers provide · less traffic, central security · single point of failure'],['Tiers','1: all-in-one · 2: client ↔ DB · 3: client ↔ app ↔ DB · N: split middle, load balancing'],['HTTP','Request–response, port 80/443 · connectionless, media independent, stateless · line, headers, blank line, body'],['State','Cookies + sessions give memory to stateless HTTP'],['FTP','Control (21) + data connection · active vs passive mode'],['Scripting','Client: JS in browser, instant, visible · Server: PHP/JSP/ASP, DB, secure'],['Web layers','HTML content · CSS style · JS behaviour, kept separate'],['Web 1.0 / 2.0','Read-only vs read-write, user-generated content'],['Email','SMTP sends · POP downloads · IMAP syncs']];
+ $('#sum').innerHTML=S.map(([a,b])=>`<div class="card"><b style="color:var(--b)">${a}</b><p style="margin-top:4px">${b}</p></div>`).join('')}
+
+/* start */
+(function(){let i=0;const h=parseInt((location.hash||'').slice(1));if(h>0&&h<=SL.length)i=h-1;else{try{const v=parseInt(localStorage.getItem('wt-u1'));if(v>=0&&v<SL.length)i=v}catch(e){}}go(i)})();
+</script></body></html>
