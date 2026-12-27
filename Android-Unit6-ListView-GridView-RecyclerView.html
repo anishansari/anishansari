@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android Unit 6 · ListView, GridView and RecyclerView</title>
+<style>
+:root{--bg:#0a1018;--pan:#0f1824;--pan2:#152233;--line:#243850;--ink:#e2ebf5;--mut:#8497ae;--g:#3ddc84;--g2:rgba(61,220,132,.15);--b:#4ea8ff;--y:#ffc552;--v:#b48cff;--r:#ff6b6b;--code:#0a121c;
+--fm:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;--fd:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{--bg:#eef2f6;--pan:#fff;--pan2:#f3f6fa;--line:#d2dce7;--ink:#14202d;--mut:#5a6c82;--g:#0c8f4f;--g2:rgba(12,143,79,.12);--b:#1a73e8;--y:#a86a00;--v:#6d3fd6;--r:#d93025;--code:#f6f8fb}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fd);display:grid;grid-template-rows:54px 1fr 58px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--pan)}
+.logo{font-weight:800;letter-spacing:.06em}.logo i{font-style:normal;color:var(--g)}
+.sub{color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:6px 12px;font-size:13px}
+.pill:hover{border-color:var(--g)}
+main{position:relative;overflow:hidden}
+.sl{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:26px;padding:22px 30px;overflow:auto;align-items:start}
+.sl.wide{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.sl.on{display:grid;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.kick{font:700 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15;margin:6px 0 12px}
+h3{margin:0 0 6px;font-size:15px}
+p{margin:0 0 10px}.mu{color:var(--mut)}.sm{font-size:13.5px}
+ul.pt{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.pt li{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:8px;padding:9px 12px}
+[data-s]{opacity:.16;transition:opacity .35s}[data-s].show{opacity:1}
+[data-s].now{border-color:var(--g);box-shadow:0 0 0 2px var(--g2)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:7px 13px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--g)}.btn.on,.btn.pri{background:var(--g);border-color:var(--g);color:#04130a}
+.tag{font:700 10.5px var(--fm);letter-spacing:.06em;border:1px dashed var(--y);color:var(--y);border-radius:4px;padding:1px 6px;text-transform:uppercase;vertical-align:middle}
+.say{background:var(--g2);border:1px solid var(--g);border-radius:10px;padding:10px 13px;min-height:62px}
+.stage{display:grid;gap:12px;align-content:start}
+/* phone */
+.phone{width:260px;height:500px;border-radius:30px;background:#05080c;border:2px solid #34465c;padding:9px;flex:none;box-shadow:0 18px 50px rgba(0,0,0,.45);margin:0 auto}
+.ph-in{height:100%;border-radius:22px;overflow:hidden;background:#fff;color:#1b1f24;display:grid;grid-template-rows:20px 44px 1fr;position:relative;font:14px/1.3 Roboto,system-ui,sans-serif}
+.ph-sb{background:#0a6b3b;color:#d9f5e6;font-size:10px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.ph-ab{background:#0f9d58;color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;padding:0 14px}
+.ph-sc{overflow:auto;background:#fff;position:relative}
+.ph-sc.hl{outline:3px dashed #ff9800;outline-offset:-3px}
+.lr{padding:11px 14px;border-bottom:1px solid #d7dbe0;display:flex;gap:10px;align-items:center;cursor:pointer;transition:background .2s}
+.lr:active,.lr.tap{background:#dff5e9}
+.lr.new{animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateX(30px)}}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.lr small{display:block;color:#6b7480;font-size:12px}
+.toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#323232;color:#fff;border-radius:18px;padding:7px 16px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.empty{color:#9aa3ad;text-align:center;padding:40px 16px;font-size:13px}
+/* code */
+pre.code{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 0;font:12.5px/1.6 var(--fm);overflow:auto;max-height:420px}
+pre.code div{padding:0 12px;white-space:pre;border-left:3px solid transparent;min-width:max-content}
+pre.code div.cur{background:var(--g2);border-left-color:var(--g)}
+.k{color:#c792ea}.s{color:#9fd68a}.c{color:var(--mut);font-style:italic}.t{color:#7fc4ff}.a{color:#f6b26b}
+:root[data-theme=light] .k{color:#7c3aed}:root[data-theme=light] .s{color:#18794e}:root[data-theme=light] .t{color:#1a73e8}:root[data-theme=light] .a{color:#b45309}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-bottom:0;background:var(--pan);border-radius:8px 8px 0 0;padding:5px 11px;font:12px var(--fm);color:var(--mut)}
+.tabs button.on{background:var(--code);color:var(--ink);border-color:var(--g)}
+.arg{border-bottom:2px dashed var(--y);cursor:pointer;padding:0 2px;border-radius:3px}.arg:hover,.arg.on{background:var(--y);color:#1a1200}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--pan2)}td:first-child{font-family:var(--fm);font-size:12.5px;white-space:nowrap}
+tr.hot td{background:var(--g2)}
+/* 3D scene */
+.w3{height:470px;perspective:1300px;background:radial-gradient(ellipse at 50% 70%,rgba(61,220,132,.12),transparent 70%);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;position:relative}
+.world{position:absolute;left:50%;top:50%;width:680px;height:400px;margin:-200px 0 0 -340px;transform-style:preserve-3d;transition:transform .15s}
+.p3{position:absolute;transform-style:preserve-3d;background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:10px;transition:border-color .3s,box-shadow .3s,opacity .4s}
+.p3.hot{border-color:var(--g);box-shadow:0 0 26px rgba(61,220,132,.45)}
+.p3 h4{margin:0 0 6px;font:700 12px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.cell{display:flex;gap:8px;align-items:center;font:13px var(--fm);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-bottom:5px;background:var(--pan2);transition:.3s}
+.cell b{color:var(--y);width:22px}.cell.used{opacity:.45}.cell.cur{border-color:var(--y);box-shadow:0 0 0 2px rgba(255,197,82,.3)}
+.tok{position:absolute;z-index:5;background:var(--y);color:#1a1200;font:700 13px var(--fm);border-radius:6px;padding:5px 10px;transition:left .7s ease-in-out,top .7s ease-in-out,background .3s,border-radius .3s,width .3s;opacity:0;transform:translateZ(60px);white-space:nowrap}
+.tok.row{background:#fff;color:#1b1f24;border-radius:2px;border-bottom:2px solid #cfd5db;font:600 13px Roboto,system-ui,sans-serif;width:150px}
+.mini{width:176px;height:330px;background:#05080c;border-radius:20px;padding:6px}.mini .ph-in{grid-template-rows:14px 30px 1fr;border-radius:15px;font-size:13px}.mini .ph-ab{font-size:13px}.mini .lr{padding:7px 10px}
+.gear{width:54px;height:54px;border-radius:50%;border:5px dashed var(--g);margin:6px auto;display:grid;place-items:center;font-weight:800;color:var(--g)}
+.gear.spin{animation:spin 1.2s linear}@keyframes spin{to{transform:rotate(360deg)}}
+.w3 .hint{position:absolute;right:10px;bottom:8px;font:11px var(--fm);color:var(--mut)}
+/* controls */
+.ctl{display:grid;gap:10px}.ctl label{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);padding:0}.sw.on{outline:3px solid var(--g);outline-offset:2px}
+input[type=range]{accent-color:var(--g);flex:1;min-width:120px}
+input[type=text]{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font-family:var(--fm);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.vars{font:13px var(--fm);display:grid;gap:4px}.vars div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0}.vars span{color:var(--mut)}
+.qz button{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:9px 12px}
+.qz button.ok{background:var(--g);color:#04130a;border-color:var(--g)}.qz button.no{background:var(--r);color:#fff;border-color:var(--r)}
+footer{display:flex;align-items:center;gap:12px;padding:0 18px;border-top:1px solid var(--line);background:var(--pan)}
+#dots{display:flex;gap:5px;flex:1;justify-content:center}#dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0}#dots button.on{background:var(--g)}#dots button.done{background:var(--mut)}
+#cnt{font:12px var(--fm);color:var(--mut);min-width:150px}
+@media(max-width:940px){.sl,.sl.wide{grid-template-columns:1fr;padding:16px}.two{grid-template-columns:1fr}body{font-size:15px}#cnt{min-width:0}}
+.sl.full{grid-template-columns:1fr}
+.lead{font-size:1.12em;color:var(--mut);max-width:60em}
+.secs{display:flex;gap:5px;flex-wrap:wrap}.secs button{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--mut)}
+.secs button.on{border-color:var(--g);color:var(--ink);background:var(--g2)}
+#dots{gap:3px}#dots button{width:13px}
+.q5{display:grid;gap:8px}.q5 .q{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 12px}
+.q5 .q>b:first-child{display:block;font:700 11.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.q5 .q.now{box-shadow:0 0 0 2px var(--g2)}
+.chk{font:700 10.5px var(--fm);letter-spacing:.06em;border:1px dashed var(--r);color:var(--r);border-radius:4px;padding:1px 6px;text-transform:uppercase;vertical-align:middle}
+.ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.icl{width:40px;height:40px;border-radius:9px;background:#3ddc84;flex:none;position:relative}.icl::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;opacity:.9}
+.gv{display:grid;padding:6px}.gc{padding:10px 4px;text-align:center;cursor:pointer;border-radius:4px;display:grid;justify-items:center;gap:2px}.gc.tap,.gc:active{background:#dff5e9}.gc small{color:#6b7480;font-size:11.5px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sec-c{cursor:pointer;transition:.15s}.sec-c:hover{border-color:var(--g);transform:translateY(-2px)}.sec-c b{color:var(--g);font:700 12px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow span{border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--pan)}.flow i{font-style:normal;color:var(--g);font-weight:800}
+.dp{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:8px;min-width:0}.dp h4{margin:0 0 6px;font:700 11.5px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.bad{background:#ffe3e3!important}.bad small{color:#c62828!important}
+.rowprev{position:relative;height:96px;background:#fff;border-radius:8px;border:2px solid var(--line);overflow:hidden;color:#1b1f24}
+.rowprev>*{position:absolute;transition:left .35s,top .35s}
+.bar{height:22px;border-radius:5px;background:var(--g);transition:width .5s;min-width:4px}.bar.r{background:var(--r)}
+.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cnt div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.cnt b{display:block;font:700 22px var(--fm);color:var(--g)}.cnt .r b{color:var(--r)}.cnt span{font-size:12.5px;color:var(--mut)}
+.rvscreen{position:absolute;left:70px;top:62px;width:230px;height:322px;border:3px solid #dfe6ee;border-radius:6px;background:rgba(255,255,255,.04);transform-style:preserve-3d}
+.rvscreen::before{content:"the screen";position:absolute;left:0;top:-22px;font:700 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.vh{position:absolute;left:6px;right:6px;height:40px;border-radius:6px;background:#fff;color:#1b1f24;display:flex;align-items:center;gap:8px;padding:0 8px;font:600 14px Roboto,system-ui,sans-serif;border-left:8px solid var(--c);transform:translateZ(24px);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.vh i{font:700 10.5px var(--fm);font-style:normal;background:var(--c);color:#fff;border-radius:4px;padding:1px 5px}
+.vh.off{opacity:.42}.vh.bind{animation:bind .6s}@keyframes bind{from{background:#ffe082}}
+.rlog div{font:12.5px var(--fm);border-left:3px solid var(--g);padding:2px 8px;margin-bottom:4px;background:var(--pan2)}.rlog div.b{border-color:var(--y)}.rlog div.n{border-color:var(--b)}
+.part{cursor:pointer}.part.on{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,197,82,.3)}
+.obj{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:10px;align-items:center;transition:.3s}.obj.hot{border-color:var(--y)}.obj small{display:block;color:var(--mut)}
+.ins input{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:13px var(--fm);width:100%}
+.ex li{margin:5px 0}
+@media(max-width:940px){.g3{grid-template-columns:1fr}.secs{display:none}}
+/* touch / smart board */
+html{overflow:hidden}body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{user-select:none;-webkit-user-select:none}
+.btn{min-height:40px}.pill{min-height:36px}footer .btn{min-width:128px;min-height:44px;font-size:15px}
+#dots button{width:15px;height:16px;border-radius:5px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--g);flex:none}
+input[type=range]{height:30px}.sw{width:32px;height:32px}
+.tabs button{padding:8px 12px}.secs button{padding:7px 12px}.arg{padding:3px 4px}
+.qz button{min-height:44px}.lr{min-height:42px}
+.w3{user-select:none;-webkit-user-select:none}
+select.btn{background:var(--pan2)}
+.zm{display:flex;align-items:center;gap:4px}.zm span{font:12px var(--fm);color:var(--mut);min-width:40px;text-align:center}
+/* fit at 1440 x 810 */
+.sl{padding:14px 26px 10px;gap:22px}.sl.q5s{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+h1{font-size:clamp(22px,2.2vw,30px);margin:4px 0 8px}p{margin:0 0 8px}
+.say{min-height:52px;padding:8px 12px}.card{padding:10px 12px}.stage{gap:10px}
+.q5{gap:6px}.q5 .q{padding:6px 11px;font-size:15px;line-height:1.42}
+ul.pt{gap:6px}ul.pt li{padding:7px 11px}
+.secs button{color:var(--ink);opacity:.75}.secs button.on{opacity:1}
+.objs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.objs2 .obj{padding:4px 8px}.objs2 .icl{width:30px;height:30px}.objs2 .icl::after{inset:8px}
+.ex{columns:2;column-gap:34px}.ex li{break-inside:avoid;margin:0 0 7px}
+.cnt4{grid-template-columns:repeat(4,minmax(0,1fr))}.cnt4 b{font-size:20px}.cnt4 span{font-size:11.5px;line-height:1.25;display:block}
+.lowcode pre.code{max-height:330px}
+@media(max-width:940px){.sl.q5s{grid-template-columns:1fr}.ex{columns:1}.cnt4{grid-template-columns:1fr 1fr}.objs2{grid-template-columns:1fr}}
+.gc.new{animation:pop .45s}
+.exq{border:1px solid var(--y);border-left:5px solid var(--y);border-radius:8px;padding:8px 12px;background:var(--pan)}
+.exq small{display:block;font:700 11px var(--fm);letter-spacing:.06em;color:var(--y);text-transform:uppercase;margin-bottom:2px}
+details.xd{border:1px solid var(--line);border-radius:8px;background:var(--pan);margin-bottom:6px}
+details.xd[open]{border-color:var(--g)}
+details.xd summary{padding:8px 12px;cursor:pointer;font-weight:600;font-size:14.5px}
+details.xd summary small{color:var(--y);font:700 11px var(--fm);margin-left:6px}
+details.xd>div{padding:0 12px 9px;font-size:14px}
+.sheet{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:150px}
+.sheet h3{color:var(--g)}.sheet p{margin:0 0 6px}
+.xtip{border-left:3px solid var(--y);background:var(--pan);border-radius:0 8px 8px 0;padding:6px 10px;font-size:13.5px;margin:8px 0 0}
+.exq b{font-weight:600;font-size:14.5px;line-height:1.4;display:block}
+.sl .exq+ul.pt li{padding:4px 10px;line-height:1.38}
+</style>
+</head>
+<body>
+<header><div class="logo">ANDROID <i>UNIT 6</i></div><div class="sub">ListView, GridView and RecyclerView</div><div class="secs" id="secs"></div><div class="zm"><button class="pill" id="zmM" title="Smaller">A−</button><span id="zmV">100%</span><button class="pill" id="zmP" title="Larger">A+</button></div><button class="pill" id="fsB" title="Full screen (F)">⛶ Full screen</button><button class="pill" id="theme">◐ Theme</button></header>
+<main id="deck"></main>
+<footer><button class="btn" id="prev">‹ Back</button><span id="cnt"></span><div id="dots"></div><button class="btn pri" id="next">Next ›</button></footer>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ADDED='';
+/* ---------- code highlighting ---------- */
+function hl(l){const xml=/^\s*(<|android:|xmlns|\/>)/.test(l);
+  const re=xml?/("[^"]*")|(android:\w+|xmlns:android)|(<\/?[\w.?]+|\??\/?>)/g:/(\/\/.*$)|("[^"]*")|\b(public|class|extends|protected|void|new|int|long|return|super|this)\b|(@Override)/g,cls=xml?['s','a','t']:['c','s','k','a'];
+  let o='',i=0,m;while((m=re.exec(l))){o+=esc(l.slice(i,m.index));o+='<span class="'+cls[m.slice(1).findIndex(x=>x!==undefined)]+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(l.slice(i))}
+const code=(src,id)=>`<pre class="code"${id?` id="${id}"`:''}>${src.split('\n').map((l,i)=>`<div data-l="${i}">${hl(l)||' '}</div>`).join('')}</pre>`;
+const mark=(pre,txt)=>{$$('div',pre).forEach(d=>d.classList.toggle('cur',!!txt&&[].concat(txt).some(t=>d.textContent.includes(t))));const c=$('.cur',pre);if(c&&c.scrollIntoView&&pre.scrollHeight>pre.clientHeight)pre.scrollTop=Math.max(0,c.offsetTop-90)};
+/* ---------- phone ---------- */
+const phone=(id,title,cls)=>`<div class="phone ${cls||''}" id="${id}"><div class="ph-in"><div class="ph-sb"><span>9:41</span><span>▮▮▮ ◍</span></div><div class="ph-ab">${title}</div><div class="ph-sc"></div><div class="toast"></div></div></div>`;
+const COL=['#e91e63','#3f51b5','#009688','#ff9800','#795548','#607d8b','#9c27b0','#4caf50'];
+function toast(ph,t){const e=$('.toast',ph);e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+const simpleRows=(a,st)=>a.map((n,i)=>`<div class="lr" data-i="${i}" style="${st||''}">${esc(n)}</div>`).join('');
+const NAMES=['Ram','Shyam','Hari','Sita','Gita','Rita'];
+
+const SL=[];const S=o=>SL.push(o);
+/* ---------- shared pieces for the full chapter ---------- */
+const CHECK='';
+const QN=['What is it?','What problem does it solve?','Why do we need it?','Real-life examples','How does it work?'],QC=['var(--g)','var(--r)','var(--y)','var(--b)','var(--v)'];
+const Q5=a=>`<div class="q5">${a.map((t,i)=>`<div class="q" data-s="${i+1}" style="--c:${QC[i]}"><b>${i+1} · ${QN[i]}</b><div>${t}</div></div>`).join('')}</div>`;
+const PEOPLE=[['Ram','Birtamode'],['Shyam','Kathmandu'],['Hari','Pokhara'],['Gita','Birtamode'],['Sita','Kathmandu']];
+const icl='<span class="icl"></span>';
+const crow=(i,t,d,x)=>`<div class="lr${x||''}" data-i="${i}">${icl}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></div>`;
+const gcell=(i,t,d)=>`<div class="gc" data-i="${i}">${icl}<b>${esc(t)}</b><small>${esc(d)}</small></div>`;
+function tabsBox(el,id,files,src){const box=$('#'+id,el),ks=Object.keys(files);box.innerHTML=`<div class="tabs">${ks.map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div><div class="cb"></div>`;
+  const api={cur:ks[0],show(f,m){api.cur=f;$$('.tabs button',box).forEach(b=>b.classList.toggle('on',b.dataset.f===f));$('.cb',box).innerHTML=code(src?src(f):files[f]);mark($('pre',box),m)},refresh(m){api.show(api.cur,m)}};
+  $$('.tabs button',box).forEach(b=>b.onclick=()=>api.show(b.dataset.f));api.show(api.cur);return api}
+const seg=(el,id,fn)=>$$('#'+id+' button',el).forEach(b=>b.onclick=()=>{$$('#'+id+' button',el).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v,b)});
+const pick=(el,id,v)=>$$('#'+id+' button',el).forEach(x=>x.classList.toggle('on',x.dataset.v===String(v)));
+/* ---------- exam questions with step-by-step solutions ---------- */
+const TU25='TU · BCA 6th semester · Mobile Programming (CACS 351) · 2025';
+const MG22='B.Sc / BCA · Mobile Application Development (Android) · April 2022';
+const xtip=t=>`<p class="xtip"><b>In the exam:</b> ${t}</p>`;
+const xq=(paper,marks,q)=>`<div class="exq"><small>${paper} · ${marks}</small><b>${q}</b></div>`;
+const xd=(q,marks,a,open)=>`<details class="xd"${open?' open':''}><summary>${q}<small>${marks}</small></summary><div>${a}</div></details>`;
+function exam(o){S({o:o.o,k:'Exam question · step-by-step solution',t:o.t,wide:!o.q5,q5:o.q5,steps:o.steps.length,
+  l:xq(o.paper,o.marks,o.q)+`<ul class="pt sm" style="margin-top:8px;gap:4px">${o.steps.map((s,i)=>`<li data-s="${i+1}" style="padding:5px 10px"><b>Step ${i+1}.</b> ${s}</li>`).join('')}</ul>${o.tip?xtip(o.tip):''}`,
+  r:o.r,init:o.init,step:o.step,leave:o.leave})}
+/* ---------- slides ---------- */
+
+
+/* 1 · what is a ListView */
+const APPS={Contacts:['Contacts',['Aarav Shrestha','Bina Thapa','Chandra Rai','Dipa Gurung','Ganesh Karki','Hari Adhikari','Ishwor Lama','Kabita Magar','Laxmi Poudel','Manoj Tamang','Nisha Bhandari','Prakash KC'].map(n=>[n,'98'+(10000000+n.length*7654321%89999999)])],
+ Messages:['Messages',[['Sita','Are you coming to class?'],['Ram','Assignment submitted.'],['Class group','Hari: lab at 2 pm'],['Gita','Thank you!'],['NTC','Your balance is Rs. 45'],['Rita','See you tomorrow'],['Shyam','Send me the notes'],['Bank','Rs. 500 deposited'],['Teacher','Unit 6 starts today'],['Hari','ok']]],
+ Settings:['Settings',[['Wi-Fi','Connected'],['Bluetooth','Off'],['Display','Brightness, dark mode'],['Sound','Volume, ringtone'],['Battery','82%'],['Storage','41 GB used'],['Apps','126 apps'],['Security','Screen lock'],['Language','English'],['About phone','Android']]],
+ Songs:['Music',[['Resham Firiri','Folk'],['Sajha Sapana','Band'],['Phool Ko Aankhama','Classic'],['Syndicate','Rock'],['Kutu Ma Kutu','Film'],['Parelima','Rock'],['Mero Desh','Folk'],['Chiso Chiso','Pop'],['Gurasai Fulyo','Folk'],['Jaalma','Film']]]};
+S({o:10,k:'ListView · real-life examples',t:'A list you can scroll',
+ l:`<p>You use a <b>ListView</b> every day. Tap an app and scroll the phone.</p><div class="row" id="apps">${Object.keys(APPS).map((a,i)=>`<button class="btn${i?'':' on'}" data-a="${a}">${a}</button>`).join('')}</div>
+ <ul class="pt" style="margin-top:8px"><li data-s="1"><b>ListView</b> is a view which groups several items and displays them in a <b>vertical scrollable list</b>.</li><li data-s="2">Every row has the <b>same shape</b>. Only the data inside changes.</li><li data-s="3">The rows are inserted automatically by an <b>Adapter</b>, which pulls the content from a source such as an <b>array or database</b>.</li></ul>`,
+ r:phone('p1','Contacts')+`<p class="sm mu" style="text-align:center">Scroll inside the phone. Tap a row.</p>`,steps:3,
+ init(el){const ph=$('#p1',el);const show=a=>{$('.ph-ab',ph).textContent=APPS[a][0];$('.ph-sc',ph).innerHTML=APPS[a][1].map((r,i)=>`<div class="lr"><span class="av" style="background:${COL[i%8]}">${esc(r[0][0])}</span><span>${esc(r[0])}<small>${esc(r[1])}</small></span></div>`).join('');$('.ph-sc',ph).scrollTop=0;$$('#apps button',el).forEach(b=>b.classList.toggle('on',b.dataset.a===a))};
+  $$('#apps button',el).forEach(b=>b.onclick=()=>show(b.dataset.a));$('.ph-sc',ph).onclick=e=>{const r=e.target.closest('.lr');if(r)toast(ph,'You tapped: '+r.querySelector('span:last-child').firstChild.textContent)};show('Contacts')}});
+
+/* 2 · adapter bridge in 3D */
+S({o:20,k:'ListView · the Adapter',t:'The Adapter is the bridge',wide:true,
+ l:`<p>The data lives in one place. The screen is another place. Something must carry each item across.</p><div class="say" id="a3say"></div>
+ <ul class="pt" style="margin-top:10px"><li data-s="1">The <b>data source</b>: here, an array of names.</li><li data-s="2">The <b>ListView</b> on the screen. It can show rows, but it knows nothing about your data.</li><li data-s="3">The <b>Adapter</b> stands between them. It holds the data and makes one <b>View</b> (a row) for each item.</li><li data-s="10">The ListView never touched the array. Change the adapter’s data and the list changes.</li></ul>
+ <p class="sm mu" style="margin-top:8px">Like a waiter: the kitchen (data) and the table (screen) never meet. The waiter carries each plate. ${ADDED}</p>`,
+ r:`<div class="w3" id="w3"><div class="world"><div class="p3" id="pData" style="left:0;top:40px;width:170px"><h4>names[ ] · data</h4>${NAMES.map((n,i)=>`<div class="cell" data-i="${i}"><b>${i}</b>"${n}"</div>`).join('')}</div>
+ <div class="p3" id="pAd" style="left:235px;top:105px;width:170px;transform:translateZ(50px);text-align:center"><h4>ArrayAdapter</h4><div class="gear">⚙</div><div class="sm" id="adTxt">waiting</div><div class="sm mu">row layout:<br>listview_items.xml</div></div>
+ <div class="p3 mini" id="pPh" style="left:480px;top:20px;border:0;padding:6px"><div class="ph-in"><div class="ph-sb"><span>9:41</span><span>▮▮</span></div><div class="ph-ab">ListView</div><div class="ph-sc" id="a3list"></div></div></div>
+ <div class="tok" id="tok"></div></div><span class="hint">drag to turn the scene</span></div>
+ <div class="row"><button class="btn" id="a3auto">▶ Carry all the items</button><span class="sm mu">or press <b>Next</b> to carry one item at a time</span></div>`,steps:10,
+ init(el){const w=$('.world',el);let rx=14,ry=-20,d=null;const tf=()=>w.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;tf();const sc=$('#w3',el);
+  sc.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,rx,ry};try{sc.setPointerCapture(e.pointerId)}catch(_){}};sc.onpointermove=e=>{if(!d)return;ry=Math.max(-55,Math.min(55,d.ry+(e.clientX-d.x)*.3));rx=Math.max(-10,Math.min(50,d.rx-(e.clientY-d.y)*.3));tf()};sc.onpointerup=sc.onpointercancel=()=>d=null;
+  $('#a3auto',el).onclick=async()=>{const me=CUR;for(let i=0;i<8;i++){if(CUR!==me||ST>=10)return;next();await sleep(1900)}}},
+ async step(n,el,fwd){const say=$('#a3say',el),list=$('#a3list',el),tok=$('#tok',el),hot=id=>$$('.p3',el).forEach(p=>p.classList.toggle('hot',p.id===id));const my=this._t=(this._t||0)+1;
+  $('#pAd',el).style.opacity=n>=3?1:.12;const done=Math.max(0,Math.min(6,n-3)),i=n-4;
+  $$('.cell',el).forEach((c,k)=>{c.classList.toggle('used',k<done&&k!==i);c.classList.toggle('cur',k===i&&n<10)});tok.style.opacity=0;
+  const fill=k=>list.innerHTML=k?simpleRows(NAMES.slice(0,k)):'<div class="empty">empty</div>';
+  if(n===0){hot('');fill(0);say.innerHTML='Press <b>Next</b>. Watch how one name travels from the array to the screen.'}
+  else if(n===1){hot('pData');fill(0);say.innerHTML='<b>The data.</b> <code>String names[] = {"Ram","Shyam","Hari","Sita","Gita","Rita"};</code> Six items, numbered from <b>0</b>.'}
+  else if(n===2){hot('pPh');fill(0);say.innerHTML='<b>The ListView.</b> It is on the screen, but empty. It has no idea that an array called names exists.'}
+  else if(n===3){hot('pAd');fill(0);$('#adTxt',el).textContent='ready: 6 items';say.innerHTML='<b>The Adapter.</b> We give it the array and a row layout. Then we call <code>listView.setAdapter(adapter)</code>.'}
+  else if(n<10){hot('pAd');if(!fwd){fill(done);say.innerHTML=`Position <b>${i}</b>: "${NAMES[i]}" is on the screen.`;return}
+   fill(done-1);say.innerHTML=`The ListView asks the adapter: “give me the view for <b>position ${i}</b>”.`;
+   tok.className='tok';tok.textContent='"'+NAMES[i]+'"';tok.style.transition='none';tok.style.left='40px';tok.style.top=(72+i*35)+'px';tok.offsetWidth;tok.style.transition='';tok.style.opacity=1;await sleep(350);if(my!==this._t)return;
+   tok.style.left='275px';tok.style.top='215px';$('#adTxt',el).textContent='position '+i+' → "'+NAMES[i]+'"';$('.gear',el).classList.remove('spin');$('.gear',el).offsetWidth;$('.gear',el).classList.add('spin');await sleep(800);if(my!==this._t)return;
+   say.innerHTML=`The adapter takes <b>names[${i}]</b>, builds a row from <b>listview_items.xml</b> and puts “${NAMES[i]}” into its TextView.`;tok.className='tok row';tok.textContent=NAMES[i];await sleep(600);if(my!==this._t)return;
+   tok.style.left='493px';tok.style.top=(74+i*33)+'px';await sleep(750);if(my!==this._t)return;tok.style.opacity=0;fill(done);const r=$$('.lr',list)[i];if(r)r.classList.add('new');say.innerHTML=`The row is handed to the ListView, which places it at position <b>${i}</b>. `+(i<5?'Press <b>Next</b> for the next item.':'All six are on screen.')}
+  else{hot('');fill(6);say.innerHTML='<b>Summary.</b> Data → Adapter → ListView. The adapter is the only part that knows both sides.'}}});
+
+/* 3 · XML and attributes */
+const ATTR=[['android:divider','Drawable or color to draw between list items.'],['android:dividerHeight','Height of the divider.'],['android:entries','Reference to an array resource that will populate the ListView.'],['android:footerDividersEnabled','When set to false, the ListView will not draw the divider before each footer view.'],['android:headerDividersEnabled','When set to false, the ListView will not draw the divider after each header view.']];
+S({o:30,k:'ListView · XML',t:'Put a ListView in the layout, then style it',wide:true,
+ l:`<p>To display a list, include a ListView in your layout XML file. Change the controls and watch both the XML and the phone.</p>
+ <div class="card ctl"><label>divider colour <span class="row" id="dvC">${['#d7dbe0','#e91e63','#1a73e8','#0f9d58'].map((c,i)=>`<button class="sw${i?'':' on'}" data-c="${c}" style="background:${c}"></button>`).join('')}</span></label>
+ <label>dividerHeight <input type="range" id="dvH" min="0" max="8" value="1"><b id="dvHv">1dp</b></label>
+ <label><input type="checkbox" id="ent"> android:entries="@array/names" <span class="mu sm">(fill from an array resource)</span></label>
+ <label><input type="checkbox" id="hdr" checked> headerDividersEnabled</label><label><input type="checkbox" id="ftr" checked> footerDividersEnabled</label></div>
+ <p class="sm mu" style="margin-top:8px">The header and footer rows in the phone are there so you can see the last two attributes work. ${ADDED}</p>`,
+ r:`<div class="two"><div class="stage">${'<div id="xmlBox"></div>'}<table id="atT"><tr><th>Attribute</th><th>What it does</th></tr>${ATTR.map(a=>`<tr data-a="${a[0]}"><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table></div>${phone('p3','My List')}</div>`,
+ init(el){const ph=$('#p3',el);let col='#d7dbe0',last='';const draw=()=>{const h=+$('#dvH',el).value,ent=$('#ent',el).checked,hd=$('#hdr',el).checked,ft=$('#ftr',el).checked,bd=`border-bottom:${h}px solid ${col}`;$('#dvHv',el).textContent=h+'dp';
+   const L=['<ListView','      android:id="@+id/list_view"','      android:layout_width="match_parent"','      android:layout_height="match_parent"'];if(col!=='#d7dbe0')L.push(`      android:divider="${col}"`);if(h!==1||col!=='#d7dbe0')L.push(`      android:dividerHeight="${h}dp"`);if(ent)L.push('      android:entries="@array/names"');if(!hd)L.push('      android:headerDividersEnabled="false"');if(!ft)L.push('      android:footerDividersEnabled="false"');L[L.length-1]+=' />';
+   $('#xmlBox',el).innerHTML=code(L.join('\n'));mark($('pre',el),last?[last]:null);
+   $('.ph-sc',ph).innerHTML=`<div class="lr" style="background:#eef7f1;font-weight:700;border-bottom:${hd?h:0}px solid ${col}">HEADER VIEW</div>`+(ent?NAMES.map((n,i)=>`<div class="lr" style="${i<5?bd:'border-bottom:'+(ft?h:0)+'px solid '+col}">${n}</div>`).join(''):'<div class="empty">No rows yet.<br>Tick <b>android:entries</b>, or set an adapter in Java (next slides).</div>')+`<div class="lr" style="background:#eef7f1;font-weight:700;border:0">FOOTER VIEW</div>`;
+   $$('#atT tr',el).forEach(r=>r.classList.toggle('hot',r.dataset.a===last))};
+  const set=a=>{last='android:'+a;draw()};
+  $$('#dvC button',el).forEach(b=>b.onclick=()=>{col=b.dataset.c;$$('#dvC button',el).forEach(x=>x.classList.toggle('on',x===b));if(!$('#ent',el).checked)$('#ent',el).checked=true;set('divider')});
+  $('#dvH',el).oninput=()=>{if(!$('#ent',el).checked)$('#ent',el).checked=true;set('dividerHeight')};$('#ent',el).onchange=()=>set('entries');$('#hdr',el).onchange=()=>set('headerDividersEnabled');$('#ftr',el).onchange=()=>set('footerDividersEnabled');draw()}});
+
+/* 4 · ArrayAdapter arguments */
+const ARGS=[['this','First argument <b>this</b> is the application context. Most of the case, keep it <b>this</b>.','The Activity (your screen) that the list lives in.'],['R.layout.ListView','Second argument will be the <b>layout defined in an XML file</b>.','The design of ONE row. Every row is a copy of this layout.'],['R.id.TextView','Third argument is a <b>TextView</b> used for each string in the array.','The TextView inside that row layout where the text must go.'],['StringArray','Final argument is an <b>array of strings</b> which will be populated in the TextView.','Your data. One string becomes one row.']];
+S({o:40,k:'ListView · ArrayAdapter',t:'ArrayAdapter needs four things',
+ l:`<p>We can display items in a ListView using an <b>ArrayAdapter</b>. Click each argument.</p>
+ <pre class="code" style="white-space:pre-wrap"><div style="white-space:pre-wrap;min-width:0">ArrayAdapter adapter = <span class="k">new</span> ArrayAdapter&lt;String&gt;
+  (${ARGS.map((a,i)=>`<span class="arg" data-i="${i}">${a[0]}</span>`).join(', ')});</div></pre>
+ <div class="say" id="agSay" style="margin-top:10px">Four arguments, always in this order.</div>
+ <p style="margin-top:12px">Once the adapter is created, call <b>setAdapter()</b> on your ListView object:</p>
+ ${code('ListView listView = (ListView) findViewById(R.id.listview);\nlistView.setAdapter(adapter);')}
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="agGo">▶ Run setAdapter(adapter)</button><button class="btn" id="agRs">Reset</button></div>`,
+ r:`<div class="two"><div class="stage" id="agD">
+  <div class="card" data-g="0"><h3>① Context: the Activity</h3><div class="sm mu">MainActivity · the screen that owns the list</div></div>
+  <div class="card" data-g="1"><h3>② Row layout (XML file)</h3><div style="border:2px dashed var(--line);border-radius:8px;padding:8px"><div class="sm mu">one row</div><div data-g="2" style="border:2px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:4px;transition:.3s"><b>③ TextView</b> <span class="sm mu">the text goes here</span></div></div></div>
+  <div class="card" data-g="3"><h3>④ String array</h3><div class="row">${NAMES.map(n=>`<span class="pill" style="font:13px var(--fm)">"${n}"</span>`).join('')}</div></div></div>${phone('p4','ListView')}</div>`,
+ init(el){const ph=$('#p4',el),sc=$('.ph-sc',ph);const rs=()=>sc.innerHTML='<div class="empty">Empty ListView.<br>No adapter is set yet.</div>';rs();
+  $$('.arg',el).forEach(a=>a.onclick=()=>{const i=+a.dataset.i;$$('.arg',el).forEach(x=>x.classList.toggle('on',x===a));$('#agSay',el).innerHTML=`<b>Argument ${i+1}.</b> ${ARGS[i][1]}<br><span class="sm">In simple words: ${ARGS[i][2]}</span>`;
+   $$('[data-g]',el).forEach(g=>{const on=+g.dataset.g===i;g.style.borderColor=on?'var(--y)':'';g.style.boxShadow=on?'0 0 0 3px rgba(255,197,82,.3)':''})});
+  $('#agRs',el).onclick=rs;$('#agGo',el).onclick=async()=>{sc.innerHTML='';for(const n of NAMES){sc.insertAdjacentHTML('beforeend',`<div class="lr new">${n}</div>`);await sleep(260)}toast(ph,'6 rows, one per string')}}});
+
+/* 5 · build the note's example */
+const F={'listview_example.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ListView
+        android:layout_width="match_parent"
+        android:id="@+id/mylist"
+        android:layout_height="match_parent" />
+
+</RelativeLayout>`,'listview_items.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/text"
+        android:textStyle="bold"
+        android:layout_margin="10dp" />
+
+</RelativeLayout>`,'ListViewExample.java':`public class ListViewExample extends AppCompatActivity {
+    ListView listView;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.listview_example);
+
+        listView=findViewById(R.id.mylist);
+        //creating string array
+        String names[]=
+              {"Ram","Shyam","Hari","Sita","Gita","Rita"};
+
+        //displaying list using ArrayAdapter
+        ArrayAdapter<String> adapter=new ArrayAdapter<String>
+              (this,R.layout.listview_items,R.id.text,names);
+        listView.setAdapter(adapter);
+
+    }
+}`};
+const B5=[null,
+ ['ListViewExample.java',['public class ListViewExample'],'<b>Our screen is an Activity.</b> When it opens, Android calls <code>onCreate()</code>. Everything below happens inside it.'],
+ ['ListViewExample.java',['setContentView('],'<b>setContentView</b> puts <b>listview_example.xml</b> on the screen. That file has only one thing in it: an empty ListView.'],
+ ['listview_example.xml',['<ListView','android:id="@+id/mylist"'],'Look at the layout file. The ListView has the id <b>mylist</b>. The Java code will use this id to find it.'],
+ ['ListViewExample.java',['listView=findViewById'],'<b>findViewById(R.id.mylist)</b> gives Java a handle to that ListView (the orange dashed box on the phone).'],
+ ['ListViewExample.java',['String names[]=','{"Ram"'],'<b>The data.</b> A String array with six names. Nothing is on the screen yet.'],
+ ['listview_items.xml',['<TextView','android:id="@+id/text"','android:textSize','android:textStyle'],'<b>The row design</b> is in a second file, <b>listview_items.xml</b>: one TextView with id <b>text</b>, 20sp, bold.'],
+ ['ListViewExample.java',['ArrayAdapter<String> adapter','(this,R.layout.listview_items'],'<b>Create the adapter</b> with the four arguments: this, the row layout, the TextView id, the array.'],
+ ['ListViewExample.java',['listView.setAdapter(adapter)'],'<b>setAdapter</b> connects them. The adapter makes one row for each name and the ListView shows them.']];
+S({o:50,k:'ListView · the example',t:'Build it: two layout files and one Java file',wide:true,
+ l:`<p>Press <b>Next</b>. Each press runs one part of the program.</p><div class="say" id="b5say"></div>
+ <div class="card ctl" id="b5edit" style="margin-top:12px;opacity:.35"><h3>Now change it yourself</h3><label class="sm">names (separate with commas)<input type="text" id="b5names" value="Ram, Shyam, Hari, Sita, Gita, Rita"></label>
+ <label>textSize <input type="range" id="b5sz" min="12" max="30" value="20"><b id="b5szv">20sp</b></label><label><input type="checkbox" id="b5bd" checked> textStyle="bold"</label>
+ <p class="sm mu" style="margin:0">The names change the Java array. The size and bold change <b>listview_items.xml</b>. ${ADDED}</p></div>`,
+ r:`<div class="two"><div><div class="tabs" id="b5tabs">${Object.keys(F).map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div><div id="b5code"></div></div>${phone('p5','ListViewExample')}</div>`,steps:8,
+ init(el){this.cur='ListViewExample.java';this.names=NAMES.slice();this.sz=20;this.bd=true;const me=this;
+  me.src=f=>f==='ListViewExample.java'?F[f].replace('{"Ram","Shyam","Hari","Sita","Gita","Rita"}','{'+me.names.map(n=>'"'+n+'"').join(',')+'}'):f==='listview_items.xml'?F[f].replace('"20sp"','"'+me.sz+'sp"').replace('        android:textStyle="bold"\n',me.bd?'        android:textStyle="bold"\n':''):F[f];
+  me.file=(f,m)=>{me.cur=f;$$('#b5tabs button',el).forEach(b=>b.classList.toggle('on',b.dataset.f===f));$('#b5code',el).innerHTML=code(me.src(f));mark($('#b5code pre',el),m)};
+  me.rows=()=>{$('#p5 .ph-sc',el).innerHTML=me.names.map(n=>`<div class="lr" style="padding:0;border-bottom:1px solid #d7dbe0"><span style="margin:10px;font-size:${me.sz*.8}px;font-weight:${me.bd?700:400}">${esc(n)}</span></div>`).join('')};
+  $$('#b5tabs button',el).forEach(b=>b.onclick=()=>me.file(b.dataset.f));
+  const ed=()=>{if(ST<8)return;me.names=$('#b5names',el).value.split(',').map(s=>s.trim()).filter(Boolean);me.sz=+$('#b5sz',el).value;me.bd=$('#b5bd',el).checked;$('#b5szv',el).textContent=me.sz+'sp';me.rows();me.file(me.cur)};
+  $('#b5names',el).oninput=ed;$('#b5sz',el).oninput=ed;$('#b5bd',el).onchange=ed},
+ async step(n,el,fwd){const sc=$('#p5 .ph-sc',el),b=B5[n],my=this._t=(this._t||0)+1;$('#b5edit',el).style.opacity=n>=8?1:.35;sc.classList.toggle('hl',n===4);
+  if(!n){this.file('ListViewExample.java');sc.innerHTML='<div class="empty">App not started</div>';$('#b5say',el).innerHTML='Three files work together. The Java file is open first.';return}
+  this.file(b[0],b[1]);$('#b5say',el).innerHTML=b[2];
+  if(n<2)sc.innerHTML='<div class="empty">Starting…</div>';else if(n<8)sc.innerHTML='<div class="empty">Empty ListView<br><small>id: mylist</small></div>';
+  else if(fwd){sc.innerHTML='';for(const nm of this.names){if(my!==this._t)return;sc.insertAdjacentHTML('beforeend',`<div class="lr new" style="padding:0;border-bottom:1px solid #d7dbe0"><span style="margin:10px;font-size:${this.sz*.8}px;font-weight:${this.bd?700:400}">${esc(nm)}</span></div>`);await sleep(230)}}else this.rows()}});
+
+/* 6 · clicks */
+const CLK=`listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+    @Override
+    public void onItemClick(AdapterView<?> adapterView, View view, int
+                       position, long l) {
+        //retrieving value
+        String value=adapter.getItem(position);
+        //displaying in Toast
+       Toast.makeText(getApplicationContext(),value,Toast.LENGTH_SHORT).
+                                                             show();
+
+      }
+});`;
+S({o:60,k:'ListView · clicks',t:'What happens when the user taps a row?',wide:true,
+ l:`<p><b>Tap any name on the phone.</b> Android calls <code>onItemClick()</code> and tells you <b>which position</b> was tapped.</p><div class="say" id="c6say">Waiting for a tap…</div>
+ <div class="card" style="margin-top:10px"><h3>Values inside onItemClick</h3><div class="vars" id="c6v"><div><span>position</span><b>?</b></div><div><span>value = adapter.getItem(position)</span><b>?</b></div></div></div>
+ <div class="card" style="margin-top:10px" id="c6game"><h3>Game: guess the position ${ADDED}</h3><p id="c6q" style="margin:0 0 6px"></p><div class="row" id="c6a">${NAMES.map((_,i)=>`<button class="btn">${i}</button>`).join('')}</div><p class="sm" id="c6r" style="margin:6px 0 0"></p></div>`,
+ r:`<div class="two">${code(CLK,'c6code')}${phone('p6','ListViewExample')}</div>`,
+ init(el){const ph=$('#p6',el),sc=$('.ph-sc',ph),pre=$('#c6code',el);sc.innerHTML=simpleRows(NAMES,'font-weight:700;font-size:16px');let busy=0;
+  sc.onclick=async e=>{const r=e.target.closest('.lr');if(!r||busy)return;busy=1;const i=+r.dataset.i,V=$$('#c6v b',el);$$('.lr',sc).forEach(x=>x.classList.toggle('tap',x===r));
+   mark(pre,['public void onItemClick','position, long l']);V[0].textContent=i;V[1].textContent='?';$('#c6say',el).innerHTML=`Row tapped. Android calls <b>onItemClick</b> with <b>position = ${i}</b>. Counting starts at 0.`;await sleep(1300);
+   mark(pre,['String value=adapter.getItem(position)']);V[1].textContent='"'+NAMES[i]+'"';$('#c6say',el).innerHTML=`<b>adapter.getItem(${i})</b> returns the item at that position: “${NAMES[i]}”.`;await sleep(1300);
+   mark(pre,['Toast.makeText','show();']);toast(ph,NAMES[i]);$('#c6say',el).innerHTML=`<b>Toast</b> shows the value for a short time (LENGTH_SHORT). Tap another row.`;busy=0};
+  let q;const ask=()=>{q=Math.floor(Math.random()*6);$('#c6q',el).innerHTML=`The user taps <b>${NAMES[q]}</b>. What is <b>position</b>?`;$('#c6r',el).textContent=''};
+  $$('#c6a button',el).forEach((b,i)=>b.onclick=()=>{if(i===q){$('#c6r',el).innerHTML='<b style="color:var(--g)">Correct.</b> New question:';setTimeout(ask,900)}else $('#c6r',el).innerHTML=`<b style="color:var(--r)">Not ${i}.</b> Count from the top, starting at 0.`});ask()}});
+
+/* 7 · recap + quiz */
+const QZ=[['What does a ListView display?',['Items in rows and columns','Several items in a vertical scrollable list','One image at a time'],1],['Who puts the data into the ListView?',['The ListView reads the array itself','The Adapter','The Toast'],1],['In new ArrayAdapter<String>(this, R.layout.listview_items, R.id.text, names), what is names?',['The row layout','The TextView','The array of strings to show'],2],['Which method connects the adapter to the ListView?',['setAdapter()','setContentView()','findViewById()'],0],['The list shows Ram, Shyam, Hari. The user taps Hari. position is…',['3','2','1'],1]];
+S({o:70,k:'ListView · recap',t:'Features of ListView, and a quick check',
+ l:`<ul class="pt"><li>It displays a <b>vertically-scrollable</b> collection of views, where each view is positioned immediately below the previous view in the list.</li><li>ListView uses <b>Adapter classes</b> which add the content from a data source (such as string array, array, database etc.).</li><li>ListView is <b>scrollable by default</b>; it does not use another scroll view.</li><li>ListView is implemented by importing the <b>android.widget.ListView</b> class.</li></ul>
+ `,
+ r:`<div class="card qz" id="qz"></div>`,
+ init(el){let k=0,sc=0;const box=$('#qz',el);const show=()=>{if(k>=QZ.length){box.innerHTML=`<h3>Score: ${sc} / ${QZ.length}</h3><p class="mu">${sc>=4?'Well done.':'Go back through the slides and try again.'}</p><button class="btn pri" style="width:auto;display:inline-block">Try again</button>`;$('button',box).onclick=()=>{k=0;sc=0;show()};return}
+   const q=QZ[k];box.innerHTML=`<div class="sm mu">Question ${k+1} of ${QZ.length}</div><h3 style="margin:4px 0 8px">${esc(q[0])}</h3>`+q[1].map(o=>`<button>${esc(o)}</button>`).join('');let done=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;if(i===q[2])sc++;b.classList.add(i===q[2]?'ok':'no');$$('button',box)[q[2]].classList.add('ok');setTimeout(()=>{k++;show()},1100)})};show()}});
+
+/* ===== cover ===== */
+S({o:0,k:'Unit 6',t:'ListView, GridView and RecyclerView',full:true,
+ l:`<p class="lead">A phone screen is small. Your data is long: hundreds of contacts, photos, messages. This unit teaches the three views Android gives you for showing many items, and the <b>adapter</b> that feeds them.</p>
+ <div class="g3" id="cvS" style="margin:14px 0"></div>
+ <p class="mu">Press <b>Next</b> or the → key to move on. On every slide you can tap the phone and the buttons to try things yourself.</p>`,
+ init(el){const D=[['ListView','Items one below another in a scrolling list.'],['Custom ListView','Rows with an image, a title and a description.'],['GridView','Items in rows and columns.'],['RecyclerView','A faster, more flexible list for large data.'],['Data model (MVC)','One object per item instead of separate arrays.'],['Finish','Compare the three, quiz, and the exercise questions.']];
+  $('#cvS',el).innerHTML=D.map((d,i)=>`<div class="card sec-c" data-n="${d[0]}"><b>Part ${i+1}</b><h3 style="margin:2px 0">${d[0]}</h3><div class="sm mu">${d[1]}</div></div>`).join('');$$('.sec-c',el).forEach(c=>c.onclick=()=>goSec(c.dataset.n))}});
+
+/* ===== ListView: five questions ===== */
+const nm=i=>NAMES[i%6]+(i>5?' '+(i+1):'');
+S({o:5,k:'ListView · the basics',t:'ListView: the five questions',q5:true,steps:5,
+ l:Q5(['Android <b>ListView</b> is a view which groups several items and displays them in a <b>vertical scrollable list</b>.',
+  'The screen is small but the data is long. Without a list view you would place <b>one TextView per item by hand</b>, and a plain layout does not scroll. Try it on the right.',
+  'When you write the app you do not know how many items there will be: contacts are added later. ListView builds the rows <b>while the app runs</b>, from the data, and scrolling is built in.',
+  'Contacts, the call log, chat lists, Settings, a music playlist. '+ADDED,
+  '<b>Data → Adapter → ListView.</b> The list items are inserted automatically by an Adapter that pulls content from a source such as an array or database.']),
+ r:`<div class="row" id="lvM"><button class="btn" data-v="0">Without ListView</button><button class="btn on" data-v="1">With ListView</button><label class="sm" style="flex:1;display:flex;gap:8px;align-items:center;min-width:220px">contacts <input type="range" id="lvN" min="6" max="500" value="6"><b id="lvNv">6</b></label></div>
+ <div class="two"><div class="stage"><div id="lvCode"></div><div class="say sm" id="lvSay"></div><div class="flow" id="lvFlow" data-s="5"><span>Data<br><small class="mu">array, database</small></span><i>→</i><span>Adapter</span><i>→</i><span>ListView</span></div></div>${phone('pq1','Contacts')}</div>`,
+ init(el){const me=this;me.m=1;const sc=$('#pq1 .ph-sc',el);
+  me.draw=()=>{const N=+$('#lvN',el).value;$('#lvNv',el).textContent=N;pick(el,'lvM',me.m);
+   if(me.m){$('#lvCode',el).innerHTML=code('<ListView\n      android:id="@+id/list_view"\n      android:layout_width="match_parent"\n      android:layout_height="match_parent" />');sc.style.overflow='auto';sc.innerHTML=Array.from({length:N},(_,i)=>`<div class="lr">${esc(nm(i))}</div>`).join('');
+    $('#lvSay',el).innerHTML=`<b>One ListView, 4 lines.</b> It is the same layout for 6 contacts or for 500. The ${N} names come from the data, and the list scrolls by itself.`}
+   else{const tv=i=>`    <TextView\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"\n        android:text="${nm(i)}" />`;
+    $('#lvCode',el).innerHTML=code('<LinearLayout ... android:orientation="vertical">\n'+tv(0)+'\n'+tv(1)+'\n'+(N>3?'    // ... '+(N-3)+' more TextView blocks typed by hand ...\n':'')+tv(N-1)+'\n</LinearLayout>');sc.style.overflow='hidden';sc.scrollTop=0;
+    sc.innerHTML=Array.from({length:Math.min(N,14)},(_,i)=>`<div class="lr">${esc(nm(i))}</div>`).join('')+(N>10?`<div style="position:absolute;left:0;right:0;bottom:0;background:#c62828;color:#fff;font-size:12px;padding:6px 10px">${N-10} contacts are below the screen. No scrolling.</div>`:'');
+    $('#lvSay',el).innerHTML=`<b>${N} TextViews typed by hand</b>, about ${N*4} lines of XML. A plain layout does not scroll. To add one contact you must edit the layout and build the app again.`}};
+  seg(el,'lvM',v=>{me.m=+v;me.draw()});$('#lvN',el).oninput=me.draw;me.draw()},
+ step(n,el){if(n===2){this.m=0;if(+$('#lvN',el).value<20)$('#lvN',el).value=60}else if(n)this.m=1;this.draw()}});
+
+/* ===== Adapter: five questions ===== */
+S({o:15,k:'ListView · the Adapter',t:'Adapter: the five questions',q5:true,steps:5,
+ l:Q5(['An <b>adapter</b> bridges between UI components and the data source that fills data into the UI component.',
+  'A ListView only knows how to show rows and scroll. The data only knows names and numbers. A String is not a View, so the two cannot be joined directly.',
+  'With an adapter in the middle you can <b>change the data source</b> without touching the list, and show the <b>same data in different views</b>: spinner, list view, grid view. Try the buttons.',
+  'A waiter between kitchen and table. A travel plug adapter between your charger and a foreign socket. A translator between two people. '+ADDED,
+  'The adapter <b>holds the data</b> and sends it to the adapter view. For each entry it <b>creates a View</b> that represents that data entry. ListView and GridView are subclasses of <b>AdapterView</b>.']),
+ r:`<div class="g2"><div class="card"><h3>Data source</h3><div class="row" id="adS"><button class="btn on" data-v="arr">String array</button><button class="btn" data-v="list">ArrayList</button><button class="btn" data-v="db">Database table</button></div></div>
+ <div class="card"><h3>Adapter view</h3><div class="row" id="adV"><button class="btn on" data-v="list">ListView</button><button class="btn" data-v="grid">GridView</button><button class="btn" data-v="spin">Spinner</button></div></div></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center"><div class="dp" id="adD"></div><div class="dp" style="text-align:center;border-color:var(--g)"><h4>Adapter</h4><div style="font-size:26px;color:var(--g)">⇄</div><div class="sm mu">the only part<br>that knows both</div></div>${phone('pq2','Names')}</div>
+ <p class="sm mu" id="adN">9 combinations. The data side and the view side never change each other.</p>`,
+ init(el){let s='arr',v='list';const sc=$('#pq2 .ph-sc',el);const draw=()=>{
+   $('#adD',el).innerHTML=s==='arr'?'<h4>String names[ ]</h4>'+NAMES.map((n,i)=>`<div class="cell"><b>${i}</b>"${n}"</div>`).join(''):s==='list'?'<h4>ArrayList&lt;String&gt;</h4>'+NAMES.map((n,i)=>`<div class="cell">get(${i}) → "${n}"</div>`).join(''):'<h4>Table: students</h4><table><tr><th>id</th><th>name</th></tr>'+NAMES.map((n,i)=>`<tr><td>${i+1}</td><td>${n}</td></tr>`).join('')+'</table>';
+   sc.innerHTML=v==='list'?simpleRows(NAMES):v==='grid'?`<div class="gv" style="grid-template-columns:repeat(3,1fr)">${NAMES.map(n=>`<div class="gc">${n}</div>`).join('')}</div>`:`<div style="margin:14px;border-bottom:2px solid #0f9d58;padding:8px 4px;display:flex;justify-content:space-between"><span>Ram</span><span>▾</span></div><div style="margin:0 14px;box-shadow:0 3px 12px rgba(0,0,0,.3);border-radius:4px">${NAMES.map(n=>`<div class="lr" style="border:0">${n}</div>`).join('')}</div>`;
+   $('#adN',el).innerHTML=(s==='db'?'A database needs a different adapter class, but the idea is the same. '+ADDED+' ':'')+'9 combinations. The data side and the view side never change each other.'};
+  seg(el,'adS',x=>{s=x;draw()});seg(el,'adV',x=>{v=x;draw()});draw()}});
+/* ===== Custom ListView ===== */
+const CL_XML=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ListView
+        android:layout_width="match_parent"
+        android:id="@+id/mylist"
+        android:layout_height="match_parent" />
+
+</RelativeLayout>`;
+const CL_ITEMS=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_launcher"
+        android:id="@+id/image" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/title"
+        android:textStyle="bold"
+        android:layout_marginTop="10dp"
+        android:layout_toRightOf="@+id/image"
+        android:text="Title" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:id="@+id/description"
+        android:layout_below="@+id/title"
+        android:text="This is description"
+        android:layout_toRightOf="@+id/image" />
+
+</RelativeLayout>`;
+const adapterSrc=(cls,lay)=>`public class ${cls} extends ArrayAdapter<String> {
+    Activity context;
+    String[] title;
+    String[] description;
+    int[] image;
+
+    public ${cls}(Activity context, String[] title, String[]
+               description, int[] image) {
+        //ArrayAdapter needs String so we are supplying title
+        super(context, R.layout.${lay},title);
+        this.context=context;
+        this.title=title;
+        this.description=description;
+        this.image=image;
+    }
+
+    public View getView(int position, View view, ViewGroup parent) {
+        LayoutInflater inflater=context.getLayoutInflater();
+        View rowView=inflater.inflate(R.layout.${lay},
+                                              null,true);
+
+        //wiring widgets
+        TextView txtTitle = (TextView) rowView.findViewById(R.id.title);
+        ImageView imageView = (ImageView) rowView.findViewById
+                                      (R.id.image);
+        TextView txtDescription = (TextView) rowView.findViewById
+                                      (R.id.description);
+
+        txtTitle.setText(title[position]);
+        imageView.setImageResource(image[position]);
+        txtDescription.setText(description[position]);
+        return rowView;
+    };
+}`;
+const actSrc=(cls,lay,vw,vv,id,ad,T,D)=>`public class ${cls} extends AppCompatActivity {
+    ${vw} ${vv};
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.${lay});
+        ${vv}=findViewById(R.id.${id});
+
+        // creating arrays
+        String[] title={
+${T.map(t=>'                "'+t+'"').join(',\n')}};
+        String[] description={
+${D.map(t=>'                "'+t+'"').join(',\n')}
+        };
+        int[] image={
+                //Replace with different images
+${T.map(()=>'                R.drawable.ic_launcher').join(',\n')}
+        };
+
+        //passing arrays to constructor of ${ad}
+        ${ad} adapter=new ${ad}
+                               (this,title,description,image);
+        ${vv}.setAdapter(adapter);
+    }
+}`;
+const clickSrc=(vv,w)=>`${vv}.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+    @Override
+    public void onItemClick(AdapterView<?> adapterView, View view, int
+               position, long l) {
+        //retrieving title and description
+        String title=adapter.title[position];
+        String descrption=adapter.description[position];
+
+        //handle click according to position
+        if(position==0){
+            //indicates first ${w} item
+        }
+        if(position==1){
+            //indicated second ${w} item
+        }
+    }
+});`;
+const T4=['Title 1','Title 2','Title 3','Title 4'],D4=['This is description 1','This is description 2','This is description 3','This is description 4'];
+const CHATS=[['Sita','Are you coming to class?'],['Class group','Hari: lab at 2 pm'],['Ram','Assignment submitted.'],['Gita','Thank you!'],['Teacher','Unit 6 starts today'],['Shyam','Send me the notes']];
+
+S({o:105,k:'Custom ListView · the basics',t:'Custom ListView: the five questions',q5:true,steps:5,
+ l:Q5(['A ListView whose rows you design yourself. Each row can hold several widgets, for example an <b>image, a title and a description</b>.',
+  'The simple ArrayAdapter puts <b>one String into one TextView</b>. Real rows need more than one piece of data. See the “simple” phone on the right: the photo and the message are lost.',
+  'Users expect rich rows. To get them, you <b>extend ArrayAdapter</b> and create and configure the view for each data item in <b>getView(...)</b>.',
+  'A chat list (photo, name, last message). A shopping list (picture, product, price). A video list (thumbnail, title, channel). '+ADDED,
+  'Three steps: (1) design one row in its own XML file, (2) write your own adapter class with <b>getView()</b>, (3) give that adapter to the ListView.']),
+ r:`<div class="row" id="cqM"><button class="btn on" data-v="0">Simple ListView</button><button class="btn" data-v="1">Custom ListView</button></div>
+ <div class="two"><div class="stage"><div class="card"><h3>One row, taken apart</h3><div id="cqRow"></div></div><div class="say sm" id="cqSay"></div></div>${phone('pq3','Chats')}</div>`,
+ init(el){const me=this;me.m=0;me.draw=()=>{pick(el,'cqM',me.m);const sc=$('#pq3 .ph-sc',el);
+   sc.innerHTML=me.m?CHATS.map((c,i)=>`<div class="lr"><span class="av" style="background:${COL[i%8]}">${c[0][0]}</span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join(''):simpleRows(CHATS.map(c=>c[0]));
+   $('#cqRow',el).innerHTML=me.m?`<div class="row" style="align-items:stretch"><div class="dp" style="border-color:var(--y)"><h4>ImageView</h4><span class="av" style="background:${COL[0]}">S</span></div><div style="flex:1;display:grid;gap:6px"><div class="dp" style="border-color:var(--b)"><h4>TextView · title</h4><b>Sita</b></div><div class="dp" style="border-color:var(--v)"><h4>TextView · description</h4>Are you coming to class?</div></div></div>`:`<div class="dp"><h4>TextView (the only widget)</h4><b>Sita</b></div>`;
+   $('#cqSay',el).innerHTML=me.m?'<b>Custom row:</b> three widgets in one row. Each one gets its own piece of data.':'<b>Simple row:</b> one TextView. There is nowhere to put the photo or the last message.'};
+  seg(el,'cqM',v=>{me.m=+v;me.draw()});me.draw()},
+ step(n,el){this.m=n>=3?1:0;this.draw()}});
+
+/* row designer */
+S({o:110,k:'Custom ListView · step 1',t:'Design one row: customlist_items.xml',wide:true,
+ l:`<p>The row is a <b>RelativeLayout</b>: each widget says where it sits <b>relative to another widget</b>. Switch a rule off and see what breaks.</p>
+ <div class="card ctl" id="rdC"><label><input type="checkbox" data-r="tr" checked> title: <code>layout_toRightOf="@+id/image"</code></label><label><input type="checkbox" data-r="mt" checked> title: <code>layout_marginTop="10dp"</code></label><label><input type="checkbox" data-r="db" checked> description: <code>layout_below="@+id/title"</code></label><label><input type="checkbox" data-r="dr" checked> description: <code>layout_toRightOf="@+id/image"</code></label></div>
+ <div class="say" id="rdSay" style="margin-top:10px"></div>
+ <p class="sm" style="margin-top:10px"><b>Tip:</b> always type straight quotes (<code>"</code>) in XML. A curly quote (<code>”</code>) will not compile.</p>
+ `,
+ r:`<div class="card"><h3>Preview of one row</h3><div class="rowprev" id="rdP"><span class="icl" style="left:8px;top:8px;width:56px;height:56px"></span><b id="rdT" style="font-size:20px">Title</b><span id="rdD" style="font-size:17px;color:#444">This is description</span></div></div><div id="rdCode"></div>`,
+ init(el){const R={tr:1,mt:1,db:1,dr:1};const draw=()=>{const t=$('#rdT',el),d=$('#rdD',el),ty=R.mt?12:2;t.style.left=(R.tr?76:8)+'px';t.style.top=ty+'px';d.style.left=(R.dr?76:8)+'px';d.style.top=(R.db?ty+30:2)+'px';
+   const off=[];if(!R.tr)off.push('        android:layout_toRightOf="@+id/image"\n        android:text="Title"');let src=CL_ITEMS;
+   if(!R.tr)src=src.replace('        android:layout_toRightOf="@+id/image"\n        android:text="Title" />','        android:text="Title" />');if(!R.mt)src=src.replace('        android:layout_marginTop="10dp"\n','');if(!R.db)src=src.replace('        android:layout_below="@+id/title"\n','');if(!R.dr)src=src.replace('        android:text="This is description"\n        android:layout_toRightOf="@+id/image" />','        android:text="This is description" />');
+   $('#rdCode',el).innerHTML=code(src);mark($('#rdCode pre',el),['layout_toRightOf','layout_below','layout_marginTop']);
+   const bad=[];if(!R.tr)bad.push('the title slides under the image');if(!R.db)bad.push('the description jumps to the top and covers the title');if(!R.dr)bad.push('the description starts at the left edge, under the image');if(!R.mt)bad.push('the title touches the top edge');
+   $('#rdSay',el).innerHTML=bad.length?'<b>Broken:</b> '+bad.join('; ')+'. In a RelativeLayout, a widget with no rule goes to the top-left corner.':'<b>All four rules on.</b> Image on the left, title to its right, description below the title.'};
+  $$('#rdC input',el).forEach(c=>c.onchange=()=>{R[c.dataset.r]=c.checked?1:0;draw()});draw()}});
+
+/* getView stepper */
+const GV=[null,
+ [['public MyListAdapter(Activity context','super(context, R.layout.customlist_items,title)','this.title=title','this.description=description','this.image=image','this.context=context'],'<b>Constructor.</b> The adapter receives three arrays and keeps them. <code>super(...)</code> is given <b>title</b>, because ArrayAdapter needs a String array. That also tells it how many rows there are: 4.'],
+ [['public View getView(int position'],'The ListView needs the row for <b>position 0</b>, so it calls <b>getView(0, …)</b>. Your job: build that row and return it.'],
+ [['LayoutInflater inflater','View rowView=inflater.inflate','null,true);'],'<b>Inflate.</b> The LayoutInflater reads customlist_items.xml and builds real View objects from it. The new row still shows the XML’s default texts.'],
+ [['TextView txtTitle = ','ImageView imageView = ','(R.id.image);','TextView txtDescription = ','(R.id.description);'],'<b>Wiring widgets.</b> <code>rowView.findViewById</code> finds the three widgets <b>inside this row</b>, so Java can change them.'],
+ [['txtTitle.setText(title[position])','imageView.setImageResource(image[position])','txtDescription.setText(description[position])'],'<b>Fill in the data.</b> position is 0, so the row gets title[0], image[0] and description[0]. The same index is used in all three arrays.'],
+ [['return rowView'],'<b>Return the finished row.</b> The ListView places it on the screen at position 0.'],
+ [['public View getView(int position'],'The ListView calls getView again for positions 1, 2 and 3. Same steps, different index.']];
+S({o:120,k:'Custom ListView · step 2',t:'Write the adapter: getView() builds each row',wide:true,steps:7,
+ l:`<p>Press <b>Next</b> to follow one call of <code>getView()</code> from start to finish.</p><div class="say" id="gvSay"></div>
+ <div class="card" style="margin-top:10px"><h3>The three arrays (same position in each)</h3><div class="g3" id="gvA"></div></div>
+ <p class="sm mu" style="margin-top:8px" data-s="7">This getView inflates a new row every time it is called. For a long list that is slow. RecyclerView, later in this unit, solves it. ${ADDED}</p>`,
+ r:`<div class="two"><div class="stage lowcode"><div id="gvCode">${code(adapterSrc('MyListAdapter','customlist_items'))}</div><div class="card"><h3>The row being built</h3><div id="gvRow" class="ph-in" style="display:block;height:auto;border-radius:8px;min-height:62px"></div></div></div>${phone('pg1','CustomListExample')}</div>`,
+ async step(n,el,fwd){const my=this._t=(this._t||0)+1,pos=n>=2&&n<7?0:-1,sc=$('#pg1 .ph-sc',el),row=$('#gvRow',el);
+  $('#gvA',el).innerHTML=[['title[ ]',T4],['description[ ]',D4],['image[ ]',T4.map(()=>'ic_launcher')]].map(a=>`<div><div class="sm mu" style="font-family:var(--fm)">${a[0]}</div>${a[1].map((v,i)=>`<div class="cell${i===pos&&n>=5?' cur':''}"><b>${i}</b>${esc(v)}</div>`).join('')}</div>`).join('');
+  if(!n){mark($('#gvCode pre',el),null);$('#gvSay',el).innerHTML='The adapter class is on the right. It has a constructor and one important method: <b>getView()</b>.';row.innerHTML='<div class="empty" style="padding:16px">nothing yet</div>';sc.innerHTML='<div class="empty">Empty ListView</div>';return}
+  mark($('#gvCode pre',el),GV[n][0]);$('#gvSay',el).innerHTML=GV[n][1];
+  row.innerHTML=n<3?'<div class="empty" style="padding:16px">nothing yet</div>':n<5?crow(0,'Title','This is description',n===4?' tap':''):n<7?crow(0,T4[0],D4[0]):'<div class="empty" style="padding:16px">done</div>';
+  if(n<6)sc.innerHTML='<div class="empty">Empty ListView</div>';else if(n===6)sc.innerHTML=crow(0,T4[0],D4[0],fwd?' new':'');
+  else if(fwd){sc.innerHTML=crow(0,T4[0],D4[0]);for(let i=1;i<4;i++){await sleep(450);if(my!==this._t)return;sc.insertAdjacentHTML('beforeend',crow(i,T4[i],D4[i],' new'))}}else sc.innerHTML=T4.map((t,i)=>crow(i,t,D4[i])).join('')}});
+
+/* full app + clicks */
+S({o:130,k:'Custom ListView · step 3',t:'The whole app, and handling clicks',wide:true,
+ l:`<p>Four files. Change the data below, then <b>tap a row</b> on the phone.</p>
+ <div class="card ins"><h3>Your data ${ADDED}</h3><table id="caT"></table></div>
+ <div class="say" id="caSay" style="margin-top:10px">Tap a row to run <code>onItemClick</code>.</div>
+ <div class="card" style="margin-top:10px"><h3>Values inside onItemClick</h3><div class="vars" id="caV"><div><span>position</span><b>?</b></div><div><span>title = adapter.title[position]</span><b>?</b></div><div><span>descrption = adapter.description[position]</span><b>?</b></div></div></div>`,
+ r:`<div class="two"><div id="caF"></div>${phone('pc1','CustomListExample')}</div>`,
+ init(el){const T=T4.slice(),D=D4.slice(),sc=$('#pc1 .ph-sc',el);
+  const F={'CustomListExample.java':1,'MyListAdapter.java':1,'customlist_items.xml':1,'custom_list.xml':1,'click handling':1};
+  const tb=tabsBox(el,'caF',F,f=>f==='CustomListExample.java'?actSrc('CustomListExample','custom_list','ListView','listView','mylist','MyListAdapter',T,D):f==='MyListAdapter.java'?adapterSrc('MyListAdapter','customlist_items'):f==='customlist_items.xml'?CL_ITEMS:f==='custom_list.xml'?CL_XML:clickSrc('listView','list'));
+  const rows=()=>sc.innerHTML=T.map((t,i)=>crow(i,t,D[i])).join('');
+  $('#caT',el).innerHTML='<tr><th>#</th><th>title</th><th>description</th></tr>'+T.map((t,i)=>`<tr><td>${i}</td><td><input data-t="${i}" value="${esc(t)}"></td><td><input data-d="${i}" value="${esc(D[i])}"></td></tr>`).join('');
+  $$('#caT input',el).forEach(x=>x.oninput=()=>{if(x.dataset.t)T[+x.dataset.t]=x.value;else D[+x.dataset.d]=x.value;rows();tb.show('CustomListExample.java',['String[] title={','String[] description={'])});
+  sc.onclick=e=>{const r=e.target.closest('.lr');if(!r)return;const i=+r.dataset.i,V=$$('#caV b',el);$$('.lr',sc).forEach(x=>x.classList.toggle('tap',x===r));V[0].textContent=i;V[1].textContent='"'+T[i]+'"';V[2].textContent='"'+D[i]+'"';
+   tb.show('click handling',i<2?['String title=adapter.title[position]','String descrption=','if(position=='+i+')',i?'//indicated second':'//indicates first']:['String title=adapter.title[position]','String descrption=']);
+   $('#caSay',el).innerHTML=`<b>position = ${i}.</b> The same position reads both arrays. `+(i<2?`The block <code>if(position==${i})</code> runs: put the action for this row there.`:'This code only has blocks for position 0 and 1, so nothing more happens for this row. Add another <code>if</code> for it.')};
+  rows()}});
+/* ===== GridView ===== */
+const PHOTOS=['Beach','Temple','Lake','Hill','Market','Bridge','Garden','Street','River','Tower','Forest','Field','Sunset','Snow','Bus','Bazaar','Stupa','Park'];
+const tile=(i,h)=>`<div style="height:${h}px;border-radius:6px;background:${COL[i%8]};color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600">${PHOTOS[i]}</div>`;
+S({o:205,k:'GridView · the basics',t:'GridView: the five questions',q5:true,steps:5,
+ l:Q5(['Android <b>GridView</b> shows items in a <b>two-dimensional scrolling grid</b> (rows and columns).',
+  'A list shows one item per row. For small items such as photos or icons, most of each row is empty and the user must scroll a long way. Compare the two phones on the right.',
+  'A grid puts several items side by side, so the user sees <b>more at once</b> and finds things faster.',
+  'The photo gallery. The app drawer on the home screen. Product pages in a shopping app. '+ADDED,
+  'Exactly like ListView: the items come from the <b>adapter</b> associated with the view. Only the arrangement changes, and <code>android:numColumns</code> sets how many columns.']),
+ r:`<div class="row" id="gqM"><button class="btn on" data-v="0">As a ListView</button><button class="btn" data-v="3">As a GridView, 3 columns</button></div>
+ <div class="two"><div class="stage"><div class="cnt"><div id="gqC"><b>0</b><span>photos visible without scrolling</span></div><div><b>18</b><span>photos in the album</span></div></div><div class="say sm" id="gqSay"></div></div>${phone('pq4','Gallery')}</div>`,
+ init(el){const me=this;me.m=0;me.draw=()=>{pick(el,'gqM',me.m);const sc=$('#pq4 .ph-sc',el);sc.scrollTop=0;
+   sc.innerHTML=me.m?`<div class="gv" style="grid-template-columns:repeat(3,1fr);gap:6px">${PHOTOS.map((_,i)=>tile(i,72)).join('')}</div>`:PHOTOS.map((p,i)=>`<div class="lr"><span style="width:60px">${tile(i,52)}</span></div>`).join('');
+   $('#gqC b',el).textContent=me.m?15:6;$('#gqSay',el).innerHTML=me.m?'<b>Grid:</b> three photos in each row. Fifteen are visible at once.':'<b>List:</b> one photo per row. The right side of every row is empty, and only about six photos fit.'};
+  seg(el,'gqM',v=>{me.m=+v;me.draw()});me.draw()},
+ step(n,el){this.m=n>=3?3:0;this.draw()}});
+
+/* attributes playground */
+const GATTR=[['android:columnWidth','Specifies the fixed width for each column.'],['android:gravity','Specifies the gravity within each cell.'],['android:horizontalSpacing','Defines the default horizontal spacing between columns.'],['android:numColumns','Defines how many columns to show.'],['android:stretchMode','Defines how columns should stretch to fill the available empty space, if any.'],['android:verticalSpacing','Defines the default vertical spacing between rows.']];
+S({o:210,k:'GridView · XML',t:'GridView attributes: change them and watch',wide:true,
+ l:`<p>Move a control. The XML line and the row of the table that it belongs to light up.</p>
+ <div class="card ctl"><label>numColumns <span class="row" id="gaN">${['1','2','3','4','auto_fit'].map(v=>`<button class="btn${v==='3'?' on':''}" data-v="${v}">${v}</button>`).join('')}</span></label>
+ <label>columnWidth <input type="range" id="gaW" min="40" max="120" value="70"><b id="gaWv">70dp</b></label>
+ <label>stretchMode <span class="row" id="gaS">${['columnWidth','spacingWidth','none'].map((v,i)=>`<button class="btn${i?'':' on'}" data-v="${v}">${v}</button>`).join('')}</span></label>
+ <label>horizontalSpacing <input type="range" id="gaH" min="0" max="20" value="0"><b id="gaHv">0dp</b></label><label>verticalSpacing <input type="range" id="gaV" min="0" max="20" value="0"><b id="gaVv">0dp</b></label>
+ <label>gravity <span class="row" id="gaG">${['left','center','right'].map((v,i)=>`<button class="btn${i?'':' on'}" data-v="${v}">${v}</button>`).join('')}</span></label></div>
+ <p class="sm mu" style="margin-top:8px"><code>columnWidth</code> and <code>stretchMode</code> matter when <code>numColumns="auto_fit"</code>: Android then fits as many columns of that width as it can.</p>`,
+ r:`<div class="two"><div class="stage"><div id="gaX"></div><table id="gaT"><tr><th>Attribute</th><th>What it does</th></tr>${GATTR.map(a=>`<tr data-a="${a[0]}"><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table></div>${phone('pg2','My Grid')}</div>`,
+ init(el){const P={n:'3',w:70,s:'columnWidth',h:0,v:0,g:'left'};let last='';const sc=$('#pg2 .ph-sc',el);
+  const draw=()=>{$('#gaWv',el).textContent=P.w+'dp';$('#gaHv',el).textContent=P.h+'dp';$('#gaVv',el).textContent=P.v+'dp';const W=228;let cols,tpl,jc='stretch';
+   if(P.n==='auto_fit'){cols=Math.max(1,Math.floor((W+P.h)/(P.w+P.h)));if(P.s==='columnWidth')tpl=`repeat(${cols},1fr)`;else{tpl=`repeat(${cols},${P.w}px)`;jc=P.s==='spacingWidth'?'space-between':'start'}}else{cols=+P.n;tpl=`repeat(${cols},1fr)`}
+   sc.innerHTML=`<div style="display:grid;grid-template-columns:${tpl};justify-content:${jc};column-gap:${P.h}px;row-gap:${P.v}px;padding:8px">${PHOTOS.slice(0,12).map((p,i)=>`<div style="background:${COL[i%8]}22;border:1px solid ${COL[i%8]};padding:10px 4px;text-align:${P.g};font-size:13px;overflow:hidden">${p}</div>`).join('')}</div>`;
+   const L=['<GridView','    android:id="@+id/mygrid"','    android:layout_width="match_parent"','    android:layout_height="match_parent"',`    android:numColumns="${P.n}"`];if(P.n==='auto_fit'){L.push(`    android:columnWidth="${P.w}dp"`,`    android:stretchMode="${P.s}"`)}if(P.h)L.push(`    android:horizontalSpacing="${P.h}dp"`);if(P.v)L.push(`    android:verticalSpacing="${P.v}dp"`);if(P.g!=='left')L.push(`    android:gravity="${P.g}"`);L[L.length-1]+=' />';
+   $('#gaX',el).innerHTML=code(L.join('\n'));mark($('#gaX pre',el),last?[last]:null);$$('#gaT tr',el).forEach(r=>r.classList.toggle('hot',r.dataset.a===last))};
+  const auto=()=>{if(P.n!=='auto_fit'){P.n='auto_fit';pick(el,'gaN','auto_fit')}};
+  seg(el,'gaN',v=>{P.n=v;last='android:numColumns';draw()});seg(el,'gaS',v=>{P.s=v;auto();last='android:stretchMode';draw()});seg(el,'gaG',v=>{P.g=v;last='android:gravity';draw()});
+  $('#gaW',el).oninput=e=>{P.w=+e.target.value;auto();last='android:columnWidth';draw()};$('#gaH',el).oninput=e=>{P.h=+e.target.value;last='android:horizontalSpacing';draw()};$('#gaV',el).oninput=e=>{P.v=+e.target.value;last='android:verticalSpacing';draw()};draw()}});
+
+/* build the GridView example */
+const G5=['Ram','Shyam','Hari','Sita','Gita'];
+const GF={'gridview_example.xml':n=>`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+   <GridView
+       android:layout_width="match_parent"
+       android:id="@+id/mygrid"
+       android:numColumns="${n}"
+       android:layout_height="match_parent" />
+
+</RelativeLayout>`,'gridview_items.xml':()=>`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/text"
+        android:textStyle="bold"
+        android:layout_margin="10dp" />
+
+</RelativeLayout>`,'GridViewExample.java':()=>`public class GridViewExample extends AppCompatActivity {
+    GridView gridView;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.gridview_example);
+
+        gridView =findViewById(R.id.mygrid);
+        //creating string array
+        String names[]=
+              {"Ram","Shyam","Hari","Sita","Gita"};
+
+        //displaying list using ArrayAdapter
+        ArrayAdapter<String> adapter=new ArrayAdapter<String>
+              (this,R.layout.gridview_items,R.id.text,names);
+        gridView.setAdapter(adapter);
+
+    }
+}`,'click handling':()=>`gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+    @Override
+    public void onItemClick(AdapterView<?> adapterView, View view, int
+                       position, long l) {
+        //retrieving value
+        String value=adapter.getItem(position);
+        //displaying in Toast
+       Toast.makeText(getApplicationContext(),value,Toast.LENGTH_SHORT).
+                                                             show();
+
+      }
+});`};
+const GDIFF={'gridview_example.xml':['<GridView','android:id="@+id/mygrid"','android:numColumns'],'gridview_items.xml':[],'GridViewExample.java':['public class GridViewExample','GridView gridView;','R.layout.gridview_example','gridView =findViewById(R.id.mygrid)','R.layout.gridview_items','gridView.setAdapter'],'click handling':['gridView.setOnItemClickListener']};
+const GB=[null,['GridViewExample.java',['setContentView('],'<b>setContentView</b> shows gridview_example.xml: one empty GridView.'],
+ ['gridview_example.xml',['<GridView','android:numColumns'],'The layout file. The GridView has the id <b>mygrid</b> and <b>numColumns="3"</b>.'],
+ ['GridViewExample.java',['gridView =findViewById'],'<b>findViewById</b> gets the GridView.'],
+ ['GridViewExample.java',['String names[]=','{"Ram"'],'<b>The data:</b> five names this time.'],
+ ['GridViewExample.java',['ArrayAdapter<String> adapter','(this,R.layout.gridview_items'],'<b>The same ArrayAdapter</b> as in the ListView example. Only the item layout file name is different.'],
+ ['GridViewExample.java',['gridView.setAdapter(adapter)'],'<b>setAdapter.</b> The cells fill from left to right, then a new row starts: positions 0 1 2, then 3 4.']];
+S({o:220,k:'GridView · the example',t:'Build it: almost the same code as ListView',wide:true,steps:6,
+ l:`<p>Press <b>Next</b> to run the program. Then tap a cell.</p><div class="say" id="gbSay"></div>
+ <div class="card ctl" style="margin-top:10px"><label><input type="checkbox" id="gbD"> Show what is different from the ListView example</label><label>numColumns <input type="range" id="gbN" min="1" max="4" value="3"><b id="gbNv">3</b></label>
+ <p class="sm mu" style="margin:0">Only the highlighted lines changed. The adapter, the array and the click code work the same way. ${ADDED}</p></div>
+ <div class="card" style="margin-top:10px"><h3>Values inside onItemClick</h3><div class="vars" id="gbV"><div><span>position</span><b>?</b></div><div><span>value = adapter.getItem(position)</span><b>?</b></div></div></div>`,
+ r:`<div class="two"><div id="gbF"></div>${phone('pg3','GridViewExample')}</div>`,
+ init(el){const me=this;me.n=3;const sc=$('#pg3 .ph-sc',el);me.tb=tabsBox(el,'gbF',GF,f=>GF[f](me.n));
+  me.grid=anim=>{sc.innerHTML=`<div class="gv" style="grid-template-columns:repeat(${me.n},1fr)">${G5.map((g,i)=>`<div class="gc${anim?' new':''}" data-i="${i}" style="font-weight:700;font-size:16px;justify-items:start;padding:10px">${g}</div>`).join('')}</div>`};
+  me.diff=()=>{if($('#gbD',el).checked)mark($('#gbF pre',el),GDIFF[me.tb.cur])};
+  $('#gbD',el).onchange=()=>{me.tb.refresh();me.diff()};$$('#gbF .tabs button',el).forEach(b=>b.addEventListener('click',()=>me.diff()));
+  $('#gbN',el).oninput=e=>{me.n=+e.target.value;$('#gbNv',el).textContent=me.n;me.tb.show('gridview_example.xml',['android:numColumns']);if(ST>=6)me.grid()};
+  sc.onclick=e=>{const c=e.target.closest('.gc');if(!c)return;const i=+c.dataset.i,V=$$('#gbV b',el);$$('.gc',sc).forEach(x=>x.classList.toggle('tap',x===c));V[0].textContent=i;V[1].textContent='"'+G5[i]+'"';me.tb.show('click handling',['String value=adapter.getItem(position)','Toast.makeText']);toast($('#pg3',el),G5[i]);
+   $('#gbSay',el).innerHTML=`Cell tapped: <b>position ${i}</b>. Positions run left to right, row by row, starting at 0.`}},
+ step(n,el,fwd){const sc=$('#pg3 .ph-sc',el);if(!n){this.tb.show('GridViewExample.java');sc.innerHTML='<div class="empty">App not started</div>';$('#gbSay',el).innerHTML='Three files again: a layout with the GridView, a layout for one item, and the Java file.';return}
+  const b=GB[n];this.tb.show(b[0],b[1]);$('#gbSay',el).innerHTML=b[2];if(n<6)sc.innerHTML='<div class="empty">Empty GridView<br><small>id: mygrid</small></div>';else this.grid(fwd)}});
+
+/* custom GridView */
+const CG_XML=n=>`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+   <GridView
+       android:layout_width="match_parent"
+       android:id="@+id/mygrid"
+       android:numColumns="${n}"
+       android:layout_height="match_parent" />
+
+</RelativeLayout>`;
+const CG_ITEMS=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_launcher"
+        android:layout_centerHorizontal="true"
+        android:id="@+id/image" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/title"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/image"
+        android:text="Title" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:id="@+id/description"
+        android:text="This is description"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@+id/title" />
+
+</RelativeLayout>`;
+S({o:230,k:'Custom GridView',t:'Custom GridView: your own cell design',wide:true,
+ l:`<div class="q5"><div class="q show" style="--c:var(--g)"><b>What and why</b>Like a custom ListView, a custom GridView uses your own adapter so each cell can hold an <b>image, a title and a description</b>, like a product grid in a shop app. ${ADDED}</div>
+ <div class="q show" style="--c:var(--v)"><b>How it works</b>The same three steps: design one cell in XML, extend ArrayAdapter and fill the cell in <b>getView()</b>, then call <b>setAdapter()</b>.</div></div>
+ <div class="card ctl" style="margin-top:8px;gap:6px"><h3>What makes it a cell and not a row</h3><label><input type="checkbox" id="cgC" checked> <code>layout_centerHorizontal="true"</code> on all three</label><label><input type="checkbox" id="cgB" checked> <code>layout_below</code> (title below image, description below title)</label><label>numColumns <input type="range" id="cgN" min="1" max="3" value="2"><b id="cgNv">2</b></label><p class="sm mu" style="margin:0">In the list row the text sat to the right of the image; here it is centred and stacked.</p></div>
+ <div class="say" id="cgSay" style="margin-top:10px">Tap a cell on the phone.</div>`,
+ r:`<div class="two"><div id="cgF"></div>${phone('pg4','CustomGridExample')}</div>`,
+ init(el){let n=2,C=1,B=1;const sc=$('#pg4 .ph-sc',el);
+  const F={'customgrid_items.xml':1,'custom_grid.xml':1,'MyGridAdapter.java':1,'CustomGridExample.java':1,'click handling':1};
+  const tb=tabsBox(el,'cgF',F,f=>f==='customgrid_items.xml'?CG_ITEMS:f==='custom_grid.xml'?CG_XML(n):f==='MyGridAdapter.java'?adapterSrc('MyGridAdapter','customgrid_items'):f==='CustomGridExample.java'?actSrc('CustomGridExample','custom_grid','GridView','gridView','mygrid','MyGridAdapter',T4,D4):clickSrc('gridView','list'));
+  const draw=()=>{sc.innerHTML=`<div class="gv" style="grid-template-columns:repeat(${n},1fr)">${T4.map((t,i)=>B?`<div class="gc" data-i="${i}" style="justify-items:${C?'center':'start'}">${icl}<b style="font-size:16px">${t}</b><small style="font-size:12.5px">${D4[i]}</small></div>`:`<div class="gc" data-i="${i}" style="position:relative;height:66px;justify-items:${C?'center':'start'}"><span style="position:absolute;top:6px;${C?'left:50%;margin-left:-20px':'left:6px'}">${icl}</span><b style="position:absolute;top:6px;${C?'left:0;right:0':'left:6px'};font-size:16px">${t}</b><small style="position:absolute;top:6px;${C?'left:0;right:0':'left:6px'}">${D4[i]}</small></div>`).join('')}</div>`};
+  $('#cgC',el).onchange=e=>{C=e.target.checked?1:0;draw();tb.show('customgrid_items.xml',['layout_centerHorizontal']);$('#cgSay',el).innerHTML=C?'Centred again.':'Without <code>layout_centerHorizontal</code> every widget goes to the left edge of its cell.'};
+  $('#cgB',el).onchange=e=>{B=e.target.checked?1:0;draw();tb.show('customgrid_items.xml',['layout_below']);$('#cgSay',el).innerHTML=B?'Stacked again.':'Without <code>layout_below</code> all three widgets sit at the top of the cell, on top of each other.'};
+  $('#cgN',el).oninput=e=>{n=+e.target.value;$('#cgNv',el).textContent=n;draw();tb.show('custom_grid.xml',['android:numColumns'])};
+  sc.onclick=e=>{const c=e.target.closest('.gc');if(!c)return;const i=+c.dataset.i;$$('.gc',sc).forEach(x=>x.classList.toggle('tap',x===c));tb.show('click handling',i<2?['String title=adapter.title[position]','String descrption=','if(position=='+i+')']:['String title=adapter.title[position]','String descrption=']);
+   $('#cgSay',el).innerHTML=`<b>position = ${i}</b> · title = "${T4[i]}" · descrption = "${D4[i]}". The click code is the same as for the custom ListView; only the variable is <code>gridView</code>.`};
+  tb.show('customgrid_items.xml',['layout_centerHorizontal','layout_below']);draw()}});
+/* ===== RecyclerView ===== */
+const prow=(i,p,x)=>`<div class="lr${x||''}" data-i="${i}"><span class="icl" data-img="1"></span><span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></div>`;
+S({o:305,k:'RecyclerView · the basics',t:'RecyclerView: the five questions',q5:true,steps:5,
+ l:Q5(['The <b>RecyclerView</b> widget is a more advanced and flexible version of ListView, for showing a scrolling list of elements.',
+  'Large data sets. If every item needs its own row view, 10,000 items need 10,000 views: slow to build and heavy on memory. Pick a size on the right.',
+  'Use it when your app displays a scrolling list based on <b>large data sets</b>, or data that <b>frequently changes</b>. It gives fine-grain control over lists and grids.',
+  'A social media feed. A video list. An email inbox. A shop with thousands of products. '+ADDED,
+  'It creates only as many row holders as fit on the screen, plus a few extra. When a row scrolls off the screen, its holder is <b>reused</b> for the row that scrolls in. That is the “recycling”.']),
+ r:`<div class="card"><h3>How many items are in the list?</h3><div class="row" id="rqN">${[10,100,1000,10000].map((n,i)=>`<button class="btn${i===1?' on':''}" data-v="${n}">${n.toLocaleString('en')}</button>`).join('')}</div></div>
+ <div class="card"><div class="sm mu">One view for every item</div><div class="row" style="flex-wrap:nowrap"><div class="bar r" id="rqA"></div><b id="rqAv"></b></div>
+ <div class="sm mu" style="margin-top:10px">RecyclerView: only what fits on the screen, plus a few extra</div><div class="row" style="flex-wrap:nowrap"><div class="bar" id="rqB"></div><b id="rqBv"></b></div></div>
+ <div class="say sm" id="rqSay"></div>
+ `,
+ init(el){const draw=n=>{const sh=Math.min(n,10);$('#rqA',el).style.width=Math.max(2,Math.log10(n)/4*86)+'%';$('#rqAv',el).textContent=n.toLocaleString('en');$('#rqB',el).style.width=Math.max(2,Math.log10(sh)/4*86)+'%';$('#rqBv',el).textContent='about '+sh;
+   $('#rqSay',el).innerHTML=n<=10?'With 10 items both ways cost the same. Recycling matters when the list is long.':`With ${n.toLocaleString('en')} items, one view each means <b>${n.toLocaleString('en')}</b> views. RecyclerView still needs about <b>10</b>, because the screen can only show that many. (Bars are drawn on a compressed scale.)`};
+  seg(el,'rqN',v=>draw(+v));draw(100)}});
+
+/* the recycling simulator */
+const RH=46,RVIS=7;
+S({o:310,k:'RecyclerView · how it works',t:'Watch the views being recycled',wide:true,steps:4,
+ l:`<p>Each white card is one <b>view holder</b>. The coloured tag is its name; it never changes. The text is the data it shows right now.</p>
+ <ul class="pt"><li data-s="1">When the list is first populated, it creates and binds the view holders for the screen, and <b>a few extra</b> on either side, so the next element is ready.</li>
+ <li data-s="2">As the user scrolls, holders that leave the screen are <b>saved</b> so they can be reused.</li>
+ <li data-s="3">If the user keeps scrolling, the holder that has been off-screen the longest is <b>re-bound to new data</b>. It is not created again and its layout is not inflated again; only the contents change.</li>
+ <li data-s="4">If the user switches direction, holders that just left can be <b>brought right back</b>.</li></ul>`,
+ r:`<div class="w3" id="rvW" style="height:420px"><div class="world" style="width:600px;height:440px;margin:-220px 0 0 -300px"><div class="rvscreen" id="rvScr"></div>
+ <div class="p3" style="left:350px;top:60px;width:240px;transform:translateZ(10px)"><h4>What just happened</h4><div class="rlog" id="rvLog"></div></div></div><span class="hint">drag to turn the scene</span></div>
+ <div class="row"><button class="btn" id="rvUp">▲ Up one row</button><button class="btn pri" id="rvDn">▼ Down one row</button><input type="range" id="rvSl" min="0" max="100" value="0" style="flex:1;min-width:140px"><button class="btn" id="rvFl">Fling to the end</button><select id="rvN" class="btn"><option>30</option><option selected>100</option><option>1000</option></select><button class="btn" id="rvRs">Reset</button></div>
+ <div class="cnt cnt4"><div><b id="rvC">0</b><span>view holders created (rows inflated from XML)</span></div><div><b id="rvB">0</b><span>times data was bound to a holder</span></div><div class="r"><b id="rvL">0</b><span>rows inflated if every getView() inflates, as in the custom ListView code</span></div><div><b id="rvS">0</b><span>rows the user has seen</span></div></div>`,
+ init(el){const me=this,scr=$('#rvScr',el),w=$('.world',el);let rx=10,ry=-24,d=null;const tf=()=>w.style.transform=`scale(.86) rotateX(${rx}deg) rotateY(${ry}deg)`;tf();const sc=$('#rvW',el);
+  sc.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,rx,ry};try{sc.setPointerCapture(e.pointerId)}catch(_){}};sc.onpointermove=e=>{if(!d)return;ry=Math.max(-55,Math.min(40,d.ry+(e.clientX-d.x)*.3));rx=Math.max(-10,Math.min(45,d.rx-(e.clientY-d.y)*.3));tf()};sc.onpointerup=sc.onpointercancel=()=>d=null;
+  let N,s,H,binds,seen,tok=0;const log=(t,c)=>{const L=$('#rvLog',el);L.insertAdjacentHTML('afterbegin',`<div class="${c||''}">${t}</div>`);while(L.children.length>7)L.lastChild.remove()};
+  const max=()=>(N-RVIS)*RH;
+  const upd=()=>{const first=Math.max(0,Math.floor(s/RH)-1),last=Math.min(N-1,Math.floor((s+RVIS*RH-1)/RH)+1);
+   H.forEach(h=>{if(h.pos!=null&&(h.pos<first||h.pos>last)){h.last=h.pos;h.pos=null;h.t=++tok}});
+   for(let p=first;p<=last;p++){if(H.some(h=>h.pos===p))continue;let h=H.find(x=>x.pos==null&&x.last===p);
+    if(h){h.pos=p;log(`VH ${h.id} came straight back for Item ${p+1}. No binding needed.`,'n')}
+    else{h=H.filter(x=>x.pos==null).sort((a,b)=>a.t-b.t)[0];if(h){log(`VH ${h.id} reused: Item ${h.last+1} → Item ${p+1}`,'b');h.pos=p}else{h={id:H.length+1,pos:p,el:document.createElement('div')};h.el.className='vh';h.el.style.setProperty('--c',COL[H.length%8]);scr.appendChild(h.el);H.push(h);log(`VH ${h.id} created and inflated for Item ${p+1}`)}
+     binds++;h.el.innerHTML=`<i>VH ${h.id}</i><span>Item ${p+1}</span>`;h.el.classList.remove('bind');h.el.offsetWidth;h.el.classList.add('bind')}}
+   seen=Math.max(seen,Math.min(N,Math.floor((s+RVIS*RH-1)/RH)+1));
+   H.forEach(h=>{if(h.pos==null){h.el.style.display='none';return}const y=h.pos*RH-s+3;h.el.style.display='';h.el.style.top=y+'px';h.el.classList.toggle('off',y<-RH*.5||y>RVIS*RH-RH*.5)});
+   $('#rvC',el).textContent=H.length;$('#rvB',el).textContent=binds;$('#rvL',el).textContent=binds;$('#rvS',el).textContent=seen;$('#rvSl',el).value=max()?Math.round(s/max()*100):0};
+  me.reset=()=>{me.cancel();N=+$('#rvN',el).value;s=0;binds=0;seen=0;tok=0;H=[];scr.innerHTML='';$('#rvLog',el).innerHTML='';upd()};
+  me.cancel=()=>{me.run=(me.run||0)+1};
+  me.to=(t,ms)=>{me.cancel();const my=me.run,s0=s,t0=performance.now();t=Math.max(0,Math.min(max(),t));return new Promise(res=>{const f=now=>{if(my!==me.run)return res();const k=Math.min(1,(now-t0)/ms);s=s0+(t-s0)*k;upd();if(k<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})};
+  me.by=(rows,ms)=>me.to(Math.round(s/RH)*RH+rows*RH,ms||350*Math.abs(rows));
+  $('#rvDn',el).onclick=()=>me.by(1);$('#rvUp',el).onclick=()=>me.by(-1);$('#rvFl',el).onclick=()=>me.to(max(),Math.min(9000,N*60));$('#rvRs',el).onclick=me.reset;$('#rvN',el).onchange=me.reset;
+  $('#rvSl',el).oninput=e=>{me.cancel();s=max()*e.target.value/100;upd()};me.reset()},
+ leave(){this.cancel&&this.cancel()},
+ async step(n,el,fwd){if(!fwd){if(!n)this.reset();return}if(n===1)this.reset();else if(n===2)await this.by(1,900);else if(n===3)await this.by(6,2600);else if(n===4)await this.by(-2,1400)}});
+
+/* the parts */
+const PARTS=[['RecyclerView','The overall <b>container</b> for your user interface. You add it to your layout. It fills itself with views provided by a layout manager.','rv'],
+ ['LayoutManager','Decides <b>how the items are arranged</b>. Use a standard one such as <b>LinearLayoutManager</b> or <b>GridLayoutManager</b>, or implement your own. Try the buttons under the phone.','lm'],
+ ['Adapter','You create it by extending <b>RecyclerView.Adapter</b>. It creates view holders as needed and <b>binds</b> them to their data by calling <b>onBindViewHolder()</b>.','ad'],
+ ['ViewHolder','One object for one item on screen, an instance of a class you define by extending <b>RecyclerView.ViewHolder</b>. Each view holder is in charge of displaying a <b>single item</b>. If the list shows a music collection, each view holder might represent one album.','vh']];
+S({o:320,k:'RecyclerView · the parts',t:'Four parts work together',wide:true,
+ l:`<p>Click each part. The phone shows what that part is responsible for.</p><div class="stage" id="rpP">${PARTS.map((p,i)=>`<div class="card part" data-i="${i}"><h3>${i+1} · ${p[0]}</h3><div class="sm">${p[1]}</div></div>`).join('')}</div>`,
+ r:`<div class="two"><div class="stage"><div class="card"><h3>Features of RecyclerView</h3><ol class="sm" style="margin:0;padding-left:20px"><li>A more advanced and flexible version of ListView, so we can use it to display a <b>large dataset</b>.</li><li>Contains <b>integrated animations</b> for adding, updating and removing items.</li><li>Enforces the recycling of views by using the <b>ViewHolder pattern</b>.</li><li>Supports both <b>grids and lists</b>.</li><li>Supports <b>vertical and horizontal</b> scrolling.</li></ol></div>
+ <div class="card"><h3>Layout manager</h3><div class="row" id="rpL"><button class="btn on" data-v="lin">LinearLayoutManager</button><button class="btn" data-v="grid">GridLayoutManager(this,3)</button><button class="btn" data-v="hor">Linear, horizontal</button></div><div id="rpC" style="margin-top:8px"></div><p class="sm mu" style="margin:6px 0 0">Attribute: <b>RecyclerView_layoutManager</b>, used for defining the layout, i.e. LinearLayout or GridLayout.</p></div></div>${phone('pr1','RecyclerView')}</div>`,
+ init(el){let lm='lin',part=-1;const ph=$('#pr1',el),sc=$('.ph-sc',ph);const P7=PEOPLE.concat([['Rita','Pokhara'],['Mina','Dharan']]);
+  const draw=()=>{sc.style.outline=part===0?'3px dashed #ff9800':'';sc.style.outlineOffset='-3px';
+   sc.innerHTML=lm==='lin'?P7.map((p,i)=>prow(i,p)).join(''):lm==='grid'?`<div class="gv" style="grid-template-columns:repeat(3,1fr)">${P7.map((p,i)=>gcell(i,p[0],p[1])).join('')}</div>`:`<div style="display:flex;overflow-x:auto;padding:8px;gap:8px">${P7.map((p,i)=>`<div class="gc" style="min-width:86px;border:1px solid #d7dbe0">${icl}<b>${p[0]}</b><small>${p[1]}</small></div>`).join('')}</div>`;
+   const it=$$('.lr,.gc',sc);if(part===3&&it[1])it[1].style.outline='3px solid #ff9800';if(part===2)it.forEach(x=>x.style.background='#fff7e0');if(part===1)sc.firstElementChild&&(sc.style.outline='3px dotted #1a73e8');
+   $('#rpC',el).innerHTML=code(lm==='lin'?'layoutManager = new LinearLayoutManager(this);\nrecyclerView.setLayoutManager(layoutManager);':lm==='grid'?'layoutManager=new GridLayoutManager(this,3);\n//3 represents no. of columns\nrecyclerView.setLayoutManager(layoutManager);':'layoutManager = new LinearLayoutManager(this,\n        LinearLayoutManager.HORIZONTAL, false);\nrecyclerView.setLayoutManager(layoutManager);')};
+  $$('.part',el).forEach(c=>c.onclick=()=>{part=+c.dataset.i;$$('.part',el).forEach(x=>x.classList.toggle('on',x===c));draw()});seg(el,'rpL',v=>{lm=v;draw()});draw()}});
+
+/* setup */
+const RS={'build.gradle':`dependencies {
+    implementation 'com.android.support:recyclerview-v7:28.0.0'
+}`,'layout XML':`<android.support.v7.widget.RecyclerView
+    android:id="@+id/my_recycler_view"
+    android:scrollbars="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>`,'MyActivity.java':`public class MyActivity extends Activity {
+    private RecyclerView recyclerView;
+    private RecyclerView.Adapter mAdapter;
+    private RecyclerView.LayoutManager layoutManager;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.my_activity);
+        recyclerView = (RecyclerView) findViewById
+                     (R.id.my_recycler_view);
+
+        // use a linear layout manager
+        layoutManager = new LinearLayoutManager(this);
+        recyclerView.setLayoutManager(layoutManager);
+
+        // specify an adapter (see also next example)
+        mAdapter = new MyAdapter(myDataset);
+        recyclerView.setAdapter(mAdapter);
+    }
+    // ...
+}`,'MyAdapter.java':`public class MyAdapter extends
+RecyclerView.Adapter<MyAdapter.MyViewHolder> {
+    //add stuffs for displaying dataset in recyclerview
+}`};
+const RSB=[null,['build.gradle',['implementation'],'<b>1 · Add the library.</b> RecyclerView is not in the basic widget set. Open the build.gradle file for your app module and add the dependency.'],
+ ['layout XML',['RecyclerView','android:id'],'<b>2 · Add the widget</b> to your layout file, with an id.'],
+ ['MyActivity.java',['private RecyclerView recyclerView','private RecyclerView.Adapter','private RecyclerView.LayoutManager'],'<b>3 · Three variables:</b> the RecyclerView itself, its adapter and its layout manager.'],
+ ['MyActivity.java',['recyclerView = (RecyclerView) findViewById','(R.id.my_recycler_view)'],'<b>4 · Obtain a handle</b> to the object with findViewById.'],
+ ['MyActivity.java',['layoutManager = new LinearLayoutManager','recyclerView.setLayoutManager'],'<b>5 · Connect it to a layout manager.</b> Without one, RecyclerView does not know how to arrange the items and shows nothing.'],
+ ['MyActivity.java',['mAdapter = new MyAdapter','recyclerView.setAdapter'],'<b>6 · Attach an adapter</b> for the data to be displayed. Now the rows appear.'],
+ ['MyAdapter.java',['extends','RecyclerView.Adapter<'],'<b>7 · Your adapter</b> must extend the <b>RecyclerView.Adapter</b> class. The next slide fills it in.']];
+S({o:330,k:'RecyclerView · setup',t:'Putting a RecyclerView in your app',wide:true,steps:7,
+ l:`<p>Compare with ListView: there are two new jobs, <b>adding the library</b> and <b>setting a layout manager</b>.</p><div class="say" id="rsSay"></div>
+ <ul class="pt sm" style="margin-top:10px"><li data-s="1">Library</li><li data-s="2">Widget in XML</li><li data-s="4">findViewById</li><li data-s="5">Layout manager</li><li data-s="6">Adapter</li></ul>
+ <p class="sm" style="margin-top:10px"><b>Tip:</b> the names on this slide are from the older <b>support library</b>. A new Android Studio project uses AndroidX: the dependency is <code>androidx.recyclerview:recyclerview</code> and the XML tag is <code>androidx.recyclerview.widget.RecyclerView</code>. Everything else works the same way.</p>`,
+ r:`<div class="two"><div id="rsF"></div>${phone('pr2','MyActivity')}</div>`,
+ init(el){this.tb=tabsBox(el,'rsF',RS)},
+ step(n,el,fwd){const sc=$('#pr2 .ph-sc',el);if(!n){this.tb.show('build.gradle');$('#rsSay',el).innerHTML='Press <b>Next</b> to go through the setup in order.';sc.innerHTML='<div class="empty">App not started</div>';return}
+  this.tb.show(RSB[n][0],RSB[n][1]);$('#rsSay',el).innerHTML=RSB[n][2];sc.innerHTML=n<2?'<div class="empty">No RecyclerView in the layout yet</div>':n<5?'<div class="empty">RecyclerView is in the layout<br><small>no layout manager, no adapter</small></div>':n<6?'<div class="empty">Layout manager set<br><small>still no data: no adapter</small></div>':PEOPLE.map((p,i)=>prow(i,p,fwd&&n===6?' new':'')).join('')}});
+
+/* the adapter */
+const RV_ITEMS=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_launcher"
+        android:id="@+id/image" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/txtName"
+        android:textStyle="bold"
+        android:layout_toRightOf="@+id/image"
+        android:layout_marginTop="10dp"
+        android:text="Name" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:id="@+id/txtAddress"
+        android:text="Address"
+        android:layout_toRightOf="@+id/image"
+        android:layout_below="@+id/txtName" />
+
+</RelativeLayout>`;
+const RV_XML=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerview"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</RelativeLayout>`;
+const RV_AD=`public class RecyclerViewAdapter extends
+RecyclerView.Adapter<RecyclerViewAdapter.ViewHolder> {
+    Activity context;
+    int[] image;
+    String[] name;
+    String[] address;
+
+    public RecyclerViewAdapter(Activity context,String[] name,
+               String[] address, int[] image){
+        this.name=name;
+        this.address=address;
+        this.image=image;
+        this.context=context;
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int
+               viewType) {
+        LayoutInflater layoutInflater = LayoutInflater.from
+                                              (context);
+        View listItem= layoutInflater.inflate
+               (R.layout.recyclerview_items, parent, false);
+        ViewHolder viewHolder = new ViewHolder(listItem);
+        return viewHolder;
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position){
+        holder.txtName.setText(name[position]);
+        holder.txtAddress.setText(address[position]);
+        holder.imageView.setImageResource(image[position]);
+    }
+
+    @Override
+    public int getItemCount() {
+        return name.length;
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder{
+        TextView txtName,txtAddress;
+        ImageView imageView;
+        public ViewHolder(View itemView) {
+            super(itemView);
+            txtName = itemView.findViewById(R.id.txtName);
+            txtAddress = itemView.findViewById(R.id.txtAddress);
+            imageView = itemView.findViewById(R.id.image);
+        }
+    }
+}`;
+const rvAct=(P,grid)=>`public class RecyclerViewExample extends AppCompatActivity {
+    RecyclerView recyclerView;
+    RecyclerView.Adapter adapter;
+    RecyclerView.LayoutManager layoutManager;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.recyclerview_example);
+        recyclerView=findViewById(R.id.recyclerview);
+
+        //creating array
+        String[] name={
+                ${P.map(p=>'"'+p[0]+'"').join(',')}
+        };
+        String[] address={
+                ${P.map(p=>'"'+p[1]+'"').join(',')}
+        };
+        int[] image={
+                ${P.map(()=>'R.drawable.ic_launcher').join(',\n                ')}
+        };
+
+        //setting layout manager
+        layoutManager=new ${grid?'GridLayoutManager(this,3)':'LinearLayoutManager(this)'};${grid?'\n        //3 represents no. of columns':''}
+        recyclerView.setLayoutManager(layoutManager);
+
+        //passing array to Adapter class
+        adapter=new RecyclerViewAdapter(this,name,address,image);
+        recyclerView.setAdapter(adapter);
+    }
+}`;
+const RAB=[null,[['public RecyclerViewAdapter(Activity context','this.name=name','this.address=address','this.image=image','this.context=context'],'<b>Constructor.</b> The adapter receives the three arrays (name, address, image) and keeps them.'],
+ [['public int getItemCount()','return name.length'],'<b>getItemCount()</b> tells the RecyclerView how many items exist: <b>5</b>.'],
+ [['public ViewHolder onCreateViewHolder','LayoutInflater layoutInflater','(context);','View listItem= layoutInflater.inflate','(R.layout.recyclerview_items, parent, false)'],'<b>onCreateViewHolder()</b> runs when a <b>new</b> holder is needed. It inflates recyclerview_items.xml into a row view. This is the expensive part.'],
+ [['ViewHolder viewHolder = new ViewHolder(listItem)','public ViewHolder(View itemView)','txtName = itemView.findViewById','txtAddress = itemView.findViewById','imageView = itemView.findViewById'],'<b>The ViewHolder</b> wraps that row. Its constructor calls findViewById <b>once</b> and remembers the three widgets in txtName, txtAddress and imageView.'],
+ [['public void onBindViewHolder','holder.txtName.setText(name[position])','holder.txtAddress.setText(address[position])','holder.imageView.setImageResource(image[position])'],'<b>onBindViewHolder(holder, 0)</b> puts the data for position 0 into that holder. No inflate, no findViewById: only three quick set calls.'],
+ [['public ViewHolder onCreateViewHolder','public void onBindViewHolder'],'The same two calls repeat for positions 1 to 4. With only 5 items everything fits on the screen, so 5 holders are created.'],
+ [['public void onBindViewHolder'],'<b>Now imagine 500 people.</b> When the user scrolls, only <b>onBindViewHolder</b> runs: old holders get new data. Compare this with getView() in the custom ListView, which inflated and searched every single time.']];
+S({o:340,k:'RecyclerView · the adapter',t:'Three methods and a ViewHolder',wide:true,steps:7,
+ l:`<p>A RecyclerView adapter splits the work of <code>getView()</code> into <b>create</b> (slow, done rarely) and <b>bind</b> (fast, done often).</p><div class="say" id="raSay"></div>
+ <div class="card" style="margin-top:10px"><h3>Calls so far</h3><div class="vars" id="raV"><div><span>getItemCount()</span><b>0</b></div><div><span>onCreateViewHolder() · inflate + findViewById</span><b>0</b></div><div><span>onBindViewHolder() · set the data</span><b>0</b></div></div></div>
+ <p class="sm mu" style="margin-top:8px" data-s="7">The scrolling counts in step 7 are an illustration with 500 people. ${ADDED}</p>`,
+ r:`<div class="two"><div class="stage lowcode"><div id="raC">${code(RV_AD)}</div><div class="card"><h3>The holder for position 0</h3><div id="raH" class="ph-in" style="display:block;height:auto;border-radius:8px;min-height:60px"></div></div></div>${phone('pr3','RecyclerViewExample')}</div>`,
+ async step(n,el,fwd){const my=this._t=(this._t||0)+1,sc=$('#pr3 .ph-sc',el),V=$$('#raV b',el),H=$('#raH',el);mark($('#raC pre',el),n?RAB[n][0]:null);
+  $('#raSay',el).innerHTML=n?RAB[n][1]:'Press <b>Next</b>. The adapter is on the right.';const cnt=[n>=2?1:0,n<3?0:n<6?1:5,n<5?0:n<6?1:n<7?5:5+40];V.forEach((b,i)=>b.textContent=cnt[i]+(i===2&&n===7?' (5 at first + 40 while scrolling)':''));
+  H.innerHTML=n<3?'<div class="empty" style="padding:14px">not created yet</div>':n<5?prow(0,['Name','Address'],n===4?' tap':''):prow(0,PEOPLE[0]);
+  if(n<5)sc.innerHTML='<div class="empty">Empty RecyclerView</div>';else if(n===5)sc.innerHTML=prow(0,PEOPLE[0],fwd?' new':'');
+  else if(n===6&&fwd){sc.innerHTML=prow(0,PEOPLE[0]);for(let i=1;i<5;i++){await sleep(380);if(my!==this._t)return;sc.insertAdjacentHTML('beforeend',prow(i,PEOPLE[i],' new'))}}else sc.innerHTML=PEOPLE.map((p,i)=>prow(i,p)).join('')}});
+
+/* whole app */
+S({o:350,k:'RecyclerView · the example',t:'The whole app: four files',wide:true,
+ l:`<p>Three arrays (name, address, image) are shown in a RecyclerView. Switch the layout manager and add a person.</p>
+ <div class="card ctl"><h3>Layout manager</h3><div class="row" id="rwL"><button class="btn on" data-v="0">LinearLayoutManager(this)</button><button class="btn" data-v="1">GridLayoutManager(this,3)</button></div><p class="sm mu" style="margin:0">Only one line of Java changes. The adapter and the item layout stay the same.</p></div>
+ <div class="card ctl ins" style="margin-top:10px"><h3>Add a person ${ADDED}</h3><div class="row"><input id="rwA" placeholder="name" style="flex:1;min-width:90px"><input id="rwB" placeholder="address" style="flex:1;min-width:90px"><button class="btn pri" id="rwAdd">Add</button><button class="btn" id="rwRs">Reset</button></div><p class="sm mu" style="margin:0">Each new person is added to <b>all three arrays</b>. Remember this: the next part shows why it is risky.</p></div>
+ <div class="say" id="rwSay" style="margin-top:10px">The Java file is open. Look at the three arrays.</div>`,
+ r:`<div class="two"><div id="rwF"></div>${phone('pr4','RecyclerViewExample')}</div>`,
+ init(el){let P=PEOPLE.slice(),grid=0;const sc=$('#pr4 .ph-sc',el);const F={'RecyclerViewExample.java':1,'RecyclerViewAdapter.java':1,'recyclerview_items.xml':1,'recyclerview_example.xml':1};
+  const tb=tabsBox(el,'rwF',F,f=>f==='RecyclerViewExample.java'?rvAct(P,grid):f==='RecyclerViewAdapter.java'?RV_AD:f==='recyclerview_items.xml'?RV_ITEMS:RV_XML);
+  const draw=k=>{sc.innerHTML=grid?`<div class="gv" style="grid-template-columns:repeat(3,1fr)">${P.map((p,i)=>gcell(i,p[0],p[1])).join('')}</div>`:P.map((p,i)=>prow(i,p,i===k?' new':'')).join('');if(k!=null)sc.scrollTop=sc.scrollHeight};
+  seg(el,'rwL',v=>{grid=+v;draw();tb.show('RecyclerViewExample.java',['layoutManager=new','//3 represents']);$('#rwSay',el).innerHTML=grid?'<b>GridLayoutManager(this,3):</b> the same items, now in 3 columns.':'<b>LinearLayoutManager:</b> one item below another.'});
+  $('#rwAdd',el).onclick=()=>{const a=$('#rwA',el).value.trim(),b=$('#rwB',el).value.trim();if(!a||!b){$('#rwSay',el).innerHTML='Type a name and an address first.';return}P.push([a,b]);$('#rwA',el).value=$('#rwB',el).value='';draw(P.length-1);tb.show('RecyclerViewExample.java',['String[] name={','String[] address={','int[] image={']);$('#rwSay',el).innerHTML=`“${esc(a)}” went into name[], “${esc(b)}” into address[], and one more icon into image[]. getItemCount() now returns ${P.length}.`};
+  $('#rwRs',el).onclick=()=>{P=PEOPLE.slice();draw();tb.refresh()};draw()}});
+/* ===== Data model (MVC) ===== */
+S({o:405,k:'Data model · the basics',t:'One object per item: the five questions',q5:true,steps:5,
+ l:Q5(['A <b>model</b> is a class where the data is stored. Here it is <b>MyData</b>: one object holds the name, the address and the image of <b>one</b> person.',
+  'Until now one person was spread over <b>three separate arrays</b>. If one array changes and the others do not, every row after it shows the wrong data. Press the red button on the right.',
+  'With a model, the three values travel together. You add, remove or pass around <b>one object</b>, so the data cannot slip out of step.',
+  'An ID card keeps the photo, name and address of one student on one card. The other way is three separate registers that must always stay in the same order. '+ADDED,
+  'Create the class MyData with fields, a constructor and getters. Put the objects in an <b>ArrayList&lt;MyData&gt;</b>. The adapter reads one object per position.']),
+ r:`<div class="row" id="mqM"><button class="btn on" data-v="0">Three arrays</button><button class="btn" data-v="1">MyData objects</button><button class="btn" id="mqDel" style="border-color:var(--r);color:var(--r)">Remove “Hari” carelessly</button><button class="btn" id="mqRs">Reset</button></div>
+ <div class="two"><div class="stage"><div id="mqD"></div><div class="say sm" id="mqSay"></div></div>${phone('pm1','People')}</div>
+ <p class="sm mu">This is the MVC pattern: <b>Model</b> = the data class, <b>View</b> = the XML layout, <b>Controller</b> = what connects them (activity and adapter). ${ADDED}</p>`,
+ init(el){const me=this;me.m=0;let del=0;const sc=$('#pm1 .ph-sc',el);
+  me.draw=()=>{pick(el,'mqM',me.m);const N=PEOPLE.map(p=>p[0]),A=PEOPLE.map(p=>p[1]);
+   if(me.m){const O=PEOPLE.filter(p=>!(del&&p[0]==='Hari'));$('#mqD',el).innerHTML='<div class="dp"><h4>ArrayList&lt;MyData&gt; data</h4><div style="display:grid;gap:6px">'+O.map((p,i)=>`<div class="obj">${icl}<span><b>${p[0]}</b><small>${p[1]}</small></span><span class="sm mu" style="margin-left:auto;font-family:var(--fm)">data.get(${i})</span></div>`).join('')+'</div></div>';
+    sc.innerHTML=O.map((p,i)=>prow(i,p)).join('');$('#mqSay',el).innerHTML=del?'<b>data.remove(2)</b> removed the whole Hari object: name, address and image together. Every other row is still correct.':'Each card is one <b>MyData</b> object. Name, address and image cannot be separated.'}
+   else{const n2=del?N.filter(x=>x!=='Hari'):N;$('#mqD',el).innerHTML='<div class="g2">'+[['name[ ]',n2],['address[ ]',A]].map(a=>`<div class="dp"><h4>${a[0]}</h4>${a[1].map((v,i)=>`<div class="cell"><b>${i}</b>"${v}"</div>`).join('')}</div>`).join('')+'</div>';
+    sc.innerHTML=n2.map((n,i)=>{const bad=del&&PEOPLE.find(p=>p[0]===n)[1]!==A[i];return prow(i,[n,A[i]],bad?' bad':'')}).join('');
+    $('#mqSay',el).innerHTML=del?'<b>Wrong data.</b> “Hari” was removed from name[] only. address[] still has 5 entries, so Gita now shows Pokhara and Sita shows Birtamode. Nothing crashed; the app just lies.':'Position 2 means name[2], address[2] and image[2]. This only works while all three arrays stay in exactly the same order.'}};
+  seg(el,'mqM',v=>{if(v==null)return;me.m=+v;me.draw()});$('#mqDel',el).onclick=()=>{del=1;me.draw()};$('#mqRs',el).onclick=()=>{del=0;me.draw()};me.set=d=>{del=d;me.draw()};me.draw()},
+ step(n,el){this.m=n>=3?1:0;this.set(n===2||n===3?1:0)}});
+
+const MYDATA=`public class MyData {
+
+    private String name;
+    private String address;
+    private int image;
+
+    public MyData(String name,String address,int image){
+        this.name=name;
+        this.address=address;
+        this.image=image;
+    }
+    public String getName(){
+        return name;
+    }
+    public String getAddress(){
+        return address;
+    }
+    public int getImage(){
+        return image;
+    }
+}`;
+const mvcAct=P=>`public class RecyclerViewExample extends AppCompatActivity {
+    RecyclerView recyclerView;
+    RecyclerView.Adapter adapter;
+    RecyclerView.LayoutManager layoutManager;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.recyclerview_example);
+        recyclerView=findViewById(R.id.recyclerview);
+
+        //filling data in model
+        ArrayList<MyData> data=new ArrayList<>();
+${P.map(p=>`        data.add(new MyData("${p[0]}","${p[1]}",R.drawable.ic_launcher));`).join('\n')}
+
+        //setting layout manager
+        layoutManager=new LinearLayoutManager(this);
+        recyclerView.setLayoutManager(layoutManager);
+
+        //passing array to Adapter class
+        adapter=new RecyclerViewAdapter(this,data);
+        recyclerView.setAdapter(adapter);
+
+    }
+}`;
+const MVC_AD=`public class RecyclerViewAdapter extends
+RecyclerView.Adapter<RecyclerViewAdapter.ViewHolder> {
+    Activity context;
+    ArrayList<MyData> data;
+
+    public RecyclerViewAdapter(Activity context, ArrayList<MyData> data){
+        this.context=context;
+        this.data=data;
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        LayoutInflater layoutInflater = LayoutInflater.from(context);
+        View listItem= layoutInflater.inflate
+                       (R.layout.recyclerview_items, parent, false);
+        ViewHolder viewHolder = new ViewHolder(listItem);
+        return viewHolder;
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position) {
+        MyData current=data.get(position);
+        holder.txtName.setText(current.getName());
+        holder.txtAddress.setText(current.getAddress());
+        holder.imageView.setImageResource(current.getImage());
+    }
+
+    @Override
+    public int getItemCount() {
+        return data.size();
+    }
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        TextView txtName,txtAddress;
+        ImageView imageView;
+        public ViewHolder(View itemView) {
+            super(itemView);
+            txtName = itemView.findViewById(R.id.txtName);
+            txtAddress = itemView.findViewById(R.id.txtAddress);
+            imageView = itemView.findViewById(R.id.image);
+        }
+    }
+}`;
+const MB=[null,['MyData.java',['private String name','private String address','private int image'],'<b>The model class.</b> Three private fields: everything we know about one person.'],
+ ['MyData.java',['public MyData(String name','this.name=name','this.address=address','this.image=image'],'<b>Constructor:</b> fills the three fields when the object is created.'],
+ ['MyData.java',['public String getName()','public String getAddress()','public int getImage()'],'<b>Getters:</b> the fields are private, so other classes read them through getName(), getAddress() and getImage().'],
+ ['RecyclerViewExample.java',['ArrayList<MyData> data=new ArrayList<>()'],'<b>One list instead of three arrays.</b> It starts empty.'],
+ ['RecyclerViewExample.java',['data.add(new MyData('],'<b>Filling data in the model.</b> Each line creates one MyData object and adds it to the list.'],
+ ['RecyclerViewExample.java',['adapter=new RecyclerViewAdapter(this,data)','recyclerView.setAdapter'],'The adapter now receives <b>one thing</b>, the list, instead of three arrays.'],
+ ['RecyclerViewAdapter.java',['MyData current=data.get(position)','holder.txtName.setText(current.getName())','holder.txtAddress.setText(current.getAddress())','holder.imageView.setImageResource(current.getImage())'],'<b>onBindViewHolder:</b> take the object at this position, then ask it for its name, address and image.'],
+ ['RecyclerViewAdapter.java',['public int getItemCount()','return data.size()'],'<b>getItemCount()</b> is now data.size().']];
+S({o:410,k:'Data model · the example',t:'MyData, the activity and the adapter',wide:true,steps:8,
+ l:`<p>Press <b>Next</b>. Watch the objects appear in the list, then on the phone.</p><div class="say" id="mbSay"></div>
+ <div class="card" style="margin-top:10px"><h3>ArrayList&lt;MyData&gt; data</h3><div id="mbO" class="objs2"></div></div>
+ <div class="card ctl ins" style="margin-top:10px;opacity:.35" id="mbAddC"><h3>Add a person ${ADDED}</h3><div class="row"><input id="mbA" placeholder="name" style="flex:1;min-width:90px"><input id="mbB" placeholder="address" style="flex:1;min-width:90px"><button class="btn pri" id="mbAdd">data.add(…)</button></div><p class="sm mu" style="margin:0">One line, one object. When displayed items change, notify the adapter with a <code>RecyclerView.Adapter.notify…()</code> method; it rebinds just the affected items.</p></div>`,
+ r:`<div class="two"><div id="mbF"></div>${phone('pm2','RecyclerViewExample')}</div>`,
+ init(el){const me=this;me.P=PEOPLE.slice();me.tb=tabsBox(el,'mbF',{'MyData.java':1,'RecyclerViewExample.java':1,'RecyclerViewAdapter.java':1},f=>f==='MyData.java'?MYDATA:f==='RecyclerViewExample.java'?mvcAct(me.P):MVC_AD);
+  me.objs=(k,hot)=>$('#mbO',el).innerHTML=k?me.P.slice(0,k).map((p,i)=>`<div class="obj${i===hot?' hot':''}">${icl}<span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span><span class="sm mu" style="margin-left:auto;font-family:var(--fm)">${i}</span></div>`).join(''):'<div class="sm mu">empty</div>';
+  $('#mbAdd',el).onclick=()=>{if(ST<8)return;const a=$('#mbA',el).value.trim(),b=$('#mbB',el).value.trim();if(!a||!b)return;me.P.push([a,b]);$('#mbA',el).value=$('#mbB',el).value='';me.objs(me.P.length,me.P.length-1);me.tb.show('RecyclerViewExample.java',['data.add(new MyData("'+a+'"']);const sc=$('#pm2 .ph-sc',el);sc.innerHTML=me.P.map((p,i)=>prow(i,p,i===me.P.length-1?' new':'')).join('');sc.scrollTop=sc.scrollHeight;$('#mbSay',el).innerHTML=`One new MyData object. data.size() is now ${me.P.length}.`}},
+ async step(n,el,fwd){const me=this,my=me._t=(me._t||0)+1,sc=$('#pm2 .ph-sc',el);$('#mbAddC',el).style.opacity=n>=8?1:.35;
+  if(!n){me.tb.show('MyData.java');me.objs(0);sc.innerHTML='<div class="empty">App not started</div>';$('#mbSay',el).innerHTML='Three Java files: the model, the activity, the adapter. The two layout files are the same as before.';return}
+  me.tb.show(MB[n][0],MB[n][1]);$('#mbSay',el).innerHTML=MB[n][2];
+  if(n<5){me.objs(0);sc.innerHTML='<div class="empty">Empty RecyclerView</div>'}
+  else if(n===5&&fwd){sc.innerHTML='<div class="empty">Empty RecyclerView</div>';for(let i=1;i<=me.P.length;i++){if(my!==me._t)return;me.objs(i,i-1);await sleep(420)}}
+  else if(n<7){me.objs(me.P.length);sc.innerHTML=n===6?me.P.map((p,i)=>prow(i,p,fwd?' new':'')).join(''):'<div class="empty">Empty RecyclerView</div>'}
+  else{me.objs(me.P.length,n===7?0:-1);sc.innerHTML=me.P.map((p,i)=>prow(i,p,n===7&&!i?' tap':'')).join('')}}});
+
+const RCLK=`@Override
+public void onBindViewHolder(ViewHolder holder, int position) {
+    final MyData current=data.get(position);
+    holder.txtName.setText(current.getName());
+    holder.txtAddress.setText(current.getAddress());
+    holder.imageView.setImageResource(current.getImage());
+
+    //handling clicks
+    holder.imageView.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View view) {
+            //retieving data
+            String name=current.getName();
+            String address=current.getAddress();
+
+            Toast.makeText(context,name,Toast.LENGTH_SHORT).show();
+        }
+    });
+}`;
+S({o:420,k:'Data model · clicks',t:'Handling clicks in a RecyclerView',wide:true,
+ l:`<p>RecyclerView has no <code>setOnItemClickListener</code>. You attach a normal click listener to a view <b>inside the holder</b>, in <code>onBindViewHolder</code>.</p>
+ <p><b>Try both:</b> tap a person’s <b>green image</b>, then tap a person’s <b>name</b>.</p><div class="say" id="rcSay">Waiting for a tap…</div>
+ <div class="card" style="margin-top:10px"><h3>Values inside onClick</h3><div class="vars" id="rcV"><div><span>name = current.getName()</span><b>?</b></div><div><span>address = current.getAddress()</span><b>?</b></div></div></div>
+ <ul class="pt sm" style="margin-top:10px"><li><code>current</code> is declared <b>final</b> so that the code inside onClick is allowed to use it.</li><li>To make the <b>whole row</b> react, set the listener on <code>holder.itemView</code> instead of <code>holder.imageView</code>. ${ADDED}</li></ul>`,
+ r:`<div class="two">${code(RCLK,'rcC')}${phone('pm3','RecyclerViewExample')}</div>`,
+ init(el){const ph=$('#pm3',el),sc=$('.ph-sc',ph),pre=$('#rcC',el),V=$$('#rcV b',el);sc.innerHTML=PEOPLE.map((p,i)=>prow(i,p)).join('');
+  sc.onclick=e=>{const r=e.target.closest('.lr');if(!r)return;const p=PEOPLE[+r.dataset.i];$$('.lr',sc).forEach(x=>x.classList.toggle('tap',x===r));
+   if(e.target.closest('[data-img]')){mark(pre,['String name=current.getName()','String address=current.getAddress()','Toast.makeText(context,name']);V[0].textContent='"'+p[0]+'"';V[1].textContent='"'+p[1]+'"';toast(ph,p[0]);$('#rcSay',el).innerHTML=`<b>onClick ran.</b> The image of ${p[0]}’s row was tapped. The Toast shows <b>name</b>; address is read but not used.`}
+   else{mark(pre,['holder.imageView.setOnClickListener']);V[0].textContent=V[1].textContent='?';$('#rcSay',el).innerHTML='<b>Nothing happened.</b> You tapped the text. The listener is only on <code>holder.imageView</code>, so only the image reacts.'}}}});
+
+/* ===== Finish ===== */
+const SCN=[['Settings screen with 12 fixed options, one below another',0,'A short, simple vertical list: ListView is enough.'],['Photo gallery showing thumbnails in 3 columns',1,'Rows and columns: GridView (or RecyclerView with a GridLayoutManager).'],['A news feed with thousands of posts that keeps loading',2,'A large data set that changes often: RecyclerView.'],['A horizontal strip of “recommended” products',2,'RecyclerView supports horizontal scrolling.'],['A list of 6 student names for a class demo',0,'Small and simple: ListView with an ArrayAdapter.'],['A contact list where rows animate when one is added or removed',2,'RecyclerView contains integrated animations for adding, updating and removing items.']];
+S({o:500,k:'Finish · compare',t:'ListView, GridView or RecyclerView?',wide:true,
+ l:`<div class="card qz" id="scG"></div>`,
+ r:`<table><tr><th></th><th>ListView</th><th>GridView</th><th>RecyclerView</th></tr>
+ <tr><td>Arrangement</td><td>Vertical scrollable list, each view below the previous one</td><td>Two-dimensional scrolling grid: rows and columns</td><td>Lists and grids; vertical and horizontal scrolling</td></tr>
+ <tr><td>Arrangement is set by</td><td>fixed</td><td>android:numColumns</td><td>a LayoutManager (Linear or Grid)</td></tr>
+ <tr><td>Adapter</td><td>ArrayAdapter, or your class extending it with getView()</td><td>the same as ListView</td><td>your class extending RecyclerView.Adapter, with a ViewHolder</td></tr>
+ <tr><td>Clicks</td><td>setOnItemClickListener</td><td>setOnItemClickListener</td><td>a click listener on a view in onBindViewHolder</td></tr>
+ <tr><td>Recycling of views</td><td colspan="2">not enforced in the code of this unit</td><td>enforced by the ViewHolder pattern</td></tr>
+ <tr><td>Animations</td><td colspan="2">–</td><td>integrated, for adding, updating and removing items</td></tr>
+ <tr><td>Extra setup</td><td colspan="2">none: import android.widget.ListView / GridView</td><td>add the RecyclerView library dependency</td></tr>
+ <tr><td>Best for</td><td>short, simple lists</td><td>items shown side by side</td><td>large data sets, or data that changes often</td></tr></table>`,
+ init(el){let k=0,ok=0;const box=$('#scG',el),V=['ListView','GridView','RecyclerView'];const show=()=>{if(k>=SCN.length){box.innerHTML=`<h3>${ok} / ${SCN.length} first-time correct</h3><button class="btn pri" style="width:auto;display:inline-block">Play again</button>`;$('button',box).onclick=()=>{k=0;ok=0;show()};return}
+   const q=SCN[k];box.innerHTML=`<div class="sm mu">Which view would you choose? ${k+1} of ${SCN.length}</div><h3 style="margin:4px 0 8px">${q[0]}</h3>${V.map(v=>`<button>${v}</button>`).join('')}<p class="sm" id="scR" style="margin:6px 0 0"></p>`;let tried=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(i===q[1]){b.classList.add('ok');if(!tried)ok++;$('#scR',el).innerHTML='<b style="color:var(--g)">Yes.</b> '+q[2];setTimeout(()=>{k++;show()},2300)}else{tried=1;b.classList.add('no');$('#scR',el).innerHTML='Think about the arrangement and the size of the data.'}})};show()}});
+
+const FQ=[['Which view shows items in rows and columns?',['ListView','GridView','Toast'],1],['What does an adapter do?',['Draws the phone frame','Bridges the data source and the view, creating a View for each data entry','Stores the app on the phone'],1],['In a custom ListView, which method builds each row?',['onCreate()','getView()','setContentView()'],1],['Which attribute sets the number of columns in a GridView?',['android:numColumns','android:entries','android:divider'],0],['A list of names shows Ram, Shyam, Hari, Sita. Which position is Sita?',['4','3','2'],1],['Which part of RecyclerView decides whether items appear as a list or a grid?',['The ViewHolder','The LayoutManager','The Toast'],1],['Which adapter method puts data into an existing view holder?',['onBindViewHolder()','onCreateViewHolder()','getItemCount()'],0],['When the user scrolls a RecyclerView, what happens to a row that leaves the screen?',['It is deleted and never used again','Its view holder is saved and re-bound to new data','The app restarts'],1],['What must you add to the project before using RecyclerView?',['A dependency in build.gradle','A new phone','Nothing'],0],['Why is one MyData object per person safer than three arrays?',['It uses more colours','Name, address and image stay together, so they cannot get out of step','It needs no adapter'],1]];
+S({o:510,k:'Finish · quiz',t:'Ten questions on the whole unit',
+ l:`<p>One question at a time. The right answer turns green.</p><ul class="pt sm"><li>ListView: a vertical scrollable list, filled by an adapter.</li><li>Custom views: extend ArrayAdapter and build each item in getView().</li><li>GridView: the same idea in rows and columns.</li><li>RecyclerView: view holders are reused; a layout manager arranges them.</li><li>A model class keeps the data of one item together.</li></ul>`,
+ r:`<div class="card qz" id="fqz"></div>`,
+ init(el){let k=0,sc=0;const box=$('#fqz',el);const show=()=>{if(k>=FQ.length){box.innerHTML=`<h3>Score: ${sc} / ${FQ.length}</h3><p class="mu">${sc>=8?'Well done. You are ready for the exercise questions.':sc>=5?'Good. Revisit the parts you missed.':'Go through the unit once more, then try again.'}</p><button class="btn pri" style="width:auto;display:inline-block">Try again</button>`;$('button',box).onclick=()=>{k=0;sc=0;show()};return}
+   const q=FQ[k];box.innerHTML=`<div class="sm mu">Question ${k+1} of ${FQ.length} · score ${sc}</div><h3 style="margin:4px 0 8px">${esc(q[0])}</h3>`+q[1].map(o=>`<button>${esc(o)}</button>`).join('');let done=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;if(i===q[2])sc++;b.classList.add(i===q[2]?'ok':'no');$$('button',box)[q[2]].classList.add('ok');setTimeout(()=>{k++;show()},1200)})};show()}});
+
+const EXQ=[['What do you mean by ListView? Explain its features.','ListView'],['What do you mean by GridView? Explain its features.','GridView'],['What do you mean by RecyclerView? Explain its features.','RecyclerView'],['Differentiate ListView and GridView with example.','Finish'],['Differentiate ListView and RecyclerView with example.','Finish'],['Why RecyclerView is recommended over ListView? Explain with example.','RecyclerView'],['Develop an android application to display id, name and address of 5 students using ListView.','Custom ListView'],['Develop an android application to display image, name and address of 5 students using GridView.','GridView'],['Write a code snippet for retrieving data from ListView and GridView.','ListView'],['Develop an image gallery using GridView. Your gallery should display at least 5 drawable images. If any of the image is clicked it should be displayed in another activity in large size.','GridView'],['Develop an android application for the same information given in question no. 7 using RecyclerView.','RecyclerView'],['Develop an android application for the same information given in question no. 8 using RecyclerView (use MVC pattern).','Data model (MVC)'],['Develop an android application for the same information given in question no. 10 using RecyclerView.','RecyclerView'],['Write a code snippet for retrieving data from RecyclerView.','Data model (MVC)']];
+S({o:520,k:'Finish · exercise',t:'Exercise questions',full:true,
+ l:`<p class="lead">Fourteen practice questions. The button beside each one opens the part that helps you answer it.</p><div class="card"><ol class="ex" id="exL" style="margin:0;padding-left:24px"></ol></div>`,
+ init(el){$('#exL',el).innerHTML=EXQ.map(q=>`<li>${esc(q[0])} <button class="pill sm" data-n="${q[1]}">see: ${q[1]}</button></li>`).join('');$$('#exL button',el).forEach(b=>b.onclick=()=>goSec(b.dataset.n))}});
+/* ===== Unit 6 · exam questions ===== */
+const RVF=[['It is a more advanced and flexible version of ListView.','So it is the right choice for a <b>large data set</b>, or for data that changes often.'],['It enforces the recycling of views by using the ViewHolder pattern.','It creates only as many view holders as fit on the screen, plus a few extra, and <b>reuses</b> them while the user scrolls. This saves memory and time.'],['It supports both lists and grids, and vertical and horizontal scrolling.','A <b>LayoutManager</b> decides the arrangement: LinearLayoutManager for a list, GridLayoutManager for a grid.']];
+exam({o:480,q5:true,t:'Three features of RecyclerView',paper:TU25,marks:'Question 9, first part · 3 marks',q:'List and explain any three features of RecyclerView.',
+ steps:['Read the marks. <b>3 marks for three features</b>: one mark each. Name the feature, then add one line that explains it.','Feature 1: what it is, compared with ListView.','Feature 2: recycling with the ViewHolder pattern. This is the most important one.','Feature 3: lists, grids and scroll directions.','Read your answer once. Each point has a name <b>and</b> an explanation.'],
+ tip:'“List and explain” means a bare list is not enough. You could also use: it contains integrated animations for adding, updating and removing items.',
+ r:`<div class="sheet" id="e6a"></div>
+ <h3 style="margin-top:6px">A short question on the same unit</h3>${xd('What is the use of GridView?','2 marks · '+MG22,'<p><b>GridView</b> shows items in a <b>two-dimensional scrolling grid</b> of rows and columns. It is used when items are best seen side by side, such as photos in a gallery or app icons.</p><p>The items come from an <b>adapter</b>, and <code>android:numColumns</code> sets how many columns are shown.</p>')}`,
+ step(n,el){$('#e6a',el).innerHTML='<h3>Your answer sheet</h3>'+(n<2?'<p class="mu">Features of RecyclerView:</p>':'<p>The features of RecyclerView are:</p>'+RVF.slice(0,Math.min(3,n-1)).map((f,i)=>`<p><b>${i+1}. ${f[0]}</b><br>${f[1]}</p>`).join('')+(n>=5?'<p class="mu">Three features, each explained: full marks.</p>':''))}});
+
+const X6={'activity_language.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+   <GridView
+       android:layout_width="match_parent"
+       android:id="@+id/mygrid"
+       android:numColumns="2"
+       android:layout_height="match_parent" />
+
+</RelativeLayout>`,'grid_items.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/text"
+        android:textStyle="bold"
+        android:layout_margin="10dp" />
+
+</RelativeLayout>`,'LanguageActivity.java':`public class LanguageActivity extends AppCompatActivity {
+    GridView gridView;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_language);
+
+        gridView=findViewById(R.id.mygrid);
+        //creating string array
+        String languages[]=
+              {"Java","Kotlin","Swift","Python","C++"};
+
+        //displaying in grid using ArrayAdapter
+        ArrayAdapter<String> adapter=new ArrayAdapter<String>
+              (this,R.layout.grid_items,R.id.text,languages);
+        gridView.setAdapter(adapter);
+    }
+}`};
+const LANG5=['Java','Kotlin','Swift','Python','C++'];
+const X6S=[null,['LanguageActivity.java',null],['activity_language.xml',['<GridView','android:id="@+id/mygrid"','android:numColumns="2"']],['grid_items.xml',['<TextView','android:id="@+id/text"']],['LanguageActivity.java',['public class LanguageActivity','setContentView(R.layout.activity_language)','gridView=findViewById(R.id.mygrid)']],['LanguageActivity.java',['String languages[]=','{"Java","Kotlin","Swift","Python","C++"}']],['LanguageActivity.java',['ArrayAdapter<String> adapter=new ArrayAdapter<String>','(this,R.layout.grid_items,R.id.text,languages)','gridView.setAdapter(adapter)']],['LanguageActivity.java',null]];
+exam({o:485,t:'Five programming languages in a GridView',paper:TU25,marks:'Question 9, second part · 7 marks',q:'Develop an android application to display any five programming languages in GridView.',
+ steps:['<b>Plan.</b> A GridView app needs three files: a layout with the GridView, a layout for one item, and the Activity.','<b>Layout 1:</b> a GridView with an id and <code>numColumns</code>.','<b>Layout 2:</b> one item, a TextView with an id.','<b>Activity:</b> show the layout and find the GridView.','<b>Data:</b> a String array with the five languages.','<b>Adapter:</b> create an ArrayAdapter and call setAdapter().','<b>Output:</b> draw what the screen shows.'],
+ tip:'Write the file name above each piece of code, and finish with a small sketch of the output. The question asks for “any five”, so the choice of languages is yours.',
+ r:`<div class="two"><div id="e6F" class="lowcode"></div>${phone('pe6','LanguageActivity')}</div>`,
+ init(el){this.tb=tabsBox(el,'e6F',X6)},
+ async step(n,el,fwd){const sc=$('#pe6 .ph-sc',el),my=this._t=(this._t||0)+1;const s=X6S[n]||X6S[1];this.tb.show(s[0],s[1]);
+  if(n<4)sc.innerHTML='<div class="empty">Nothing on screen yet</div>';else if(n<6)sc.innerHTML='<div class="empty">Empty GridView<br><small>id: mygrid</small></div>';
+  else{sc.innerHTML='<div class="gv" style="grid-template-columns:repeat(2,1fr)"></div>';const g=$('.gv',sc);for(const l of LANG5){if(my!==this._t)return;g.insertAdjacentHTML('beforeend',`<div class="gc${fwd&&n===6?' new':''}" style="font-weight:700;font-size:16px;justify-items:start;padding:10px">${l}</div>`);if(fwd&&n===6)await sleep(220)}
+   g.onclick=e=>{const c=e.target.closest('.gc');if(c)toast($('#pe6',el),c.textContent)}}}});
+/* ---------- engine ---------- */
+SL.sort((a,b)=>a.o-b.o);
+const SECN=[[0,'Start'],[1,'ListView'],[100,'Custom ListView'],[200,'GridView'],[300,'RecyclerView'],[400,'Data model (MVC)'],[470,'Exam questions'],[500,'Finish']];
+SL.forEach(s=>{s.sec=SECN.filter(x=>s.o>=x[0]).pop()[1]});
+let CUR=-1,ST=0;const deck=$('#deck');
+deck.innerHTML=SL.map((s,i)=>`<section class="sl${s.q5?' q5s':s.wide?' wide':''}${s.full?' full':''}" data-i="${i}"><div><div class="kick">${s.k}</div><h1>${s.t}</h1>${s.l}</div>${s.full?'':`<div class="stage">${s.r}</div>`}</section>`).join('');
+const EL=$$('.sl');$('#dots').innerHTML=SL.map((s,i)=>`<button data-i="${i}" title="${esc(s.sec+' · '+s.t)}"></button>`).join('');
+$('#secs').innerHTML=SECN.slice(1).map(x=>`<button data-s="${x[1]}">${x[1]}</button>`).join('');
+function goSec(n){const i=SL.findIndex(s=>s.sec===n);if(i>=0)go(i)}
+SL.forEach((s,i)=>{try{s.init&&s.init(EL[i])}catch(e){console.error('init',i,s.t,e)}});
+function paint(fwd){const s=SL[CUR],el=EL[CUR];$$('[data-s]',el).forEach(x=>{const n=+x.dataset.s;x.classList.toggle('show',ST>=n);x.classList.toggle('now',ST===n)});
+  try{const p=s.step&&s.step(ST,el,!!fwd);if(p&&p.catch)p.catch(e=>console.error('step',s.t,e))}catch(e){console.error('step',s.t,e)}
+  $('#cnt').textContent=(CUR+1)+' / '+SL.length+(s.steps?' · step '+ST+' of '+s.steps:'');$$('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===CUR);b.classList.toggle('done',i<CUR)});
+  $$('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s.sec));
+  $('#next').textContent=s.steps&&ST<s.steps?'Next step ›':CUR<SL.length-1?'Next slide ›':'End';$('#prev').disabled=CUR===0&&ST===0}
+function go(i,atEnd){i=Math.max(0,Math.min(SL.length-1,i));if(CUR>=0&&SL[CUR].leave)try{SL[CUR].leave(EL[CUR])}catch(e){}CUR=i;ST=atEnd?(SL[i].steps||0):0;EL.forEach((e,k)=>e.classList.toggle('on',k===i));EL[i].scrollTop=0;paint(false)}
+function next(){const s=SL[CUR];if(s.steps&&ST<s.steps){ST++;paint(true)}else if(CUR<SL.length-1)go(CUR+1)}
+function prev(){if(ST>0){ST--;paint(false)}else if(CUR>0)go(CUR-1,true)}
+$('#next').onclick=next;$('#prev').onclick=prev;$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#secs').onclick=e=>{const b=e.target.closest('button');if(b)goSec(b.dataset.s)};
+/* keys: a text box keeps its keys; a slider keeps the arrows; everything else moves the deck */
+addEventListener('keydown',e=>{const t=e.target,tg=t.tagName,txt=tg==='TEXTAREA'||tg==='SELECT'||(tg==='INPUT'&&!/range|checkbox/.test(t.type));if(txt||e.ctrlKey||e.metaKey||e.altKey)return;const rng=tg==='INPUT'&&t.type==='range';
+  if(e.key==='PageDown'||(!rng&&(e.key==='ArrowRight'||e.key===' '))){e.preventDefault();next()}else if(e.key==='PageUp'||(!rng&&e.key==='ArrowLeft')){e.preventDefault();prev()}else if(e.key==='f'||e.key==='F')fs()});
+/* after a tap, give the keyboard back to the deck so a clicker never gets stuck on a control */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b.blur)b.blur()});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[type=range],input[type=checkbox],select'))t.blur()});
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='light'?'dark':'light'};
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
+$('#fsB').onclick=fs;
+/* fit the whole deck to the screen: designed at 1440 x 810, scaled up for a smart board */
+let ZM=1;const BW=1440,BH=810;
+function fit(){const W=window.innerWidth||BW,H=window.innerHeight||BH,b=document.body;let z=(W<1000?1:Math.max(.55,Math.min(W/BW,H/BH)))*ZM;
+  b.style.width=(W/z)+'px';b.style.height=(H/z)+'px';
+  if(window.CSS&&CSS.supports&&CSS.supports('zoom','1')){b.style.zoom=z;b.style.transform=''}else{b.style.transformOrigin='0 0';b.style.transform='scale('+z+')'}
+  $('#zmV').textContent=Math.round(ZM*100)+'%'}
+$('#zmP').onclick=()=>{ZM=Math.min(1.6,+(ZM+.1).toFixed(2));fit()};$('#zmM').onclick=()=>{ZM=Math.max(.7,+(ZM-.1).toFixed(2));fit()};
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);fit();
+go(0);
+
+</script>
+</body>
+</html>
