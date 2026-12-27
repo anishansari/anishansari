@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile Programming · Exam practice (Units 2 to 8)</title>
+<style>:root{--bg:#efece4;--paper:#fffdf8;--ink:#1c2130;--mut:#5b6272;--line:#d8d2c3;--acc:#0b6e4f;--acc2:#e3f1ea;--warn:#a85b00;--warn2:#fdf1dc;--bad:#b3261e;--bad2:#fbe6e3;--good:#157a45;--good2:#dff3e6;--code:#14171f;--fs:16px;--fm:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0}
+code{font-family:var(--fm);font-size:.9em;background:#ece7da;border-radius:.25em;padding:.05em .3em}
+table{border-collapse:collapse;width:100%;margin:.4em 0;font-size:.95em}
+td,th{border:1px solid var(--line);padding:.4em .6em;text-align:left;vertical-align:top}
+th{background:#f3efe4}
+ul,ol{margin:.3em 0 .3em 1.3em;padding:0}li{margin:.2em 0}p{margin:.4em 0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;margin-right:auto;white-space:nowrap}
+.brand small{font:400 .75rem system-ui,sans-serif;opacity:.7;margin-left:.6em}
+.nav{display:flex;gap:.3rem;flex-wrap:wrap}
+.nav button,.tools button{background:none;border:1px solid transparent;color:#fff;border-radius:.5rem;padding:.5rem .9rem;min-height:2.6rem;opacity:.85}
+.nav button.on{background:#fff;color:var(--ink);opacity:1;font-weight:700}
+.tools{display:flex;gap:.25rem}.tools button{border-color:rgba(255,255,255,.3);min-width:2.6rem;padding:.5rem .6rem}
+main{max-width:76rem;margin:0 auto;padding:1.2rem 1rem 5rem}
+
+/* common */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.3rem}
+.btn{background:var(--paper);border:1.5px solid var(--line);border-radius:.6rem;padding:.6rem 1.1rem;min-height:2.8rem;font-weight:600}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.w{background:var(--warn2);border-color:#e2b76b;color:#5c3200}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.mut{color:var(--mut)}.sm{font-size:.88rem}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.chip{background:var(--paper);border:1.5px solid var(--line);border-radius:2rem;padding:.45rem 1rem;min-height:2.6rem;font-weight:600}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip small{font-weight:400;opacity:.7;margin-left:.3em}
+.tag{display:inline-block;border-radius:.35rem;padding:.1rem .5rem;font-size:.78rem;font-weight:700;letter-spacing:.02em;background:#ece7da;color:var(--mut);white-space:nowrap}
+.tag.tu{background:var(--warn2);color:var(--warn)}.tag.m{background:var(--ink);color:#fff}.tag.u{background:var(--acc2);color:var(--acc)}
+.ttl{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.ttl h1{font-size:1.7rem}.ttl p{margin:0;color:var(--mut)}
+.note{border-left:4px solid var(--warn);background:var(--warn2);border-radius:0 .5rem .5rem 0;padding:.6rem .9rem;margin:.8rem 0;font-size:.92rem}
+.bar{height:.55rem;background:#e6e0d1;border-radius:1rem;overflow:hidden;min-width:5rem}.bar i{display:block;height:100%;background:var(--acc);border-radius:1rem}
+.bar.low i{background:var(--bad)}
+
+/* home */
+.hero{padding:1.2rem 0 1.4rem}.hero h1{font-size:2.3rem;margin-bottom:.4rem}.hero p{font-size:1.1rem;color:var(--mut);max-width:46rem;margin:0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.go{display:flex;flex-direction:column;gap:.5rem;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:.9rem;padding:1.2rem 1.3rem;border-top:.4rem solid var(--acc)}
+.go:nth-child(2){border-top-color:var(--warn)}.go:nth-child(3){border-top-color:var(--ink)}
+.go b{font:700 1.35rem var(--serif)}.go span{color:var(--mut)}.go em{font-style:normal;font-weight:700;color:var(--acc);margin-top:auto;padding-top:.4rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.card h2{font-size:1.2rem;margin-bottom:.6rem}
+.prog td:nth-child(n+2){white-space:nowrap}.prog .bar{display:inline-block;width:5rem;vertical-align:middle;margin-right:.5rem}
+
+/* mcq practice */
+.mcq{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1rem;align-items:start}
+.qc .qh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem}
+.qc h2{font-size:1.45rem;margin-bottom:1rem;font-family:system-ui,sans-serif;font-weight:650;line-height:1.35}
+.opts{display:grid;gap:.6rem}
+.opt{display:flex;gap:.8rem;align-items:flex-start;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:.7rem;padding:.75rem 1rem;min-height:3.2rem;font-size:1.08rem;width:100%}
+.opt>b{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.9rem;background:#fff}
+.opt>span{padding-top:.15rem}
+.opt.sel{border-color:var(--ink);background:#f1eee6}.opt.sel>b{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good2)}.opt.ok>b{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.bad{border-color:var(--bad);background:var(--bad2)}.opt.bad>b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt[disabled]{cursor:default;color:inherit}
+.why{margin-top:.9rem;border-radius:.7rem;padding:.8rem 1rem;background:var(--acc2);border:1px solid #b9dccb}
+.why.bad{background:var(--bad2);border-color:#eab7b1}.why.skip{background:var(--warn2);border-color:#e9cf9c}
+.why b{display:block;margin-bottom:.15rem}
+.acts{margin-top:1rem}
+.side h3{font:700 .8rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:.5rem}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center;margin-bottom:1rem}
+.score div{border-radius:.5rem;padding:.4rem .2rem;background:#f3efe4}.score b{display:block;font-size:1.4rem;line-height:1.1}.score small{font-size:.72rem;color:var(--mut)}
+.score .c b{color:var(--good)}.score .x b{color:var(--bad)}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.2rem,1fr));gap:.3rem;max-height:20rem;overflow:auto}
+.dots button{border:1.5px solid var(--line);background:#fff;border-radius:.4rem;height:2.2rem;font-size:.82rem;padding:0}
+.dots .ok{background:var(--good);border-color:var(--good);color:#fff}.dots .bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.dots .skip{background:#e9cf9c;border-color:#d1ae66}.dots .sel{background:#ddd8ca}.dots .cur{outline:3px solid var(--ink);outline-offset:1px}
+.big{font:700 3.2rem var(--serif);line-height:1}
+
+/* important questions */
+.qrow{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;margin-bottom:.45rem}
+.qrow .tg{display:flex;flex-direction:column;gap:.25rem;flex:none;width:5.4rem}
+.qrow .tx{flex:1;font-size:1.02rem}.qrow .st{flex:none;font-size:.82rem;font-weight:700}
+.st.done{color:var(--good)}.st.rev{color:var(--warn)}
+.uh{font:700 1.15rem var(--serif);margin:1.2rem 0 .5rem}
+.qbox{border:1.5px solid var(--ink);border-radius:.7rem;background:var(--paper);padding:1rem 1.2rem;font-size:1.2rem;font-weight:600;line-height:1.4}
+.qbox .row{margin-bottom:.4rem;font-size:1rem;font-weight:400}
+.pt{border:1px solid var(--line);border-radius:.7rem;background:var(--paper);margin-top:.55rem;overflow:hidden}
+.pt>.ph{display:flex;gap:.7rem;align-items:center;padding:.6rem 1rem;font-weight:700}
+.pt>.ph>i{font-style:normal;flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.pt>.ph>i+span{flex:1}.pt.hid>.ph{color:var(--mut)}.pt.hid>.ph>i{background:#cfc9b9}
+.pt>.pb{padding:0 1rem .8rem 3.5rem}
+.cf{margin:.5rem 0;border-radius:.5rem;overflow:hidden;border:1px solid #2a2e3a}
+.cfn{background:#252a36;color:#b9c2d3;font:600 .78rem var(--fm);padding:.3rem .8rem}
+.cf pre{margin:0;background:var(--code);color:#e7e9ee;font:.86rem/1.5 var(--fm);padding:.7rem .9rem;overflow:auto;max-height:26rem;white-space:pre;tab-size:4}
+.cf pre i{color:#8fbf9f;font-style:normal}
+.flow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.3rem 0 .6rem}
+.flow b,.flow span{border:1.5px solid var(--acc);border-radius:.45rem;padding:.25rem .6rem;font:600 .88rem var(--fm);background:var(--acc2)}
+.flow span{border-color:var(--line);background:#f3efe4;font-family:inherit}.flow span.g{background:var(--good);border-color:var(--good);color:#fff}
+.flow i{font-style:normal;color:var(--mut)}
+.tip{border-left:4px solid var(--acc);background:var(--acc2);border-radius:0 .5rem .5rem 0;padding:.6rem .9rem;margin-top:.8rem}
+.rate{margin-top:1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.clock{font:700 1.2rem var(--fm);padding:.35rem .7rem;border-radius:.5rem;background:var(--ink);color:#fff}
+.clock.low{background:var(--bad)}
+
+/* mock exam */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.6rem 0 1rem}
+.mode{background:var(--paper);border:1.5px solid var(--line);border-radius:.9rem;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.mode h2{font-size:1.25rem}.mode ul{margin-left:1.1rem;color:var(--mut);font-size:.95rem}.mode .btn{margin-top:auto}
+.mode select{font:inherit;padding:.5rem;border-radius:.5rem;border:1.5px solid var(--line);background:#fff;min-height:2.6rem}
+.xbar{position:sticky;top:3.7rem;z-index:10;background:var(--paper);border:1.5px solid var(--ink);border-radius:.7rem;padding:.5rem .8rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:2rem 2.4rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sheet .hd{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:.8rem;margin-bottom:1rem}
+.sheet .hd h1{font-size:1.5rem}.sheet .hd p{margin:.15rem 0}
+.sheet .hd .meta{display:flex;justify-content:space-between;font-weight:600;margin-top:.6rem;flex-wrap:wrap;gap:.5rem}
+.grp{font:700 1.15rem var(--serif);text-align:center;margin:1.6rem 0 .2rem}
+.grp+p{text-align:center;margin:0 0 .8rem;font-weight:600}
+.xq{display:flex;gap:.7rem;margin:1rem 0;align-items:flex-start}
+.xq>b{flex:none;width:2rem}.xq>div{flex:1;min-width:0}
+.xq .qt{font-size:1.05rem;font-weight:600;display:flex;gap:.8rem}.xq .qt span{flex:1}.xq .qt em{font-style:normal;white-space:nowrap}
+.xo{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.5rem}
+.xo .opt{font-size:1rem;min-height:2.8rem;padding:.5rem .8rem}
+.xq textarea{width:100%;min-height:6rem;margin-top:.5rem;font:1rem/1.45 system-ui,sans-serif;border:1.5px solid var(--line);border-radius:.5rem;padding:.6rem .8rem;background:#fff;resize:vertical}
+.tog{display:inline-flex;gap:.5rem;align-items:center;margin-top:.4rem;background:none;border:0;padding:.3rem 0;min-height:2.4rem;color:var(--mut)}
+.tog i{width:1.4rem;height:1.4rem;border:2px solid var(--line);border-radius:.3rem;background:#fff;display:grid;place-items:center;font-style:normal;color:#fff;font-size:.9rem}
+.tog.on{color:var(--ink)}.tog.on i{background:var(--acc);border-color:var(--acc)}
+.cover{padding:4rem 1rem;text-align:center}
+.res{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+.res .big small{font-size:1.3rem;color:var(--mut)}
+.verdict{display:inline-block;font-weight:700;border-radius:.4rem;padding:.2rem .7rem}
+.verdict.pass{background:var(--good2);color:var(--good)}.verdict.fail{background:var(--bad2);color:var(--bad)}.verdict.wait{background:var(--warn2);color:var(--warn)}
+details.rv{background:var(--paper);border:1px solid var(--line);border-radius:.7rem;margin:.5rem 0}
+details.rv>summary{cursor:pointer;padding:.8rem 1rem;font-weight:600;display:flex;gap:.8rem;align-items:flex-start;list-style:none}
+details.rv>summary::-webkit-details-marker{display:none}
+details.rv>summary:before{content:'▸';flex:none}details.rv[open]>summary:before{content:'▾'}
+details.rv>summary span{flex:1}details.rv>summary em{font-style:normal;white-space:nowrap;font-family:var(--fm)}
+details.rv>div{padding:0 1rem 1rem}
+.yours{border:1px dashed var(--line);border-radius:.5rem;padding:.6rem .8rem;white-space:pre-wrap;background:#faf7ef;margin-bottom:.6rem}
+.mk{display:flex;gap:.25rem;flex:none}
+.mk button{width:2.3rem;height:2.3rem;border-radius:.4rem;border:1.5px solid var(--line);background:#fff;font-weight:700;padding:0}
+.mk button.on{background:var(--acc);border-color:var(--acc);color:#fff}.mk button.on.z{background:var(--bad);border-color:var(--bad)}
+.ar{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line);align-items:flex-start}.ar:first-child{border:0}
+.ar>i{font-style:normal;flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem;background:var(--bad)}.ar.ok>i{background:var(--good)}.ar.na>i{background:#b9b2a0}
+
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(20,22,30,.55);z-index:50;display:none;place-items:center;padding:1rem}
+#modal.on{display:grid}
+#modal>div{background:var(--paper);border-radius:.9rem;padding:1.4rem 1.6rem;max-width:30rem;width:100%}
+#modal h2{font-size:1.3rem;margin-bottom:.5rem}#modal .row{margin-top:1rem;justify-content:flex-end}
+
+@media(max-width:900px){.g3,.g2,.modes,.mcq{grid-template-columns:1fr}.xo{grid-template-columns:1fr}.sheet{padding:1.2rem 1rem}.pt>.pb{padding-left:1rem}.res{grid-template-columns:1fr}.xbar{top:0;position:static}}
+@media print{.top,.xbar,.acts{display:none}}
+</style></head>
+<body>
+<header class="top"><div class="brand">Mobile Programming<small>Exam practice · Units 2 to 8</small></div>
+<nav class="nav"><button data-v="home">Home</button><button data-v="mcq">MCQ practice</button><button data-v="iq">Important questions</button><button data-v="mock">Mock exam</button></nav>
+<div class="tools"><button data-z="-0.1" aria-label="Smaller text">A−</button><button data-z="0.1" aria-label="Larger text">A+</button><button aria-label="Full screen" title="Full screen (F)">Full screen</button></div></header>
+<main id="app"></main>
+<div id="modal"></div>
+<script>
+const UNITS={2:'Introduction to Android',3:'Designing the User Interface',4:'Android Activity',5:'Fragments, Menus and Dialogs',6:'ListView, GridView, RecyclerView',7:'Advanced Android Concepts',8:'Introduction to iOS'};
+/* [question, [options], index of correct option, explanation] */
+const MCQ={
+2:[
+['Android is based on which kernel?',['Windows NT kernel','Linux kernel','Unix BSD kernel','Its own Android kernel'],1,'Android is a mobile operating system based on the Linux kernel.'],
+['Which company currently develops Android?',['Apple','Microsoft','Google','Samsung'],2,'Android Inc. was bought by Google in 2005, and Google develops Android today.'],
+['What does AOSP stand for?',['Android Open Source Project','Android Operating System Platform','Application Open Software Package','Android Official Studio Program'],0,'AOSP is the Android Open Source Project: the free, published source code of Android.'],
+['What is the official IDE for Android development?',['Eclipse','NetBeans','Android Studio','Xcode'],2,'Android Studio is Google’s official IDE. It comes with the SDK and emulators.'],
+['Which must be installed so that Java code for Android can be compiled?',['JDK','AVD','APK','ADB only'],0,'The Java Development Kit provides the compiler and tools for Java programs.'],
+['A package name such as com.example.myapp follows which convention?',['Alphabetical order','Reverse DNS (reversed domain name)','Random words','The developer’s phone number'],1,'Package names use the reversed domain name, then identifiers.'],
+['Files inside the res folder must be named in…',['UPPERCASE','lowercase','MixedCase like classes','any style'],1,'Resource file names must be lowercase, for example first.xml.'],
+['Which file describes the user interface of a screen?',['The Java class','The layout XML file','AndroidManifest.xml','build.gradle'],1,'A layout XML file in res/layout describes what the screen looks like.'],
+['What does setContentView(R.layout.second) do?',['Deletes the layout','Inflates second.xml and shows it on the screen','Creates a new activity','Starts the emulator'],1,'It inflates the layout resource into View objects and displays them.'],
+['Which value makes a view only as big as its content?',['match_parent','wrap_content','fill_screen','0dp'],1,'wrap_content sizes the view to its content; match_parent makes it as big as its parent.'],
+['Where should the text shown in the app be stored?',['strings.xml','AndroidManifest.xml','R.java','build.gradle'],0,'Strings go in res/values/strings.xml and are used as @string/name.'],
+['Which file must declare every activity of the app?',['strings.xml','AndroidManifest.xml','R.java','first.xml'],1,'Android only starts activities that are declared in the manifest.'],
+['Which intent-filter makes an activity the one that opens from the app icon?',['VIEW + DEFAULT','MAIN + LAUNCHER','SEND + HOME','EDIT + BROWSABLE'],1,'action MAIN with category LAUNCHER marks the launcher activity.'],
+['What is an AVD?',['A real Android phone','A configuration of a virtual device for the emulator','A Java library','A layout file'],1,'An Android Virtual Device defines the device that the emulator simulates.'],
+['The auto-generated class that holds ids for resources is…',['R','Manifest','Activity','Context'],0,'R contains integer ids such as R.layout.first and R.id.button1.']],
+3:[
+['Which class is the base of all UI components in Android?',['Activity','View','Layout','Widget'],1,'Every widget and layout is a View; a ViewGroup is a View that holds other views.'],
+['A ViewGroup is…',['a view that can contain other views','a group of activities','a kind of string resource','a database table'],0,'Layouts such as LinearLayout are ViewGroups: containers for child views.'],
+['Which attribute decides whether a LinearLayout stacks children in a row or a column?',['android:gravity','android:orientation','android:layout_weight','android:direction'],1,'orientation is horizontal or vertical.'],
+['Which attribute shares leftover space between children of a LinearLayout?',['android:layout_weight','android:padding','android:layout_margin','android:weightSum only'],0,'layout_weight gives each child a share of the remaining space.'],
+['In a RelativeLayout, which attribute places a view under another view?',['android:layout_below','android:layout_under','android:layout_bottom','android:layout_after'],0,'layout_below="@id/other" puts the view below that sibling.'],
+['Which layout is deprecated because it positions children with fixed x and y?',['TableLayout','AbsoluteLayout','ConstraintLayout','LinearLayout'],1,'AbsoluteLayout breaks on different screen sizes and is deprecated.'],
+['Which layout is the modern default for a new layout in Android Studio?',['RelativeLayout','TableLayout','ConstraintLayout','AbsoluteLayout'],2,'ConstraintLayout keeps the hierarchy flat and is the default.'],
+['Which widget lets the user type text?',['TextView','EditText','Button','Spinner'],1,'EditText is for entering and modifying text.'],
+['Which attribute sets the kind of keyboard an EditText shows?',['android:hint','android:inputType','android:text','android:keyboard'],1,'inputType configures the keyboard and the allowed characters.'],
+['Which widget should be used for choosing exactly one option from a few?',['CheckBox','RadioButton inside a RadioGroup','EditText','TextView'],1,'In a RadioGroup, checking one RadioButton unchecks the others.'],
+['Which widget lets the user select several options at once?',['RadioButton','CheckBox','Spinner','Button'],1,'Each CheckBox is toggled independently.'],
+['A Spinner shows…',['a loading circle only','one item at a time, with a dropdown to pick another','a grid of images','a date'],1,'A Spinner displays one child and lets the user choose from a list.'],
+['Which method registers a click listener on a button?',['setOnClickListener()','addClick()','onClickRegister()','setClickEvent()'],0,'btn.setOnClickListener(new View.OnClickListener(){…}) registers the listener.'],
+['What does Toast.LENGTH_SHORT set?',['The size of the text','How long the message is shown','The position of the message','The number of lines'],1,'A Toast is shown for a short or long duration.'],
+['Where are a string array’s items defined?',['In a <string-array> in strings.xml','In the manifest','In R.java by hand','In the layout file only'],0,'<string-array name="…"> with <item> entries, used as @array/name.']],
+4:[
+['An activity represents…',['a background task','a single screen with a user interface','a database','a layout file only'],1,'An Activity is one screen of the app.'],
+['Which callback is called first when an activity is created?',['onStart()','onResume()','onCreate()','onRestart()'],2,'onCreate() runs first and is where you call setContentView().'],
+['Which callback is called when the activity is about to become visible?',['onStart()','onStop()','onDestroy()','onPause()'],0,'onStart() makes the activity visible; onResume() then brings it to the foreground.'],
+['In which state can the user interact with the activity?',['Stopped','Paused','Running (resumed)','Destroyed'],2,'After onResume() the activity is running and in focus.'],
+['Which callback is called when the user leaves the activity but it is still partly visible?',['onPause()','onDestroy()','onCreate()','onRestart()'],0,'onPause() is the first sign that the user is leaving.'],
+['Which callback is called when the activity is no longer visible?',['onPause()','onStop()','onResume()','onStart()'],1,'onStop() runs when the activity is completely hidden.'],
+['Which callback is called when a stopped activity comes back?',['onCreate()','onRestart()','onDestroy()','onAttach()'],1,'onRestart() is followed by onStart() and onResume().'],
+['What is an Intent?',['A layout','An object used to communicate with the OS, for example to start an activity','A kind of widget','A database query'],1,'An intent is a message object handed to Android.'],
+['Which statement starts SecondActivity?',['new SecondActivity();','startActivity(new Intent(FirstActivity.this, SecondActivity.class));','SecondActivity.open();','setContentView(SecondActivity);'],1,'You create an Intent and pass it to startActivity().'],
+['Which method attaches data to an intent?',['putExtra()','setData only','addValue()','sendExtra()'],0,'i.putExtra("key", value) adds an extra.'],
+['In the second activity, which method reads a String sent with putExtra("name", …)?',['getIntent().getStringExtra("name")','getString("name")','getExtra("name")','readIntent("name")'],0,'getIntent() returns the intent; getStringExtra reads the String.'],
+['What is the second argument in getIntExtra("id", 0)?',['The key','The default value if the key is missing','The number of extras','The request code'],1,'The default is returned when no such extra exists.'],
+['Which method starts a child activity so that it can return a result (as in the notes)?',['startActivity()','startActivityForResult()','setResult()','finishActivity()'],1,'The parent calls startActivityForResult(); the child calls setResult() and finish().'],
+['Where does the parent activity receive the result?',['onCreate()','onActivityResult()','onResume()','onResult()'],1,'onActivityResult(requestCode, resultCode, data) receives it.'],
+['What happens if you start an activity that is not declared in the manifest?',['It opens normally','The app crashes with ActivityNotFoundException','It opens without a layout','Android adds it automatically'],1,'Every activity must be declared in AndroidManifest.xml.']],
+5:[
+['A fragment is…',['a separate app','a reusable part of an activity’s user interface, with its own lifecycle','a kind of menu','a database helper'],1,'A fragment is a modular section of an activity.'],
+['Which method of a fragment inflates and returns its layout?',['onCreate()','onCreateView()','onAttach()','onStart()'],1,'onCreateView() inflates the fragment’s layout and returns the View.'],
+['Which is the first callback in the fragment lifecycle?',['onCreate()','onAttach()','onCreateView()','onStart()'],1,'onAttach() runs when the fragment is attached to its activity.'],
+['Which is the last callback in the fragment lifecycle?',['onDestroy()','onDestroyView()','onDetach()','onStop()'],2,'onDetach() runs when the fragment is detached from the activity.'],
+['In a layout, which attribute of <fragment> names the fragment class?',['android:class only','android:name','android:id','android:layout'],1,'android:name holds the fully-qualified class name.'],
+['Which class is used to add, remove or replace fragments while the app runs?',['FragmentManager with a FragmentTransaction','LayoutInflater','MenuInflater','Intent'],0,'beginTransaction() gives a FragmentTransaction.'],
+['A FragmentTransaction takes effect only after calling…',['start()','commit()','apply()','show()'],1,'commit() applies the transaction.'],
+['How many types of menu does Android have?',['One','Two','Three','Five'],2,'Options menu, context menu and popup menu.'],
+['In which folder is a menu resource file stored?',['res/layout','res/menu','res/values','res/drawable'],1,'Menu XML files go in res/menu.'],
+['Which method creates the options menu?',['onCreateOptionsMenu()','onCreateContextMenu()','onMenuOpened()','onOptionsItemSelected()'],0,'It inflates the menu resource and returns true.'],
+['Which method handles a tap on an options menu item?',['onCreateOptionsMenu()','onOptionsItemSelected()','onContextItemSelected()','onMenuItemClick() only'],1,'Use item.getItemId() in a switch inside onOptionsItemSelected().'],
+['Which menu appears when the user long-presses a view?',['Options menu','Context menu','Popup menu','Overflow menu'],1,'A context menu is a floating menu for a long-pressed view.'],
+['Which class is used to build a simple dialog with a title, a message and buttons?',['AlertDialog.Builder','DialogMaker','Toast','PopupMenu'],0,'AlertDialog.Builder has setTitle(), setMessage(), setPositiveButton() and so on.'],
+['What does setCancelable(false) do to a dialog?',['Removes its buttons','Stops it closing when the user taps outside or presses Back','Makes it invisible','Deletes it'],1,'The user must then choose one of the dialog’s buttons.'],
+['Which statement about fragments is true?',['A fragment can exist without an activity','A fragment must be hosted by an activity','A fragment has no lifecycle','A fragment cannot have a layout'],1,'A fragment always lives inside an activity.']],
+6:[
+['A ListView shows items…',['in a grid','in a vertical scrollable list','one at a time','in a dialog'],1,'ListView groups items in a vertical scrollable list.'],
+['What supplies the data to a ListView?',['An Intent','An Adapter','A Toast','A Fragment'],1,'An adapter bridges the data source and the view.'],
+['In new ArrayAdapter<String>(this, R.layout.item, R.id.text, names), what is names?',['The context','The row layout','The TextView id','The array of data'],3,'The last argument is the array of strings to show.'],
+['Which method connects an adapter to a ListView?',['setAdapter()','setList()','addAdapter()','bind()'],0,'listView.setAdapter(adapter).'],
+['Which listener handles a tap on a ListView row?',['OnClickListener','OnItemClickListener','OnTouchListener only','OnRowListener'],1,'setOnItemClickListener gives you the position of the tapped row.'],
+['Positions in a list start from…',['1','0','−1','10'],1,'The first item is at position 0.'],
+['In a custom ListView, which adapter method builds each row?',['getView()','getCount() only','onCreate()','setRow()'],0,'getView(position, view, parent) creates and fills the row.'],
+['Which attribute sets the number of columns in a GridView?',['android:columns','android:numColumns','android:columnCount','android:grid'],1,'android:numColumns="3" shows three columns.'],
+['RecyclerView is…',['an older version of ListView','a more advanced and flexible version of ListView','a kind of dialog','a layout for forms'],1,'It is meant for large data sets and frequently changing data.'],
+['What must be set on a RecyclerView to decide how items are arranged?',['A LayoutManager','A MenuInflater','An Intent','A Cursor'],0,'For example LinearLayoutManager or GridLayoutManager.'],
+['Which adapter method of RecyclerView creates a new view holder?',['onBindViewHolder()','onCreateViewHolder()','getItemCount()','getView()'],1,'It inflates the item layout and wraps it in a ViewHolder.'],
+['Which adapter method puts data into an existing view holder?',['onCreateViewHolder()','onBindViewHolder()','getItemCount()','onAttach()'],1,'onBindViewHolder(holder, position) binds the data for that position.'],
+['What does getItemCount() return?',['The number of columns','The number of items in the data','The number of view holders on screen','The id of the item'],1,'For example data.size().'],
+['Which layout manager shows RecyclerView items in three columns?',['new LinearLayoutManager(this)','new GridLayoutManager(this,3)','new TableLayoutManager(3)','new ColumnManager(3)'],1,'The second argument is the number of columns.'],
+['Why does a RecyclerView use view holders?',['To store the database','To reuse item views while scrolling instead of creating new ones','To draw the app bar','To hold the Toast'],1,'Recycling views saves memory and time on long lists.']],
+7:[
+['SQLite is…',['a remote database server','a lightweight relational database stored in a file on the device','a programming language','an image format'],1,'SQLite comes with Android and needs no server.'],
+['Which class is extended to create and upgrade a database?',['SQLiteDatabase','SQLiteOpenHelper','ContentValues','Cursor'],1,'You implement onCreate() and onUpgrade() in your helper class.'],
+['When is onCreate() of SQLiteOpenHelper called?',['Every time the app opens','Only once, when the database is created for the first time','On every query','When the app closes'],1,'It is where the tables are created.'],
+['Which method runs an SQL statement that is not a SELECT, such as CREATE TABLE?',['rawQuery()','execSQL()','insert() only','query()'],1,'db.execSQL(createQuery).'],
+['Which class holds column-name and value pairs for insert() and update()?',['Bundle','ContentValues','Cursor','HashSet'],1,'contentValues.put("name", name).'],
+['rawQuery() returns a…',['String','Cursor','boolean','ContentValues'],1,'A Cursor points at the rows of the result.'],
+['Which Cursor method moves to the next row and returns false at the end?',['next()','moveToNext()','hasNext()','read()'],1,'while (cursor.moveToNext()) { … } reads every row.'],
+['API stands for…',['Application Programming Interface','Android Program Installer','Application Process Integration','Advanced Programming Input'],0,'An API lets two programs communicate.'],
+['JSON stands for…',['Java Standard Object Notation','JavaScript Object Notation','Java Source Open Network','Joined SQL Object Names'],1,'JSON is a lightweight format for sharing data.'],
+['Which is valid JSON?',['{name: Ram}','{"name": "Ram"}','<name>Ram</name>','name = "Ram"'],1,'Keys are in double quotes, with a colon between key and value.'],
+['Which library does the unit use to talk to a remote server?',['Volley','Glide','Room','Retrofit'],0,'Volley is an HTTP library that makes networking easier and faster.'],
+['Which permission is required for network requests?',['android.permission.CAMERA','android.permission.INTERNET','android.permission.READ_CONTACTS','No permission'],1,'Without INTERNET the app cannot connect to the network.'],
+['Which class turns JSON text into an object you can read in Java?',['JSONObject','StringRequest','Cursor','MenuInflater'],0,'new JSONObject(text), then getJSONArray(), getString() and so on.'],
+['Which callback tells you that the Google map is ready to use?',['onMapReady()','onMapStart()','onCreateMap()','onLocation()'],0,'The activity implements OnMapReadyCallback.'],
+['Why must an app be signed before it is published?',['To make it smaller','So that updates can be proved to come from the same developer','To add advertisements','To translate it'],1,'Updates are accepted only when signed with the same key.']],
+8:[
+['iOS is developed by…',['Google','Apple','Microsoft','Samsung'],1,'iOS is Apple’s mobile operating system, for Apple’s own hardware.'],
+['Which IDE is used to build iOS apps?',['Android Studio','Xcode','Eclipse','Visual Studio Code only'],1,'Xcode is Apple’s integrated development environment.'],
+['Xcode runs on…',['Windows only','macOS (a Mac computer)','Android','any operating system'],1,'The iOS SDK is available only for Mac computers.'],
+['Which language did Apple introduce in 2014 for iOS development?',['Objective-C','Swift','Kotlin','Java'],1,'Swift replaces Objective-C as the recommended language.'],
+['In which file is the user interface designed in this unit?',['ViewController.swift','Main.storyboard','Info.plist','AppDelegate.swift'],1,'Main.storyboard is the visual interface editor.'],
+['An @IBOutlet is…',['a method called by a button','a reference from the code to an object on the screen','a loop','a kind of storyboard'],1,'For example @IBOutlet weak var labeltxt: UILabel!'],
+['An @IBAction is…',['a reference to a label','a method triggered by a control such as a button','a constant','an array'],1,'The action runs when the user taps the control.'],
+['Which keyword declares a constant in Swift?',['var','let','const','final'],1,'let constA = 42. Its value cannot be changed afterwards.'],
+['Which keyword declares a variable in Swift?',['var','let','dim','val'],0,'var varA = 42.'],
+['What does var x: Int? mean?',['x must always hold an integer','x is an optional: it can hold an Int or no value (nil)','x is a decimal number','x is a constant'],1,'The ? makes the type optional.'],
+['What does the range 1...5 contain?',['1, 2, 3, 4','1, 2, 3, 4, 5','2, 3, 4','5 only'],1,'The closed range includes both ends. 1..<5 leaves out the 5.'],
+['Which loop tests its condition at the end of the body?',['for-in','while','repeat...while','switch'],2,'repeat…while always runs its body at least once.'],
+['In func mult(no1: Int, no2: Int) -> Int, what does -> Int mean?',['The function takes an Int','The function returns an Int','The function is private','The function loops'],1,'The arrow is followed by the return type.'],
+['The view that encloses another view is called its…',['sub view','super view','root controller','outlet'],1,'A view has one super view and any number of sub views.'],
+['Which control lets the user switch an option on or off?',['UISlider','UISwitch','UILabel','UIProgressView'],1,'UISwitch shows an on/off state.']]
+};
+
+/* Important questions with solutions. Units 2 to 5.
+   Q(unit, marks, source, question, [[marks, title, html], ...], tip)   the points add up to the marks */
+const IQ=[];
+const escH=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const C=name=>(s,...v)=>`<div class="cf"><div class="cfn">${name}</div><pre>${escH(String.raw(s,...v).replace(/^\n/,'').replace(/\s+$/,'')).replace(/(^|[ \t])(\/\/[^\n]*)/gm,'$1<i>$2</i>')}</pre></div>`;
+const TU='TU 2025',P22='2022 paper',PR='Practice';
+const Q=(u,m,src,q,p,tip,extra)=>IQ.push(Object.assign({id:'q'+(IQ.length+1),u,m,src,q,p,tip},extra||{}));
+const XHEAD=`<?xml version="1.0" encoding="utf-8"?>`;
+
+/* ============================ UNIT 2 ============================ */
+Q(2,5,P22,'Why is Android used in mobile applications?',[
+[1,'Open and free','Its source code is published as the <b>Android Open Source Project (AOSP)</b>, so any manufacturer or developer can build on it.'],
+[1,'Built on the Linux kernel','Android is based on the <b>Linux kernel</b> and is designed for touchscreen devices such as smartphones and tablets.'],
+[1,'One way of building apps','It gives a <b>unified approach to app development</b>: an app written for Android can run on devices from many manufacturers.'],
+[1,'A full application framework','Ready-made classes and services are included, so third-party apps can be built, installed and run.'],
+[1,'Free official tools','<b>Android Studio</b> comes with the SDK and emulators, so you can start without a real device.']],
+'Five marks, five points. Give each point a name and one line of explanation.');
+
+Q(2,5,P22,'Briefly explain the Android application framework and its basic components.',[
+[1,'What the framework is','The <b>application framework</b> is the layer of ready-made Java classes and services that Android gives to app developers. It sits above the Linux kernel and the system libraries, and every app is built on it.'],
+[1,'Activity','One <b>screen</b> with a user interface.'],
+[1,'Service','Work that runs in the <b>background</b> with no screen, such as playing music.'],
+[1,'Broadcast receiver and content provider','A <b>broadcast receiver</b> reacts to system-wide announcements such as “battery low”. A <b>content provider</b> shares data between apps.'],
+[1,'How they are tied together','Every component is declared in <b>AndroidManifest.xml</b>, and components talk to each other through <b>intents</b>.']],
+'Name all four components even if you only explain each in one line.');
+
+Q(2,5,PR,'What is AndroidManifest.xml? Explain what it contains with an example.',[
+[1,'Definition','Every Android app has a file named <b>AndroidManifest.xml</b>. It describes the essential information about the app to the Android system and the build tools.'],
+[1,'Application information','The <code>&lt;application&gt;</code> tag holds the app’s <b>icon, label (name) and theme</b>.'],
+[1,'Components','Every <b>activity</b> (and service, receiver, provider) must be declared here. An activity that is not declared cannot be started.'],
+[1,'The launcher activity','The activity with the intent-filter <b>MAIN + LAUNCHER</b> is the one that opens from the app icon.'],
+[1,'Permissions, and the example','Permissions the app needs, such as INTERNET, are listed with <code>&lt;uses-permission&gt;</code>.'+C('AndroidManifest.xml')`
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.myapp">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+
+        <activity android:name=".FirstActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>`]],
+'A short manifest with one activity and its intent-filter is enough as the example.');
+
+Q(2,5,PR,'Explain the structure of an Android project in Android Studio.',[
+[1,'java folder','Holds the <b>Java classes</b>, for example the activity classes, inside the package folder (com.example.myapp).'],
+[1,'res/layout','Holds the <b>layout XML files</b> that describe the user interface of each screen, for example first.xml.'],
+[1,'res/values','Holds simple values: <b>strings.xml</b> for text, colors.xml for colours, and styles or themes.'],
+[1,'res/drawable and res/mipmap','Hold <b>images</b> and the <b>launcher icon</b>. All resource file names must be lowercase.'],
+[1,'AndroidManifest.xml and build.gradle','The <b>manifest</b> declares the components and permissions. The <b>Gradle</b> files hold the build settings and the libraries (dependencies) the app uses.']],
+'Add one line on the R class: Android generates it so that code can refer to resources as R.layout.first or R.id.button1.');
+
+Q(2,10,'2022 paper (15 marks there)','Write notes on: a) Android Virtual Device (AVD)  b) Android Emulator.',[
+[1,'Define AVD','An <b>Android Virtual Device (AVD)</b> is a <b>configuration</b> that defines the characteristics of an Android phone, tablet, Wear OS, Android TV or Automotive OS device that you want to simulate in the Android Emulator.'],
+[2,'What an AVD contains and why it is needed','<ul><li>A <b>hardware profile</b> (screen size, memory) and a <b>system image</b> (the Android version / API level).</li><li>It lets you <b>run and test apps without a real device</b>.</li><li>Buying a phone for every Android version is costly; with AVDs one computer can act as many devices.</li></ul>'],
+[2,'Steps to create an AVD','<ol><li>Open the <b>AVD Manager</b> (Device Manager) from the Tools menu or its toolbar icon.</li><li>Click <b>Create Virtual Device</b>, pick a hardware profile, Next.</li><li>Choose a <b>system image</b> (API level) and download it if needed.</li><li><b>Verify</b> the configuration, then <b>Finish</b>.</li></ol>'],
+[1,'Define the emulator','The <b>Android Emulator</b> is the program that <b>simulates an Android device on your computer</b>. It runs the AVD you created.'],
+[2,'What the emulator is used for','<ul><li>Running your app with the <b>Run</b> button, without a phone.</li><li>Testing on <b>different screen sizes and Android versions</b>.</li><li>It is installed with Android Studio.</li></ul>'],
+[1,'Limits','A real device is still better for sensors and for judging real performance.'],
+[1,'Compare the two','<table><tr><th></th><th>AVD</th><th>Emulator</th></tr><tr><td>What it is</td><td>A configuration: the description of a device</td><td>A program that runs on your computer</td></tr><tr><td>Made with</td><td>AVD Manager</td><td>Installed with Android Studio</td></tr><tr><td>How many</td><td>One per device you want to test</td><td>One program runs any of them</td></tr></table><p>The AVD says <i>which</i> device to imitate; the emulator does the imitating.</p>']],
+'For a long question write both parts fully and finish with the small comparison table.');
+
+Q(2,10,PR,'Explain the steps to create a “Hello World” Android application. Write the layout file, the activity class and the manifest entry.',[
+[2,'Create the project','<ol><li>Open Android Studio → <b>New Project</b>.</li><li>Choose a template with an <b>empty activity</b>.</li><li>Type the application <b>name</b>, the <b>package name</b> (reverse domain, e.g. com.example.myapp), choose <b>Java</b> and the <b>minimum SDK</b>.</li><li>Click <b>Finish</b> and wait for the build.</li></ol>'],
+[3,'The layout file','The layout describes what the screen shows. A TextView displays the text.'+C('res/layout/first.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World !"
+        android:textSize="20sp" />
+
+</LinearLayout>`],
+[2,'The activity class',C('FirstActivity.java')`
+public class FirstActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.first);
+    }
+}`],
+[1,'How the two are connected','<code>setContentView(R.layout.first)</code> inflates first.xml and shows it. <b>R</b> is the generated class that holds the ids of all resources.'],
+[1,'The manifest entry',C('AndroidManifest.xml')`
+<activity android:name=".FirstActivity">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+</activity>`+'<p>MAIN + LAUNCHER makes this the activity that opens from the app icon.</p>'],
+[1,'Run it','Create an <b>AVD</b> (or connect a phone), press <b>Run</b>. The screen shows “Hello World !”. Draw the output.']],
+'Label every file with its name. Examiners look for the three files and the line that connects them: setContentView().');
+
+/* ============================ UNIT 3 ============================ */
+Q(3,5,TU,'List and explain any five widgets used in android programming.',[
+[1,'TextView','<b>Displays text</b> to the user. Attributes: <code>android:text</code>, <code>textSize</code>, <code>textColor</code>.'+C('XML')`
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="This is a TextView" />`],
+[1,'EditText','For <b>entering and modifying text</b>. <code>android:inputType</code> sets the keyboard; <code>android:hint</code> explains the field.'+C('XML')`
+<EditText
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter Text Here"
+    android:inputType="text" />`],
+[1,'Button','The user <b>taps it to perform an action</b>. In code you register an <code>OnClickListener</code>.'+C('XML')`
+<Button
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Submit"
+    android:id="@+id/button1" />`],
+[1,'CheckBox','A <b>two-state</b> button, checked or unchecked. Each box is independent, so the user can choose <b>several</b>. Read it with <code>isChecked()</code>.'],
+[1,'RadioButton (in a RadioGroup)','Inside a <b>RadioGroup</b>, checking one unchecks the others, so the user chooses <b>exactly one</b>: Male / Female.']],
+'One mark per widget: name it, say what it does, add one attribute or a two-line XML. Spinner is also acceptable.');
+
+Q(3,5,TU,'Differentiate RelativeLayout and ConstraintLayout with suitable example.',[
+[1,'Define both','<b>RelativeLayout</b> places children in <b>relative positions</b>: relative to a sibling or to the parent. <b>ConstraintLayout</b> lets you <b>tie each side of a child</b> to the parent or to another view with constraints.'],
+[2,'Differences','<table><tr><th></th><th>RelativeLayout</th><th>ConstraintLayout</th></tr><tr><td>Idea</td><td>Place a whole view relative to a sibling or the parent</td><td>Pin any side of a view to any side of the parent or another view</td></tr><tr><td>Attributes</td><td><code>layout_below</code>, <code>layout_toRightOf</code></td><td><code>app:layout_constraintTop_toBottomOf</code> …</td></tr><tr><td>Namespace</td><td><code>android:</code> only</td><td>needs <code>xmlns:app</code>; the class is in the androidx library</td></tr><tr><td>In Android Studio</td><td>Older style</td><td>The modern default, with a visual constraint editor</td></tr></table>'],
+[1,'RelativeLayout example',C('XML')`
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView android:id="@+id/label1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Label 1" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Label 2"
+        android:layout_below="@id/label1" />
+</RelativeLayout>`],
+[1,'The same with ConstraintLayout',C('XML')`
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView android:id="@+id/label1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Label 1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Label 2"
+        app:layout_constraintTop_toBottomOf="@id/label1"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>`]],
+'“Differentiate … with example” wants both: a table for the differences and a small XML for each layout.');
+
+Q(3,5,TU,'Develop an android application to calculate perimeter of rectangle using LinearLayout.',[
+[1,'Plan','Perimeter = 2 × (length + breadth). The screen needs two <b>EditText</b> boxes, one <b>Button</b> and one <b>TextView</b>, stacked in a vertical <b>LinearLayout</b>.'],
+[2,'The layout',C('activity_main.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Length"
+        android:inputType="numberDecimal"
+        android:id="@+id/edtLength" />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Breadth"
+        android:inputType="numberDecimal"
+        android:id="@+id/edtBreadth" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calculate"
+        android:id="@+id/btnCalculate" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Result"
+        android:textSize="18sp"
+        android:id="@+id/txtResult" />
+
+</LinearLayout>`],
+[2,'The activity: read, calculate, display',C('MainActivity.java')`
+public class MainActivity extends Activity {
+    EditText edtLength,edtBreadth;
+    Button btnCalculate;
+    TextView txtResult;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtLength=findViewById(R.id.edtLength);
+        edtBreadth=findViewById(R.id.edtBreadth);
+        btnCalculate=findViewById(R.id.btnCalculate);
+        txtResult=findViewById(R.id.txtResult);
+
+        btnCalculate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                double length,breadth,perimeter;
+                length=Double.parseDouble(edtLength.getText().toString());
+                breadth=Double.parseDouble(edtBreadth.getText().toString());
+                perimeter=2*(length+breadth);
+                txtResult.setText("Perimeter="+perimeter);
+            }
+        });
+    }
+}`+'<p>Output for length 5 and breadth 3: <b>Perimeter=16.0</b></p>']],
+'Write the XML first, then the Java, and label each file. The examiner looks for the LinearLayout, the formula, and reading the EditText values.');
+
+Q(3,5,P22,'Why do we use a Toast alert? Explain with an example.',[
+[2,'What it is and why we use it','A <b>Toast</b> is a small message that appears near the bottom of the screen for a short time and then disappears by itself. We use it to give <b>quick feedback</b> (“Saved”, “Button Clicked”) without stopping the user and without a button to close it.'],
+[2,'Example',C('Java')`
+Button btn = findViewById(R.id.button1);
+btn.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        Toast.makeText(getApplicationContext(),
+            "Button Clicked !",
+            Toast.LENGTH_SHORT).show();
+    }
+});`],
+[1,'Explain the call','<code>makeText()</code> takes the <b>context</b>, the <b>message</b> and the <b>duration</b> (<code>LENGTH_SHORT</code> or <code>LENGTH_LONG</code>). <code>show()</code> displays it. Forgetting show() is the most common mistake.']]);
+
+Q(3,5,PR,'Explain LinearLayout. How do orientation and layout_weight work? Give an example.',[
+[1,'Definition','<b>LinearLayout</b> is a ViewGroup that arranges its children <b>in a single line</b>, one after another.'],
+[1,'Orientation','<code>android:orientation="vertical"</code> stacks the children in a column; <code>"horizontal"</code> places them in a row.'],
+[1,'Weight','<code>android:layout_weight</code> shares the <b>leftover space</b> between children. Two children with weight 1 each get half. The size in that direction is usually set to <code>0dp</code>.'],
+[2,'Example: two buttons sharing the width equally',C('XML')`
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <Button
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Yes" />
+
+    <Button
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="No" />
+
+</LinearLayout>`]]);
+
+Q(3,10,PR,'What is a layout? Explain the different layouts used in Android with examples.',[
+[1,'Definition','A <b>layout</b> is a ViewGroup that holds other views and decides <b>where each one is placed</b> on the screen. Layouts are written in XML files in res/layout.'],
+[2,'LinearLayout','Children in <b>one row or one column</b>, set by <code>android:orientation</code>. <code>layout_weight</code> shares the space.'+C('XML')`
+<LinearLayout android:orientation="vertical" ... >
+    <TextView android:text="Name" ... />
+    <EditText android:hint="Enter Name" ... />
+</LinearLayout>`],
+[2,'RelativeLayout','Children placed <b>relative to each other or to the parent</b>: <code>layout_below</code>, <code>layout_toRightOf</code>, <code>layout_centerInParent</code>.'+C('XML')`
+<RelativeLayout ... >
+    <TextView android:id="@+id/label1" android:text="Label 1" ... />
+    <TextView android:text="Label 2"
+        android:layout_below="@id/label1" ... />
+</RelativeLayout>`],
+[2,'TableLayout','Children arranged in <b>rows and columns</b>. Each <code>&lt;TableRow&gt;</code> is one row, and each view inside it is one cell.'+C('XML')`
+<TableLayout ... >
+    <TableRow>
+        <TextView android:text="Name" ... />
+        <EditText android:hint="Enter Name" ... />
+    </TableRow>
+    <TableRow>
+        <TextView android:text="Age" ... />
+        <EditText android:hint="Enter Age" ... />
+    </TableRow>
+</TableLayout>`],
+[2,'ConstraintLayout','Each side of a view is <b>pinned with a constraint</b> to the parent or another view. It keeps the layout flat and is the modern default.'+C('XML')`
+<androidx.constraintlayout.widget.ConstraintLayout ... >
+    <Button android:text="OK"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" ... />
+</androidx.constraintlayout.widget.ConstraintLayout>`],
+[1,'AbsoluteLayout','Places children at fixed <b>x and y</b> positions. It is <b>deprecated</b> because fixed positions break on different screen sizes. Mention it, and say it should not be used.']],
+'Two marks per layout: one line of definition, the key attribute, and a three-line XML. “…” in the XML stands for layout_width and layout_height; write them in full at least once.');
+
+Q(3,10,PR,'Develop an Android application with a registration form: a name (EditText), gender (RadioButton), course (Spinner) and an “I agree” CheckBox. When Submit is clicked, display the entered information.',[
+[1,'Plan','One vertical <b>LinearLayout</b>. Widgets: EditText, RadioGroup with two RadioButtons, Spinner filled from a string array, CheckBox, Button, and a TextView for the result.'],
+[3,'The layout',C('activity_main.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name"
+        android:id="@+id/edtName" />
+
+    <RadioGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:id="@+id/rgGender">
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Male"
+            android:checked="true"
+            android:id="@+id/rbMale" />
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Female"
+            android:id="@+id/rbFemale" />
+    </RadioGroup>
+
+    <Spinner
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/courses"
+        android:id="@+id/spCourse" />
+
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="I agree to the terms"
+        android:id="@+id/chkAgree" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:id="@+id/btnSubmit" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:id="@+id/txtResult" />
+
+</LinearLayout>`],
+[1,'The items of the Spinner',C('res/values/strings.xml')`
+<resources>
+    <string-array name="courses">
+        <item>BCA</item>
+        <item>BSc CSIT</item>
+        <item>BIT</item>
+    </string-array>
+</resources>`],
+[2,'The activity: find the widgets',C('MainActivity.java')`
+public class MainActivity extends Activity {
+    EditText edtName;
+    RadioGroup rgGender;
+    Spinner spCourse;
+    CheckBox chkAgree;
+    Button btnSubmit;
+    TextView txtResult;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtName=findViewById(R.id.edtName);
+        rgGender=findViewById(R.id.rgGender);
+        spCourse=findViewById(R.id.spCourse);
+        chkAgree=findViewById(R.id.chkAgree);
+        btnSubmit=findViewById(R.id.btnSubmit);
+        txtResult=findViewById(R.id.txtResult);`],
+[2,'On click: read every widget',C('MainActivity.java (continued)')`
+        btnSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String name=edtName.getText().toString();
+
+                //the selected radio button
+                RadioButton rb=findViewById(
+                        rgGender.getCheckedRadioButtonId());
+                String gender=rb.getText().toString();
+
+                //the selected item of the spinner
+                String course=spCourse.getSelectedItem().toString();
+
+                if(chkAgree.isChecked()){
+                    txtResult.setText("Name="+name+"\nGender="+gender
+                            +"\nCourse="+course);
+                }else{
+                    Toast.makeText(getApplicationContext(),
+                        "Please accept the terms",
+                        Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+}`],
+[1,'Output','Draw the form, then the result, for example:<br><b>Name=Sita Karki<br>Gender=Female<br>Course=BCA</b>']],
+'Know one method for each widget: getText() for EditText, getCheckedRadioButtonId() for RadioGroup, getSelectedItem() for Spinner, isChecked() for CheckBox.');
+
+/* ============================ UNIT 4 ============================ */
+const MANI=C('AndroidManifest.xml')`
+<application ... >
+    <activity android:name=".FirstActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+    <activity android:name=".SecondActivity" />
+</application>`;
+
+Q(4,5,P22,'Explain intent. Explain how intents are created.',[
+[1,'Definition','An <b>intent</b> is an object that a component uses to <b>communicate with the OS</b>. With an intent an activity asks Android to start another activity, and it can carry data to that activity.'],
+[2,'Creating an intent',C('Java')`
+Intent i=new Intent(FirstActivity.this,SecondActivity.class);
+startActivity(i);`],
+[1,'Explain the parts','<code>FirstActivity.this</code> is the <b>context</b>: where the request comes from. <code>SecondActivity.class</code> is the <b>class to start</b>. <code>startActivity(i)</code> hands the intent to Android.'],
+[1,'With data','<code>i.putExtra("name","Ram");</code> before startActivity(), and <code>getIntent().getStringExtra("name")</code> in the second activity.']],
+'An intent that names the exact class is an explicit intent. An implicit intent names only an action, and Android finds an app that can do it.');
+
+Q(4,5,P22,'Create an application that will pass one number to the next screen, and on the next screen shows the double of that number.',[
+[1,'Plan','Two activities. FirstActivity sends one <b>int</b> as an extra. SecondActivity receives it, multiplies it by 2 and shows the result.'],
+[1,'First layout',C('first_activity.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter a Number"
+        android:inputType="number"
+        android:id="@+id/edtNumber" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Next"
+        android:id="@+id/button1" />
+
+</LinearLayout>`],
+[1,'FirstActivity: send the number',C('FirstActivity.java')`
+public class FirstActivity extends Activity {
+    EditText edtNumber;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.first_activity);
+        edtNumber=findViewById(R.id.edtNumber);
+
+        Button btn=findViewById(R.id.button1);
+        btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int number=Integer.parseInt(
+                        edtNumber.getText().toString());
+                Intent i=new Intent(FirstActivity.this,
+                        SecondActivity.class);
+                i.putExtra("number",number);
+                startActivity(i);
+            }
+        });
+    }
+}`],
+[2,'SecondActivity: receive, double, display',C('SecondActivity.java')`
+public class SecondActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.second_activity);
+
+        //receiving data
+        Intent i=getIntent();
+        int number=i.getIntExtra("number",0);
+        int result=number*2;
+
+        TextView txt=findViewById(R.id.text2);
+        txt.setText("Double of "+number+" is "+result);
+    }
+}`+'<p>second_activity.xml has one TextView with the id <code>text2</code>. Both activities are declared in the manifest.</p>']],
+'Do the calculation in the second activity, because the question says the next screen shows the double.');
+
+Q(4,5,PR,'How does a child activity return a result to the activity that started it? Explain with code.',[
+[1,'The idea','The parent starts the child <b>for a result</b>. The child puts the result in an Intent, calls <code>setResult()</code> and closes itself. Android then calls a callback in the parent with the result.'],
+[1,'Parent: start the child',C('FirstActivity.java')`
+Intent i=new Intent(FirstActivity.this,SecondActivity.class);
+startActivityForResult(i,1);   //1 is the request code`],
+[1,'Child: send the result back',C('SecondActivity.java')`
+Intent data=new Intent();
+data.putExtra("message","Hello from Second");
+setResult(RESULT_OK,data);
+finish();`],
+[2,'Parent: receive the result',C('FirstActivity.java')`
+@Override
+protected void onActivityResult(int requestCode,int resultCode,
+        Intent data) {
+    super.onActivityResult(requestCode,resultCode,data);
+    if(requestCode==1 && resultCode==RESULT_OK){
+        String msg=data.getStringExtra("message");
+        txt.setText(msg);
+    }
+}`+'<p>The <b>request code</b> tells which child is answering; the <b>result code</b> tells whether it succeeded.</p>']],
+'These are the methods the syllabus notes use. Newer AndroidX libraries mark startActivityForResult() as deprecated and offer the Activity Result API instead.');
+
+Q(4,5,PR,'What is an activity? Write the steps to add a second activity to an app and open it when a button is clicked.',[
+[1,'Definition','An <b>activity</b> is a single screen with a user interface. It is a Java class that extends Activity and shows a layout with <code>setContentView()</code>.'],
+[1,'Create the class and its layout','Create <b>second_activity.xml</b> in res/layout and a class <b>SecondActivity</b> that extends Activity and calls <code>setContentView(R.layout.second_activity)</code> in onCreate().'],
+[1,'Declare it in the manifest','<code>&lt;activity android:name=".SecondActivity" /&gt;</code> inside <code>&lt;application&gt;</code>. Without this line the app crashes when it tries to open the activity.'],
+[2,'Open it from the button',C('FirstActivity.java')`
+Button btn=findViewById(R.id.button1);
+btn.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        Intent i=new Intent(FirstActivity.this,
+                SecondActivity.class);
+        startActivity(i);
+    }
+});`]]);
+
+Q(4,10,PR,'Explain the activity lifecycle with a diagram. Write a program that shows when each lifecycle method is called.',[
+[1,'Definition and states','Every activity has a <b>lifecycle</b>: the states it passes through from creation to destruction. The main states are <b>running</b> (in front, the user can interact), <b>paused</b> (partly visible, no focus) and <b>stopped</b> (not visible).'],
+[2,'Diagram','<div class="flow"><span>Activity launched</span><i>→</i><b>onCreate()</b><i>→</i><b>onStart()</b><i>→</i><b>onResume()</b><i>→</i><span class="g">Activity running</span><i>→</i><b>onPause()</b><i>→</i><b>onStop()</b><i>→</i><b>onDestroy()</b><i>→</i><span>Activity shut down</span></div><p>From <b>onPause()</b> the activity can go back to <b>onResume()</b>. From <b>onStop()</b> it can come back through <b>onRestart()</b> → onStart() → onResume().</p>'],
+[4,'The seven callbacks','<ul><li><b>onCreate()</b>: called once when the activity is created. Set the layout here.</li><li><b>onStart()</b>: the activity is becoming visible.</li><li><b>onResume()</b>: the activity is in front and the user can interact with it.</li><li><b>onPause()</b>: the user is leaving; the activity is losing focus.</li><li><b>onStop()</b>: the activity is no longer visible.</li><li><b>onRestart()</b>: a stopped activity is coming back.</li><li><b>onDestroy()</b>: called before the activity is destroyed.</li></ul>'],
+[2,'Program',C('FirstActivity.java')`
+public class FirstActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.first_activity);
+        Log.d("Lifecycle","onCreate called");
+    }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d("Lifecycle","onStart called");
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d("Lifecycle","onResume called");
+    }
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d("Lifecycle","onPause called");
+    }
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d("Lifecycle","onStop called");
+    }
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d("Lifecycle","onRestart called");
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d("Lifecycle","onDestroy called");
+    }
+}`],
+[1,'What the log shows','<ul><li>Open the app: onCreate → onStart → onResume</li><li>Press Home: onPause → onStop</li><li>Come back: onRestart → onStart → onResume</li><li>Press Back: onPause → onStop → onDestroy</li></ul>']],
+'Always draw the diagram. In the program every method must call its super method first.');
+
+Q(4,10,TU,'Explain different types of API. Develop an android application to pass name and age of customer from one activity to another. [4+6]',[
+[1,'What an API is','An <b>API</b> (Application Programming Interface) is a collection of communication protocols and subroutines that lets two programs communicate with each other.'],
+[3,'The types','<p><b>1. Web APIs</b> (web services): used over the web and accessed with the HTTP protocol by many kinds of client.</p><p><b>2. Local APIs:</b> give the programmer local middleware services. Examples: TAPI (Telephony API), .NET.</p><p><b>3. Program APIs:</b> make a remote program appear local by using RPCs (Remote Procedure Calls). Example: SOAP.</p><p>Other types: <b>SOAP</b> (XML messages), <b>REST</b> (HTTP GET, POST, PUT, DELETE), <b>JSON-RPC</b> and <b>XML-RPC</b>.</p>'],
+[1,'Plan the app','Two activities. <b>FirstActivity</b> has two EditTexts and a button. <b>SecondActivity</b> shows what it receives. The data travels in the <b>Intent</b> as extras.'],
+[1,'First layout',C('first_activity.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Customer Name"
+        android:id="@+id/edtName" />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Age"
+        android:inputType="number"
+        android:id="@+id/edtAge" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Send"
+        android:id="@+id/button1" />
+
+</LinearLayout>`],
+[2,'FirstActivity: put the data in the intent',C('FirstActivity.java')`
+public class FirstActivity extends Activity {
+    EditText edtName,edtAge;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.first_activity);
+        edtName=findViewById(R.id.edtName);
+        edtAge=findViewById(R.id.edtAge);
+
+        Button btn=findViewById(R.id.button1);
+        btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String name=edtName.getText().toString();
+                int age=Integer.parseInt(edtAge.getText().toString());
+
+                Intent i=new Intent(FirstActivity.this,
+                        SecondActivity.class);
+                //passing data using putExtra
+                i.putExtra("name",name);
+                i.putExtra("age",age);
+                startActivity(i);
+            }
+        });
+    }
+}`],
+[1,'SecondActivity: take the data out with the same keys',C('SecondActivity.java')`
+public class SecondActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.second_activity);
+
+        //receiving data
+        Intent i=getIntent();
+        String name=i.getStringExtra("name");
+        int age=i.getIntExtra("age",0);
+
+        TextView txt=findViewById(R.id.text2);
+        txt.setText("Name="+name+"\n"+"Age="+age);
+    }
+}`+'<p>second_activity.xml holds one TextView with the id <code>text2</code>.</p>'],
+[1,'Declare both activities',MANI]],
+'This question joins Unit 7 (API) and Unit 4 (intents). The keys in putExtra and getStringExtra / getIntExtra must match exactly.',{also:7});
+
+/* ============================ UNIT 5 ============================ */
+Q(5,5,TU,'Develop an android application to create two fragments and display it in activity.',[
+[1,'Plan','Each fragment needs <b>a layout file and a Java class</b>. The activity’s layout holds both with two <code>&lt;fragment&gt;</code> tags.'],
+[1,'The fragment layouts',C('fragment1.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="#AEB6BF"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="I am inside Fragment 1"
+        android:textSize="20sp" />
+
+</LinearLayout>`+'<p><b>fragment2.xml</b> is the same with another background colour and the text “I am inside Fragment 2”.</p>'],
+[1,'The fragment classes',C('Fragment1.java')`
+public class Fragment1 extends Fragment {
+    @Override
+    public View onCreateView(LayoutInflater inflater,
+            ViewGroup container, Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        View view= inflater.inflate(R.layout.fragment1,
+                container, false);
+        return view;
+    }
+}`+'<p><b>Fragment2.java</b> is the same with <code>R.layout.fragment2</code>.</p>'],
+[1,'Put both fragments in the activity layout',C('first_activity.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="2">
+
+    <fragment
+        android:id="@+id/fragment1"
+        android:name="com.example.myapplication.Fragment1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <fragment
+        android:id="@+id/fragment2"
+        android:name="com.example.myapplication.Fragment2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>`],
+[1,'The activity, and the output',C('FirstActivity.java')`
+public class FirstActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.first_activity);
+    }
+}`+'<p>The screen is split in two: Fragment 1 on top, Fragment 2 below. Draw it.</p>']],
+'android:name is the full class name of the fragment: write the package name of your own project.');
+
+Q(5,5,TU,'Explain the process of creating options menu in android app with suitable program.',[
+[1,'What an options menu is','The <b>options menu</b> is the primary collection of menu items for an activity. It opens from the <b>⋮</b> button on the app bar and holds actions such as Search or Settings.'],
+[1,'Step 1: create a menu resource',C('res/menu/mymenu.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/item1"
+        android:title="Item 1" />
+    <item android:id="@+id/item2"
+        android:title="Item 2" />
+</menu>`],
+[1,'Step 2: inflate it in onCreateOptionsMenu()',C('FirstActivity.java')`
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    MenuInflater inflater = getMenuInflater();
+    inflater.inflate(R.menu.mymenu, menu);
+    return true;
+}`],
+[1,'Step 3: handle clicks in onOptionsItemSelected()',C('FirstActivity.java')`
+@Override
+public boolean onOptionsItemSelected(MenuItem item) {
+    switch (item.getItemId()) {
+        case R.id.item1:
+            Toast.makeText(this,"Item 1 selected",
+                    Toast.LENGTH_SHORT).show();
+            return true;
+        case R.id.item2:
+            Toast.makeText(this,"Item 2 selected",
+                    Toast.LENGTH_SHORT).show();
+            return true;
+        default:
+            return super.onOptionsItemSelected(item);
+    }
+}`],
+[1,'Where the methods go, and the output','Both methods are written inside the activity class, which extends <b>AppCompatActivity</b> so that it has an app bar. Tapping ⋮ shows Item 1 and Item 2; tapping one shows the Toast.']],
+'“Explain the process … with suitable program” needs both: the three stages in words (resource, inflate, handle) and the code. In new Android Studio projects resource ids are no longer constants, so on the computer you may have to write if … else if instead of switch; in the exam either form is fine.');
+
+Q(5,5,PR,'Explain the lifecycle of a fragment.',[
+[1,'What it is','A fragment has its <b>own lifecycle</b>, but it lives inside an activity, so its lifecycle is <b>affected by the host activity</b>: when the activity is paused or destroyed, so are its fragments.'],
+[3,'The callbacks, in order','<ul><li><b>onAttach()</b>: the fragment is attached to its activity.</li><li><b>onCreate()</b>: the fragment is created.</li><li><b>onCreateView()</b>: the fragment inflates its layout and returns the View.</li><li><b>onStart()</b> and <b>onResume()</b>: the fragment becomes visible, then active.</li><li><b>onPause()</b> and <b>onStop()</b>: the fragment loses focus, then is hidden.</li><li><b>onDestroyView()</b>: the fragment’s view is removed.</li><li><b>onDestroy()</b>: the fragment is destroyed.</li><li><b>onDetach()</b>: the fragment is detached from the activity.</li></ul>'],
+[1,'What is different from an activity','A fragment has extra callbacks that an activity does not: <b>onAttach() / onDetach()</b> for joining and leaving the activity, and <b>onCreateView() / onDestroyView()</b> for its layout.']],
+'Write the callbacks as a flow from top to bottom, like the activity lifecycle diagram.');
+
+Q(5,5,PR,'What is a dialog? Write a program to display an AlertDialog with the message “Do you want to exit?” and two buttons, Yes and No.',[
+[1,'Definition','A <b>dialog</b> is a small window that asks the user to make a decision or enter information. It does not fill the screen, and the user must answer it before continuing. An <b>AlertDialog</b> can show a title, a message and up to three buttons.'],
+[3,'Program',C('FirstActivity.java')`
+AlertDialog.Builder builder=
+        new AlertDialog.Builder(FirstActivity.this);
+builder.setTitle("Exit");
+builder.setMessage("Do you want to exit?");
+builder.setCancelable(false);
+
+builder.setPositiveButton("Yes",
+        new DialogInterface.OnClickListener() {
+    @Override
+    public void onClick(DialogInterface dialog,int which) {
+        finish();
+    }
+});
+
+builder.setNegativeButton("No",
+        new DialogInterface.OnClickListener() {
+    @Override
+    public void onClick(DialogInterface dialog,int which) {
+        dialog.cancel();
+    }
+});
+
+AlertDialog alert=builder.create();
+alert.show();`],
+[1,'Explain the methods','<code>setTitle()</code> and <code>setMessage()</code> set the text. <code>setCancelable(false)</code> stops the dialog closing when the user taps outside. <code>setPositiveButton()</code> and <code>setNegativeButton()</code> add the buttons with their listeners. <code>create()</code> builds the dialog and <code>show()</code> displays it.']],
+'This code is placed inside a button’s onClick() or in onBackPressed(). Do not forget show().');
+
+Q(5,5,PR,'Differentiate options menu, context menu and popup menu.',[
+[1,'The three types','Android has three types of menu: <b>options menu</b>, <b>context menu</b> and <b>popup menu</b>. All three are defined in an XML file in <b>res/menu</b>.'],
+[1,'Options menu','The main menu of an activity, opened from <b>⋮ on the app bar</b>. For actions that affect the whole app: Search, Settings. Methods: <code>onCreateOptionsMenu()</code>, <code>onOptionsItemSelected()</code>.'],
+[1,'Context menu','A floating menu that appears when the user <b>long-presses a view</b>. For actions on that item: Edit, Delete. Methods: <code>registerForContextMenu()</code>, <code>onCreateContextMenu()</code>, <code>onContextItemSelected()</code>.'],
+[1,'Popup menu','A small list <b>anchored to a view</b>, shown when that view is tapped. Class: <code>PopupMenu</code>, with <code>setOnMenuItemClickListener()</code> and <code>show()</code>.'],
+[1,'Summary table','<table><tr><th></th><th>Options</th><th>Context</th><th>Popup</th></tr><tr><td>Opens by</td><td>⋮ on the app bar</td><td>Long press on a view</td><td>Tap on a view</td></tr><tr><td>Belongs to</td><td>The activity</td><td>One view or list item</td><td>The view it is anchored to</td></tr></table>']]);
+
+Q(5,10,PR,'What is a fragment? How is it different from an activity? Develop an application with two buttons that replace one fragment with another at run time.',[
+[1,'Definition','A <b>fragment</b> is a reusable part of an activity’s user interface. It has its own layout and its own lifecycle, and it must be hosted by an activity.'],
+[2,'Fragment against activity','<table><tr><th>Activity</th><th>Fragment</th></tr><tr><td>A whole screen</td><td>A part of a screen</td></tr><tr><td>Can exist on its own</td><td>Must live inside an activity</td></tr><tr><td>Declared in the manifest</td><td>Not declared in the manifest</td></tr><tr><td>Layout set with setContentView()</td><td>Layout returned from onCreateView()</td></tr></table>'],
+[1,'The two fragments','Each fragment has a layout (fragment1.xml, fragment2.xml) and a class:'+C('Fragment1.java')`
+public class Fragment1 extends Fragment {
+    @Override
+    public View onCreateView(LayoutInflater inflater,
+            ViewGroup container, Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment1,
+                container, false);
+    }
+}`+'<p>Fragment2 is the same with <code>R.layout.fragment2</code>.</p>'],
+[2,'The activity layout: two buttons and an empty container',C('activity_main.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fragment 1"
+        android:id="@+id/btnOne" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fragment 2"
+        android:id="@+id/btnTwo" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/container" />
+
+</LinearLayout>`],
+[3,'The activity: replace the fragment with a transaction',C('MainActivity.java')`
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Button btnOne=findViewById(R.id.btnOne);
+        Button btnTwo=findViewById(R.id.btnTwo);
+
+        btnOne.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                loadFragment(new Fragment1());
+            }
+        });
+        btnTwo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                loadFragment(new Fragment2());
+            }
+        });
+    }
+
+    void loadFragment(Fragment fragment){
+        FragmentManager fm=getSupportFragmentManager();
+        FragmentTransaction ft=fm.beginTransaction();
+        ft.replace(R.id.container,fragment);
+        ft.commit();
+    }
+}`+'<p>Here Fragment, FragmentManager and FragmentTransaction are the <code>androidx.fragment.app</code> classes, which go with AppCompatActivity.</p>'],
+[1,'Explain the transaction','<code>beginTransaction()</code> starts a set of changes, <code>replace()</code> puts the new fragment into the container in place of the old one, and <code>commit()</code> applies it. Without commit() nothing happens.']],
+'Two ways to show a fragment: the <fragment> tag in XML (fixed), or a FragmentTransaction in code (can change while the app runs). This question needs the second.');
+
+Q(5,10,PR,'Explain the types of menu in Android. Write a program to show a context menu when the user long-presses a TextView.',[
+[3,'The three types','<p><b>Options menu:</b> the main menu of an activity, opened from ⋮ on the app bar.</p><p><b>Context menu:</b> a floating menu shown when the user long-presses a view; its actions apply to that view.</p><p><b>Popup menu:</b> a small list anchored to a view, shown when the view is tapped.</p>'],
+[1,'Menu resource',C('res/menu/mymenu.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/edit"
+        android:title="Edit" />
+    <item android:id="@+id/delete"
+        android:title="Delete" />
+</menu>`],
+[1,'Register the view',C('FirstActivity.java, inside onCreate()')`
+TextView txt=findViewById(R.id.text1);
+registerForContextMenu(txt);`+'<p>This tells Android that a long press on the TextView should open a context menu.</p>'],
+[2,'Create the menu',C('FirstActivity.java')`
+@Override
+public void onCreateContextMenu(ContextMenu menu, View v,
+        ContextMenu.ContextMenuInfo menuInfo) {
+    super.onCreateContextMenu(menu, v, menuInfo);
+    MenuInflater inflater = getMenuInflater();
+    inflater.inflate(R.menu.mymenu, menu);
+}`],
+[2,'Handle the clicks',C('FirstActivity.java')`
+@Override
+public boolean onContextItemSelected(MenuItem item) {
+    switch (item.getItemId()) {
+        case R.id.edit:
+            Toast.makeText(this,"Edit selected",
+                    Toast.LENGTH_SHORT).show();
+            return true;
+        case R.id.delete:
+            Toast.makeText(this,"Delete selected",
+                    Toast.LENGTH_SHORT).show();
+            return true;
+        default:
+            return super.onContextItemSelected(item);
+    }
+}`],
+[1,'Output','Long-pressing the TextView shows a floating menu with Edit and Delete. Tapping one shows the Toast. Draw it.']],
+'The context menu needs three things: registerForContextMenu(), onCreateContextMenu() and onContextItemSelected().');
+
+/* Important questions with solutions. Units 6 to 8. */
+
+/* ============================ UNIT 6 ============================ */
+Q(6,5,PR,'Develop an Android application to display the names of five fruits in a ListView. Show the name in a Toast when an item is clicked.',[
+[1,'Plan','Three files: a layout with the <b>ListView</b>, a layout for <b>one row</b>, and the <b>Activity</b>. An <b>ArrayAdapter</b> carries the array into the list.'],
+[1,'Layout with the ListView',C('activity_main.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/mylist" />
+
+</RelativeLayout>`],
+[1,'Layout for one row',C('list_items.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:layout_margin="10dp"
+        android:id="@+id/text" />
+
+</RelativeLayout>`],
+[1,'Activity: the array and the adapter',C('MainActivity.java')`
+public class MainActivity extends AppCompatActivity {
+    ListView listView;
+    String fruits[]={"Apple","Mango","Banana","Orange","Grapes"};
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        listView=findViewById(R.id.mylist);
+        ArrayAdapter<String> adapter=new ArrayAdapter<String>
+              (this,R.layout.list_items,R.id.text,fruits);
+        listView.setAdapter(adapter);`],
+[1,'Handle the click',C('MainActivity.java (continued)')`
+        listView.setOnItemClickListener(
+                new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent,
+                    View view, int position, long id) {
+                Toast.makeText(getApplicationContext(),
+                    fruits[position],
+                    Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}`+'<p><b>position</b> starts from 0, so tapping the first row shows “Apple”.</p>']],
+'The four arguments of ArrayAdapter: the context, the row layout, the id of the TextView in that layout, and the data.');
+
+Q(6,5,PR,'Differentiate ListView and RecyclerView.',[
+[1,'Define both','<b>ListView</b> shows items in a vertical scrollable list. <b>RecyclerView</b> is a more advanced and flexible version of ListView, meant for large data sets and data that changes often.'],
+[4,'Differences','<table><tr><th></th><th>ListView</th><th>RecyclerView</th></tr><tr><td>Reusing views</td><td>The ViewHolder pattern is optional</td><td>The <b>ViewHolder pattern is enforced</b>, so views are always recycled</td></tr><tr><td>Arrangement</td><td>Vertical list only</td><td>A <b>LayoutManager</b> gives a list, a grid, or horizontal scrolling</td></tr><tr><td>Adapter</td><td>ArrayAdapter or a custom adapter with <code>getView()</code></td><td><code>RecyclerView.Adapter</code> with onCreateViewHolder(), onBindViewHolder(), getItemCount()</td></tr><tr><td>Animations</td><td>Not built in</td><td>Built-in animations for adding, updating and removing items</td></tr><tr><td>Item click</td><td><code>setOnItemClickListener()</code> is provided</td><td>You set the click listener yourself, in the view holder</td></tr></table>']],
+'One mark per difference. Finish with one line: use RecyclerView for long or changing lists.');
+
+Q(6,5,PR,'What is an adapter? Explain ArrayAdapter with an example.',[
+[1,'Definition','An <b>adapter</b> is a bridge between a <b>data source</b> (an array, a list, a database) and a <b>view</b> such as a ListView or GridView.'],
+[1,'Why it is needed','The view does not know the data. The adapter takes each item of the data, <b>creates a row view for it</b> and gives it to the list.'],
+[2,'ArrayAdapter',C('Java')`
+String names[]={"Ram","Sita","Hari"};
+
+ArrayAdapter<String> adapter=new ArrayAdapter<String>
+      (this,R.layout.list_items,R.id.text,names);`+'<ul><li><b>this</b>: the context.</li><li><b>R.layout.list_items</b>: the layout of one row.</li><li><b>R.id.text</b>: the TextView in that layout that receives the text.</li><li><b>names</b>: the array of data.</li></ul>'],
+[1,'Connect it, and other adapters','<code>listView.setAdapter(adapter);</code> connects the adapter to the list. For a row with an image and several texts you write a <b>custom adapter</b> and override <code>getView()</code>. RecyclerView uses <code>RecyclerView.Adapter</code>.']]);
+
+Q(6,10,TU,'List and explain any three features of RecyclerView. Develop an android application to display any five programming languages in GridView. [3+7]',[
+[1,'Feature 1','It is a <b>more advanced and flexible version of ListView</b>, the right choice for a large data set or data that changes often.'],
+[1,'Feature 2','It <b>enforces the recycling of views</b> with the ViewHolder pattern: it creates only as many view holders as fit on the screen, plus a few, and reuses them while the user scrolls.'],
+[1,'Feature 3','It supports <b>lists and grids, vertical and horizontal</b>. A LayoutManager decides the arrangement.'],
+[1,'Plan the GridView app','Three files: a layout with the <b>GridView</b>, a layout for <b>one item</b>, and the <b>Activity</b>.'],
+[1,'Layout with the GridView',C('activity_language.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+   <GridView
+       android:layout_width="match_parent"
+       android:id="@+id/mygrid"
+       android:numColumns="2"
+       android:layout_height="match_parent" />
+
+</RelativeLayout>`],
+[1,'Layout for one item',C('grid_items.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/text"
+        android:textStyle="bold"
+        android:layout_margin="10dp" />
+
+</RelativeLayout>`],
+[2,'Activity and the data',C('LanguageActivity.java')`
+public class LanguageActivity extends AppCompatActivity {
+    GridView gridView;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_language);
+
+        gridView=findViewById(R.id.mygrid);
+        //creating string array
+        String languages[]=
+              {"Java","Kotlin","Swift","Python","C++"};`],
+[1,'The adapter',C('LanguageActivity.java (continued)')`
+        //displaying in grid using ArrayAdapter
+        ArrayAdapter<String> adapter=new ArrayAdapter<String>
+              (this,R.layout.grid_items,R.id.text,languages);
+        gridView.setAdapter(adapter);
+    }
+}`],
+[1,'Output','A grid with two columns: Java, Kotlin / Swift, Python / C++. Draw it.']],
+'“List and explain” means a bare list is not enough: one line of explanation per feature. Write the file name above each piece of code.');
+
+Q(6,10,PR,'Develop an Android application to display a list of student names using RecyclerView. Explain the role of each method of the adapter.',[
+[1,'Plan','Four parts: the layout with the <b>RecyclerView</b>, a layout for <b>one item</b>, an <b>adapter</b> class with a ViewHolder, and the <b>Activity</b>. The RecyclerView library must be in the dependencies of build.gradle.'],
+[1,'Layout with the RecyclerView',C('activity_main.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/recyclerView" />
+
+</RelativeLayout>`],
+[1,'Layout for one item',C('list_items.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:layout_margin="10dp"
+        android:id="@+id/txtName" />
+
+</LinearLayout>`],
+[1,'Adapter: the ViewHolder',C('MyAdapter.java')`
+public class MyAdapter extends
+        RecyclerView.Adapter<MyAdapter.MyViewHolder> {
+    String[] names;
+
+    public MyAdapter(String[] names){
+        this.names=names;
+    }
+
+    public static class MyViewHolder extends RecyclerView.ViewHolder{
+        TextView txtName;
+        public MyViewHolder(View itemView){
+            super(itemView);
+            txtName=itemView.findViewById(R.id.txtName);
+        }
+    }`+'<p>A <b>view holder</b> keeps the views of one item, so findViewById() runs only once per item view.</p>'],
+[3,'Adapter: the three methods',C('MyAdapter.java (continued)')`
+    @Override
+    public MyViewHolder onCreateViewHolder(ViewGroup parent,
+            int viewType) {
+        View view=LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.list_items,parent,false);
+        return new MyViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(MyViewHolder holder,int position) {
+        holder.txtName.setText(names[position]);
+    }
+
+    @Override
+    public int getItemCount() {
+        return names.length;
+    }
+}`+'<ul><li><b>onCreateViewHolder()</b> inflates the item layout and creates a new view holder. It runs only for the few holders that are needed.</li><li><b>onBindViewHolder()</b> puts the data of one position into a holder. It runs every time an item scrolls into view.</li><li><b>getItemCount()</b> returns how many items there are.</li></ul>'],
+[2,'The activity',C('MainActivity.java')`
+public class MainActivity extends AppCompatActivity {
+    RecyclerView recyclerView;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+
+        recyclerView=findViewById(R.id.recyclerView);
+        String[] names={"Ram","Sita","Hari","Gita","Shyam"};
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(new MyAdapter(names));
+    }
+}`+'<p>Without a <b>LayoutManager</b> the RecyclerView shows nothing.</p>'],
+[1,'Output','A vertical list: Ram, Sita, Hari, Gita, Shyam. For a grid with two columns, change one line: <code>new GridLayoutManager(this,2)</code>.']],
+'The three adapter methods and setLayoutManager() carry most of the marks. Learn their names exactly.');
+
+/* ============================ UNIT 7 ============================ */
+Q(7,5,P22,'Write a java and xml code to delete the details of student from sqlite table student(regno, name, address) whose regno is given.',[
+[1,'What is asked','XML for the screen and Java that deletes one row. The table and its columns are given, so use exactly those names.'],
+[1,'XML: a box for the regno and a Delete button',C('activity_delete.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Reg No"
+        android:inputType="number"
+        android:id="@+id/edtRegno" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtRegno"
+        android:id="@+id/btnDelete"
+        android:text="Delete" />
+</RelativeLayout>`],
+[2,'The delete method in the helper class',C('MyDbHelper.java (extends SQLiteOpenHelper)')`
+//code to delete a student
+public void deleteStudent(String regno) {
+    SQLiteDatabase db = this.getWritableDatabase();
+    //deleting row
+    db.delete("student","regno=?",new String[]{regno});
+    db.close();
+}`+'<p>The three arguments of <code>delete()</code>: the <b>table name</b>, the <b>where clause</b>, and the <b>values</b> that replace each question mark.</p>'],
+[1,'The activity: call it on click',C('DeleteActivity.java, inside onCreate()')`
+myDbHelper=new MyDbHelper(this);
+edtRegno=findViewById(R.id.edtRegno);
+btnDelete=findViewById(R.id.btnDelete);
+
+btnDelete.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        String regno=edtRegno.getText().toString();
+        //calling delete function
+        myDbHelper.deleteStudent(regno);
+        Toast.makeText(getApplicationContext(),"Student Deleted !",
+               Toast.LENGTH_SHORT).show();
+    }
+});`]],
+'The heart of the answer is the db.delete() line. If time allows, also write the constructor and onCreate() of the helper class.');
+
+Q(7,5,P22,'With the help of the java code, explain how maps can be added to the app.',[
+[1,'Get an API key','Create a project in the <b>Google Cloud console</b>, enable the <b>Maps SDK for Android</b> and create an <b>API key</b>.'],
+[1,'Manifest: permission and key',C('AndroidManifest.xml')`
+<uses-permission
+    android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+<application ... >
+    <meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="YOUR_API_KEY" />
+    ...
+</application>`],
+[1,'Dependency and layout','Add the <b>play-services-maps</b> library to the dependencies in build.gradle. Then put a map fragment in the layout:'+C('activity_maps.xml')`
+<fragment
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/map"
+    android:name="com.google.android.gms.maps.SupportMapFragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />`],
+[2,'The activity',C('MapsActivity.java')`
+public class MapsActivity extends AppCompatActivity
+        implements OnMapReadyCallback {
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_maps);
+
+        SupportMapFragment mapFragment=(SupportMapFragment)
+                getSupportFragmentManager()
+                .findFragmentById(R.id.map);
+        mapFragment.getMapAsync(this);
+    }
+
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        LatLng ktm=new LatLng(27.7172,85.3240);
+        googleMap.addMarker(new MarkerOptions()
+                .position(ktm).title("Kathmandu"));
+        googleMap.moveCamera(
+                CameraUpdateFactory.newLatLngZoom(ktm,12));
+    }
+}`+'<p><code>getMapAsync(this)</code> loads the map in the background. When it is ready Android calls <code>onMapReady()</code>, where you add markers and move the camera.</p>']],
+'Never write a real API key in an answer or in shared code. YOUR_API_KEY is enough.');
+
+Q(7,5,PR,'What are XML and JSON? Differentiate between them with an example.',[
+[1,'Define both','<b>XML</b> (eXtensible Markup Language) writes data inside opening and closing <b>tags</b>. <b>JSON</b> (JavaScript Object Notation) is a lightweight format that writes data as <b>"key" : value</b> pairs.'],
+[3,'Differences','<table><tr><th></th><th>XML</th><th>JSON</th></tr><tr><td>How data is written</td><td>Inside tags</td><td>Key and value pairs inside { }</td></tr><tr><td>Size</td><td>Longer: every value needs two tags</td><td>Shorter and lightweight</td></tr><tr><td>Data types</td><td>Everything is text</td><td>Strings, numbers, true/false, null, objects, arrays</td></tr><tr><td>Lists</td><td>No array type; a tag is repeated</td><td>Built-in arrays with [ ]</td></tr><tr><td>Comments</td><td>Supported</td><td>Not supported</td></tr><tr><td>Reading it in Android</td><td>Needs an XML parser</td><td>JSONObject and JSONArray</td></tr></table>'],
+[1,'The same data in both',C('XML')`
+<student>
+  <sid>111</sid>
+  <name>Raazu Poudel</name>
+  <address>Birtamode</address>
+</student>`+C('JSON')`
+{
+  "sid" : "111",
+  "name" : "Raazu Poudel",
+  "address" : "Birtamode"
+}`]],
+'In the 2022 paper this was a 15-mark question. For more marks, add more rows to the table and one line on where each is used: XML for layouts and configuration, JSON for server data.');
+
+Q(7,5,PR,'Explain the steps to generate a signed APK and publish an app on the Google Play Store.',[
+[1,'Prepare the app','Test the app, set the <b>version code and version name</b>, and give it a proper <b>icon and name</b>.'],
+[2,'Generate the signed file','<ol><li>In Android Studio: <b>Build → Generate Signed Bundle / APK</b>.</li><li>Choose Android App Bundle or APK.</li><li>Create a new <b>key store</b>: its path, passwords, the key alias and your details. Keep this file and its passwords safe.</li><li>Choose the <b>release</b> build type and finish.</li></ol><p>The app is signed so that later updates can be proved to come from the same developer.</p>'],
+[1,'Developer account','Create a <b>Google Play developer account</b> in the Play Console. There is a <b>one-time registration fee of 25 US dollars</b>.'],
+[1,'Create the listing and publish','In the Play Console: <b>Create app</b>, fill in the store listing (title, description, screenshots, category, content rating, privacy policy), upload the signed file, and send it for <b>review</b>. After approval the app appears on the Play Store.']],
+'Google Play now requires new apps to be uploaded as an Android App Bundle (.aab). An APK is still used for installing an app directly on a phone.');
+
+Q(7,10,TU,'Provided that a SQLite database named “BookStore” with a table named Book with the following columns (book_id as Integer, name as Text and author as Text). Develop an android application to connect to the database and insert three book records and display the book information.',[
+[1,'Underline the facts','Database <b>BookStore</b>, table <b>Book</b>, columns book_id INTEGER, name TEXT, author TEXT. Three jobs: connect, insert three records, display.'],
+[1,'Connect: the helper class',C('BookDbHelper.java')`
+public class BookDbHelper extends SQLiteOpenHelper{
+    private static final int DATABASE_VERSION = 1;
+    private static final String DATABASE_NAME = "BookStore";
+
+    public BookDbHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }`],
+[2,'Create the table',C('BookDbHelper.java (continued)')`
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String createQuery="CREATE TABLE Book(book_id INTEGER PRIMARY KEY,"
+                          +"name TEXT,author TEXT)";
+        db.execSQL(createQuery);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int
+               newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS Book");
+        onCreate(db);
+    }`],
+[2,'Insert method',C('BookDbHelper.java (continued)')`
+    //code to insert a book
+    public void insertBook(int id,String name,String author){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues contentValues=new ContentValues();
+        contentValues.put("book_id",id);
+        contentValues.put("name",name);
+        contentValues.put("author",author);
+        db.insert("Book",null,contentValues);
+        db.close();
+    }`],
+[1,'Select method',C('BookDbHelper.java (continued)')`
+    //code to select all books
+    public Cursor selectBooks(){
+        SQLiteDatabase db=this.getReadableDatabase();
+        Cursor cursor=db.rawQuery("SELECT * FROM Book",null);
+        return cursor;
+    }
+}`],
+[1,'Layout',C('activity_book.xml')`
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:id="@+id/txtBooks" />
+</RelativeLayout>`],
+[1,'Activity: insert three records',C('BookActivity.java')`
+public class BookActivity extends AppCompatActivity {
+    TextView txtBooks;
+    BookDbHelper dbHelper;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_book);
+        txtBooks=findViewById(R.id.txtBooks);
+
+        //connecting to the database
+        dbHelper=new BookDbHelper(this);
+
+        //inserting three book records
+        dbHelper.insertBook(1,"Learn Java","Ram Sharma");
+        dbHelper.insertBook(2,"Android Basics","Sita Karki");
+        dbHelper.insertBook(3,"Swift for Beginners","Hari Thapa");`],
+[1,'Activity: display the books',C('BookActivity.java (continued)')`
+        //displaying book information
+        String result="";
+        Cursor cursor=dbHelper.selectBooks();
+        while (cursor.moveToNext()){
+            result=result+cursor.getInt(0)+"  "+cursor.getString(1)
+                  +"  "+cursor.getString(2)+"\n";
+        }
+        txtBooks.setText(result);
+    }
+}`]],
+'Use exactly the names given in the question. book_id is the PRIMARY KEY here, so running the app a second time does not add the same three books again.');
+
+Q(7,10,PR,'What is JSON? Develop an Android application that reads student data in JSON format from a server using Volley and displays it.',[
+[1,'JSON','<b>JSON</b> (JavaScript Object Notation) is a lightweight format for exchanging data. Data is written as "key" : value pairs in { }, and lists in [ ]. The server in this answer returns:'+C('Response from the server')`
+{
+  "data" : [
+    { "sid" : "111", "name" : "Raazu Poudel", "address" : "Birtamode" },
+    { "sid" : "112", "name" : "Sita Karki", "address" : "Kathmandu" }
+  ]
+}`],
+[1,'Volley and its dependency','<b>Volley</b> is an HTTP library that makes networking for Android apps easier and faster. Add it to the dependencies in build.gradle:'+C('build.gradle (app)')`
+implementation 'com.android.volley:volley:1.2.1'`],
+[1,'Permission',C('AndroidManifest.xml')`
+<uses-permission android:name="android.permission.INTERNET" />`],
+[1,'Layout','One TextView with the id <code>txtResult</code> inside a layout, to show the students.'],
+[3,'Send the request',C('MainActivity.java')`
+public class MainActivity extends AppCompatActivity {
+    TextView txtResult;
+    String url="https://example.com/getdata.php";
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+        txtResult=findViewById(R.id.txtResult);
+
+        RequestQueue queue=Volley.newRequestQueue(this);
+        StringRequest request=new StringRequest(
+                Request.Method.GET,url,
+                new Response.Listener<String>() {
+            @Override
+            public void onResponse(String response) {
+                showData(response);
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                txtResult.setText("Error: "+error.getMessage());
+            }
+        });
+        queue.add(request);
+    }`+'<p>A <b>RequestQueue</b> sends the requests. A <b>StringRequest</b> has the method, the URL, a listener for the answer and a listener for errors. <code>queue.add()</code> starts it. The URL here is a placeholder: use the address of your own server.</p>'],
+[2,'Decode the JSON',C('MainActivity.java (continued)')`
+    void showData(String response){
+        try {
+            JSONObject object=new JSONObject(response);
+            JSONArray array=object.getJSONArray("data");
+            String result="";
+            for(int i=0;i<array.length();i++){
+                JSONObject student=array.getJSONObject(i);
+                result=result+student.getString("sid")+"  "
+                      +student.getString("name")+"  "
+                      +student.getString("address")+"\n";
+            }
+            txtResult.setText(result);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+}`],
+[1,'Output','<b>111  Raazu Poudel  Birtamode<br>112  Sita Karki  Kathmandu</b><br>If there is no internet, the error listener shows the error message instead.']],
+'Three things are easy to forget: the INTERNET permission, queue.add(request), and the try / catch around the JSON code.');
+
+/* ============================ UNIT 8 ============================ */
+Q(8,5,TU,'Define ViewController. Write a Swift program to calculate factorial of a number using function. [1+4]',[
+[1,'Define ViewController','A <b>view controller</b> manages <b>one screen</b> of an iOS app: it owns the screen’s views, connects them to code through outlets and actions, and responds to what the user does. In code it is a class that inherits from <b>UIViewController</b>.'],
+[1,'Function header',C('Swift')`
+func factorial(n: Int) -> Int {`+'<p><code>func</code>, the name, the parameter with its type, <code>-></code> and the return type.</p>'],
+[2,'The calculation',C('Swift')`
+func factorial(n: Int) -> Int {
+    var result = 1
+    if n > 1 {
+        for i in 1...n {
+            result = result * i
+        }
+    }
+    return result
+}`+'<p>result starts at 1 and is multiplied by every number from 1 to n. The check <code>if n > 1</code> keeps 0 and 1 safe: their factorial is 1.</p>'],
+[1,'Call the function and print',C('Swift')`
+let number = 5
+print("Factorial of \(number) is \(factorial(n: number))")`+'<p>Output: <b>Factorial of 5 is 120</b></p>']],
+'The question says “using function”, so the calculation must be inside a func and you must call it. Write the output too.');
+
+Q(8,5,PR,'Differentiate between Android and iOS.',[
+[1,'Developer and openness','<b>Android</b> is developed by Google and is open source (AOSP). <b>iOS</b> is developed by Apple and is closed: only Apple can change it.'],
+[1,'Devices','Android runs on phones from <b>many manufacturers</b>. iOS runs only on <b>Apple’s own hardware</b>, such as the iPhone and iPad.'],
+[1,'Languages','Android apps are written in <b>Java or Kotlin</b>. iOS apps are written in <b>Swift or Objective-C</b>.'],
+[1,'Tools','Android uses <b>Android Studio</b>, which runs on Windows, macOS and Linux. iOS uses <b>Xcode</b>, which runs only on a Mac.'],
+[1,'User interface and store','Android screens are written as <b>XML layouts</b> and apps are published on the <b>Google Play Store</b>. In this unit iOS screens are designed in a <b>storyboard</b>, and apps are published on the <b>App Store</b>.']],
+'A table with five rows gets the same marks and is faster to write.');
+
+Q(8,5,PR,'What are IBOutlet and IBAction? Explain with an example.',[
+[1,'IBOutlet','An <b>outlet</b> is a <b>reference from the code to an object on the screen</b>, such as a label. Through it the code can read or change that object.'],
+[1,'IBAction','An <b>action</b> is a <b>method that runs when the user uses a control</b>, for example taps a button.'],
+[2,'Example',C('ViewController.swift')`
+import UIKit
+
+class ViewController: UIViewController {
+
+    @IBOutlet weak var labeltxt: UILabel!
+
+    @IBAction func buttonClicked(_ sender: UIButton) {
+        labeltxt.text = "Hello World"
+    }
+}`+'<p>When the button is tapped, the action runs and changes the text of the label through the outlet.</p>'],
+[1,'How they are connected','Open <b>Main.storyboard</b> and the code side by side. Hold <b>Control</b> and drag from the label (or the button) into the class, choose <b>Outlet</b> or <b>Action</b>, type a name and press Connect.']],
+'Remember it this way: an outlet lets the code talk to the screen; an action lets the screen talk to the code.');
+
+Q(8,5,PR,'Write a Swift program to find the sum of the first n natural numbers using a function.',[
+[1,'Function header',C('Swift')`
+func sum(n: Int) -> Int {`+'<p>It takes one Int and returns one Int.</p>'],
+[2,'Loop and add',C('Swift')`
+func sum(n: Int) -> Int {
+    var total = 0
+    if n >= 1 {
+        for i in 1...n {
+            total = total + i
+        }
+    }
+    return total
+}`+'<p><code>1...n</code> is a closed range: it includes both 1 and n. The check <code>if n >= 1</code> is needed because a range cannot end before it starts.</p>'],
+[1,'Return','<code>return total</code> gives the answer back to the caller.'],
+[1,'Call it and print',C('Swift')`
+let number = 10
+print("Sum of first \(number) numbers is \(sum(n: number))")`+'<p>Output: <b>Sum of first 10 numbers is 55</b></p>']],
+'The same pattern answers many questions: factorial (multiply instead of add), sum of even numbers (add an if inside the loop), multiplication table (print inside the loop).');
+
+Q(8,5,PR,'Explain variables, constants and optionals in Swift with examples.',[
+[1,'Variable','Declared with <b>var</b>. Its value can change.'+C('Swift')`
+var age = 20
+age = 21`],
+[1,'Constant','Declared with <b>let</b>. Its value cannot change after it is set.'+C('Swift')`
+let pi = 3.14
+// pi = 3.15   error: a constant cannot be changed`],
+[1,'Types','Swift works out the type from the value (<b>type inference</b>), or you can write it (<b>type annotation</b>).'+C('Swift')`
+var name = "Ram"          // Swift infers String
+var marks: Int = 75       // type written by us
+var price: Double = 99.5`],
+[2,'Optional','An <b>optional</b> can hold a value <b>or no value (nil)</b>. It is written with <b>?</b> after the type. Before using it, check that it has a value.'+C('Swift')`
+var nickname: String? = nil
+nickname = "Raju"
+
+if let n = nickname {
+    print("Nickname is \(n)")
+} else {
+    print("No nickname")
+}`+'<p>Output: <b>Nickname is Raju</b>. <code>if let</code> takes the value out safely only when it is not nil.</p>']]);
+
+Q(8,10,PR,'Explain the steps to create a “Hello World” iOS application in Xcode, with a label and a button. Write the code of the view controller.',[
+[1,'What you need','A <b>Mac</b> with <b>Xcode</b> installed. Xcode includes the iOS SDK and the iPhone simulator.'],
+[2,'Create the project','<ol><li>Open Xcode → <b>Create a new Xcode project</b>.</li><li>Choose <b>iOS → App</b>, Next.</li><li>Type the product name. Choose Interface: <b>Storyboard</b> and Language: <b>Swift</b>.</li><li>Choose where to save it and click Create.</li></ol>'],
+[2,'Design the screen','<ol><li>Open <b>Main.storyboard</b>.</li><li>Open the <b>Library</b> (the + button) and drag a <b>Label</b> and a <b>Button</b> onto the view.</li><li>Double-click the button and type “Click Me”.</li></ol>'],
+[2,'Connect the screen to the code','<ol><li>Open ViewController.swift beside the storyboard.</li><li>Hold <b>Control</b> and drag from the <b>label</b> into the class: choose <b>Outlet</b>, name it <code>labeltxt</code>.</li><li>Control-drag from the <b>button</b> into the class: choose <b>Action</b>, name it <code>buttonClicked</code>.</li></ol>'],
+[2,'The code',C('ViewController.swift')`
+import UIKit
+
+class ViewController: UIViewController {
+
+    @IBOutlet weak var labeltxt: UILabel!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // runs once when the screen has loaded
+    }
+
+    @IBAction func buttonClicked(_ sender: UIButton) {
+        labeltxt.text = "Hello World"
+    }
+}`],
+[1,'Run it','Choose an iPhone simulator at the top of Xcode and press the <b>Run ▶</b> button. Tap “Click Me”: the label shows <b>Hello World</b>.']],
+'Older Xcode versions call the template “Single View App”. In current Xcode it is simply “App”.');
+
+Q(8,10,PR,'Explain decision making, loops and functions in Swift with suitable examples.',[
+[2,'if … else',C('Swift')`
+let marks = 45
+if marks >= 40 {
+    print("Pass")
+} else {
+    print("Fail")
+}`+'<p>The condition has no brackets, but the braces { } are always required. Output: Pass</p>'],
+[2,'switch',C('Swift')`
+let day = 3
+switch day {
+case 1:
+    print("Sunday")
+case 2:
+    print("Monday")
+case 3:
+    print("Tuesday")
+default:
+    print("Another day")
+}`+'<p>Swift does not need <code>break</code>: only the matching case runs. The switch must cover every value, so <code>default</code> is needed here. Output: Tuesday</p>'],
+[2,'for-in loop',C('Swift')`
+for i in 1...5 {
+    print(i)          // 1 2 3 4 5
+}
+
+for i in 1..<5 {
+    print(i)          // 1 2 3 4
+}`+'<p><code>1...5</code> is a closed range and includes 5. <code>1..&lt;5</code> is a half-open range and stops before 5.</p>'],
+[2,'while and repeat … while',C('Swift')`
+var i = 1
+while i <= 3 {
+    print(i)
+    i = i + 1
+}
+
+var j = 1
+repeat {
+    print(j)
+    j = j + 1
+} while j <= 3`+'<p><b>while</b> tests the condition first. <b>repeat … while</b> tests it at the end, so its body always runs at least once.</p>'],
+[2,'Functions',C('Swift')`
+func mult(no1: Int, no2: Int) -> Int {
+    return no1 * no2
+}
+
+print(mult(no1: 4, no2: 5))      // 20`+'<p><code>func</code>, then the name, the parameters with their types, <code>-></code> and the return type. The call uses the parameter names.</p>']],
+'Two marks for each of the five parts: a short example plus one line of explanation. Write the output as a comment.');
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const UN=Object.keys(UNITS).map(Number);
+const LET='ABCD';
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+
+/* every MCQ gets a key "unit-index"; options are shuffled once per visit so the position of the answer cannot be learned */
+const KEYS=[];UN.forEach(u=>MCQ[u].forEach((q,i)=>KEYS.push(u+'-'+i)));
+const PERM={};KEYS.forEach(k=>PERM[k]=shuffle([0,1,2,3]));
+const mq=k=>{const [u,i]=k.split('-'),q=MCQ[u][i];return {k,u:+u,q:q[0],opts:PERM[k].map(j=>q[1][j]),ans:PERM[k].indexOf(q[2]),why:q[3]}};
+const iq=id=>IQ.find(q=>q.id===id);
+const inUnit=(q,u)=>u==='all'||q.u===+u||q.also===+u;
+const srcTag=q=>`<span class="tag ${/TU/.test(q.src)?'tu':''}">${q.src}</span>`;
+const uTag=q=>`<span class="tag u">Unit ${q.u}${q.also?' + '+q.also:''}</span>`;
+
+/* ---------- state (kept in memory only) ---------- */
+let VIEW='home';
+const P={unit:'all',list:KEYS.slice(),i:0,a:{},done:false};          /* MCQ practice */
+const I={unit:'all',m:0,open:null,shown:{},rate:{},t:null};           /* important questions */
+let M=null;                                                           /* mock exam */
+let ZM=1;
+
+/* ---------- shell ---------- */
+function fit(){const w=window.innerWidth;document.documentElement.style.setProperty('--fs',(Math.min(24,Math.max(15,w*0.0118))*ZM).toFixed(2)+'px');
+  const x=$('.xbar');if(x)x.style.top=$('.top').offsetHeight+6+'px'}
+window.addEventListener('resize',fit);
+function nav(v){if(M&&M.phase==='run'&&v!=='mock'){modal('An exam is running','The timer keeps going if you leave this page. What do you want to do?',[['Back to the exam',()=>{}],['End the exam without marking',()=>{stopClock();M=null;VIEW=v;render(true)},'w']]);return}
+  stopQT();VIEW=v;render(true)}
+function render(top){$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
+  $('#app').innerHTML={home:vHome,mcq:vMcq,iq:vIq,mock:vMock}[VIEW]();fit();if(top)window.scrollTo(0,0)}
+function modal(t,body,btns){const m=$('#modal');m.innerHTML=`<div><h2>${t}</h2><div>${body}</div><div class="row">${btns.map((b,i)=>`<button class="btn ${b[2]||(i===btns.length-1?'p':'')}" data-m="${i}">${b[0]}</button>`).join('')}</div></div>`;
+  m.classList.add('on');m.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;m.classList.remove('on');btns[+b.dataset.m][1]()}}
+
+/* ---------- home ---------- */
+function pStat(keys){let c=0,x=0,s=0;keys.forEach(k=>{const a=P.a[k];if(!a||!a.rev)return;if(a.sel==null)s++;else if(a.sel===mq(k).ans)c++;else x++});return {c,x,s,n:keys.length}}
+function vHome(){const rows=UN.map(u=>{const ks=KEYS.filter(k=>k.startsWith(u+'-')),s=pStat(ks),qs=IQ.filter(q=>q.u===u),d=qs.filter(q=>I.rate[q.id]==='done').length;
+  return `<tr><td><b>Unit ${u}</b> · ${UNITS[u]}</td><td><span class="bar"><i style="width:${pct(s.c,s.n)}%"></i></span>${s.c} / ${s.n} correct</td><td>${d} / ${qs.length} done</td><td><button class="btn sm" data-a="hu" data-u="${u}">Practise</button></td></tr>`}).join('');
+  return `<div class="hero"><h1>Mobile Programming: exam practice</h1><p>Practise unit by unit, check every answer, then sit a timed paper in the university pattern and mark yourself against the solutions. Units 2 to 8.</p></div>
+  <div class="g3">
+   <button class="go" data-a="v" data-v="mcq"><b>MCQ practice</b><span>${KEYS.length} multiple-choice questions, 15 for each unit. Choose an option, then press <b style="font:inherit;font-weight:700">Reveal answer</b> to see the answer and the reason.</span><em>Start practising →</em></button>
+   <button class="go" data-a="v" data-v="iq"><b>Important questions</b><span>${IQ.length} long and short questions with step-by-step solutions: past questions and likely ones. Each step shows the marks it earns.</span><em>Open the question bank →</em></button>
+   <button class="go" data-a="v" data-v="mock"><b>Mock exam</b><span>A new paper every time, with a timer. MCQs are marked for you. You mark the written answers against the solution, and see your weak units.</span><em>Sit a paper →</em></button>
+  </div>
+  <div class="g2">
+   <div class="card"><h2>Your progress in this sitting</h2><table class="prog"><tr><th>Unit</th><th>MCQs</th><th>Questions</th><th></th></tr>${rows}</table><p class="sm mut">Progress is kept only while this page stays open. It is cleared when you close or reload the page.</p></div>
+   <div class="card"><h2>The paper pattern used here</h2>
+    <table><tr><th>Group</th><th>Questions</th><th>Marks</th></tr>
+    <tr><td><b>A</b> · Multiple choice</td><td>10, attempt all</td><td>10 × 1 = 10</td></tr>
+    <tr><td><b>B</b> · Short answer</td><td>7, attempt any 6</td><td>6 × 5 = 30</td></tr>
+    <tr><td><b>C</b> · Long answer</td><td>3, attempt any 2</td><td>2 × 10 = 20</td></tr>
+    <tr><th colspan="2">Full marks 60 · Pass marks 24 · Time 3 hours</th><th>60</th></tr></table>
+    <p class="sm"><b>Time plan:</b> about 15 minutes for a 5-mark answer and 30 minutes for a 10-mark answer. That leaves about 30 minutes for the MCQs and for reading your paper again.</p>
+    <div class="note"><b>Where the questions come from.</b> <span class="tag tu">TU 2025</span> was asked in the TU BCA Mobile Programming paper of 2025. <span class="tag">2022 paper</span> was asked in a 2022 paper of another university. <span class="tag">Practice</span> is a likely question written for practice. The marks beside each step are a guide for marking yourself, not an official marking scheme. Unit 1 is not included.</div>
+   </div>
+  </div>`}
+
+/* ---------- MCQ practice ---------- */
+function setUnit(u){P.unit=u;P.list=KEYS.filter(k=>u==='all'||k.startsWith(u+'-'));P.i=0;P.done=false}
+function vMcq(){const chips=`<div class="chips"><button class="chip ${P.unit==='all'?'on':''}" data-a="pu" data-u="all">All units<small>${KEYS.length}</small></button>${UN.map(u=>`<button class="chip ${P.unit==u?'on':''}" data-a="pu" data-u="${u}">Unit ${u}</button>`).join('')}</div>`;
+  const s=pStat(P.list),head=`<div class="ttl"><h1>MCQ practice</h1><p>${P.unit==='all'?'All units':'Unit '+P.unit+' · '+UNITS[P.unit]}</p></div>${chips}`;
+  if(!P.list.length)return head+`<div class="card">Nothing to retry. <button class="btn" data-a="pu" data-u="${P.unit}">Show all questions</button></div>`;
+  if(P.done){const left=P.list.filter(k=>{const a=P.a[k];return !a||!a.rev||a.sel!==mq(k).ans});
+   return head+`<div class="card" style="text-align:center;padding:2rem"><div class="big">${s.c} <small style="font-size:1.4rem" class="mut">/ ${s.n}</small></div><p style="font-size:1.15rem">${s.c===s.n?'Every answer correct.':pct(s.c,s.n)>=70?'Good. Go through the ones you missed once more.':'Read the explanations again, then retry the ones you missed.'}</p>
+   <p class="mut">${s.x} wrong · ${s.s} revealed without answering · ${s.n-s.c-s.x-s.s} not opened</p>
+   <div class="row" style="justify-content:center;margin-top:1rem">${left.length?`<button class="btn p" data-a="pretry">Retry the ${left.length} I missed</button>`:''}<button class="btn" data-a="pagain">Start this set again</button><button class="btn" data-a="v" data-v="mock">Go to the mock exam</button></div></div>`}
+  const k=P.list[P.i],q=mq(k),a=P.a[k]||{sel:null,rev:false};
+  const opts=q.opts.map((o,j)=>{let c='';if(a.rev){if(j===q.ans)c='ok';else if(j===a.sel)c='bad'}else if(j===a.sel)c='sel';
+   return `<button class="opt ${c}" data-a="po" data-j="${j}" ${a.rev?'disabled':''}><b>${LET[j]}</b><span>${esc(o)}</span></button>`}).join('');
+  let why='';if(a.rev){const ok=a.sel===q.ans;why=`<div class="why ${a.sel==null?'skip':ok?'':'bad'}"><b>${a.sel==null?'You did not choose an option.':ok?'Correct.':'Not correct.'} The answer is ${LET[q.ans]}: ${esc(q.opts[q.ans])}</b>${esc(q.why)}</div>`}
+  const dots=P.list.map((kk,j)=>{const x=P.a[kk];let c='';if(x&&x.rev)c=x.sel==null?'skip':x.sel===mq(kk).ans?'ok':'bad';else if(x&&x.sel!=null)c='sel';return `<button class="${c} ${j===P.i?'cur':''}" data-a="pg" data-j="${j}" aria-label="Question ${j+1}">${j+1}</button>`}).join('');
+  return head+`<div class="mcq"><div class="card qc"><div class="qh"><span class="tag u">Unit ${q.u}</span><span class="mut">Question ${P.i+1} of ${P.list.length}</span></div>
+   <h2>${esc(q.q)}</h2><div class="opts">${opts}</div>${why}
+   <div class="row acts"><button class="btn" data-a="pp" ${P.i?'':'disabled'}>← Previous</button><span class="sp"></span>
+   ${a.rev?`<button class="btn p" data-a="pn">${P.i===P.list.length-1?'Finish and see the score':'Next question →'}</button>`:`<button class="btn" data-a="pn">Skip</button><button class="btn p" data-a="pr">Reveal answer</button>`}</div></div>
+   <div class="card side"><h3>Score</h3><div class="score"><div class="c"><b>${s.c}</b><small>correct</small></div><div class="x"><b>${s.x}</b><small>wrong</small></div><div><b>${s.n-s.c-s.x-s.s}</b><small>to go</small></div></div>
+   <h3>Questions</h3><div class="dots">${dots}</div>
+   <div class="row" style="margin-top:1rem"><button class="btn sm" data-a="psh">Shuffle the order</button><button class="btn sm" data-a="pfin">Finish</button></div>
+   <p class="sm mut" style="margin-bottom:0">Keyboard: A to D chooses, Enter reveals, arrows move.</p></div></div>`}
+const pact={
+ pu(d){setUnit(d.u)},hu(d){setUnit(d.u);VIEW='mcq';return true},
+ po(d){const k=P.list[P.i],a=P.a[k]||(P.a[k]={sel:null,rev:false});if(!a.rev)a.sel=a.sel===+d.j?null:+d.j},
+ pr(){const k=P.list[P.i];(P.a[k]||(P.a[k]={sel:null,rev:false})).rev=true},
+ pn(){if(P.i<P.list.length-1)P.i++;else P.done=true},pp(){if(P.i)P.i--},pg(d){P.i=+d.j},
+ psh(){const cur=P.list[P.i];P.list=shuffle(P.list);P.i=P.list.indexOf(cur)},pfin(){P.done=true},
+ pagain(){P.list.forEach(k=>delete P.a[k]);P.i=0;P.done=false},
+ pretry(){P.list=P.list.filter(k=>{const a=P.a[k];return !a||!a.rev||a.sel!==mq(k).ans});P.list.forEach(k=>delete P.a[k]);P.i=0;P.done=false}};
+
+/* ---------- important questions ---------- */
+const iqList=()=>IQ.filter(q=>inUnit(q,I.unit)&&(!I.m||q.m===I.m));
+function stopQT(){if(I.t){clearInterval(I.t.int);I.t=null}}
+function points(q,n,marker){return q.p.map((p,i)=>{const on=i<n;return `<div class="pt ${on?'':'hid'}"><div class="ph"><i>${i+1}</i><span>${on?p[1]:'Step '+(i+1)}</span>${marker?marker(i,p):`<span class="tag">${p[0]} mark${p[0]>1?'s':''}</span>`}</div>${on?`<div class="pb">${p[2]}</div>`:''}</div>`}).join('')}
+function vIq(){if(I.open)return vIqOne(iq(I.open));
+  const L=iqList(),done=L.filter(q=>I.rate[q.id]==='done').length;
+  const chips=`<div class="chips"><button class="chip ${I.unit==='all'?'on':''}" data-a="iu" data-u="all">All units</button>${UN.map(u=>`<button class="chip ${I.unit==u?'on':''}" data-a="iu" data-u="${u}">Unit ${u}</button>`).join('')}
+   <span style="width:1rem"></span>${[[0,'All marks'],[5,'5 marks'],[10,'10 marks']].map(m=>`<button class="chip ${I.m===m[0]?'on':''}" data-a="im" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>`;
+  let out='';UN.forEach(u=>{const qs=L.filter(q=>q.u===u);if(!qs.length)return;out+=`<div class="uh">Unit ${u} · ${UNITS[u]}</div>`+qs.map(q=>`<button class="qrow" data-a="io" data-id="${q.id}"><span class="tg"><span class="tag m">${q.m} marks</span>${srcTag(q)}</span><span class="tx">${q.q}</span><span class="st ${I.rate[q.id]==='done'?'done':I.rate[q.id]==='rev'?'rev':''}">${I.rate[q.id]==='done'?'✔ Can do':I.rate[q.id]==='rev'?'↻ Revise':''}</span></button>`).join('')});
+  return `<div class="ttl"><h1>Important questions</h1><p>${L.length} questions · ${done} marked “can do”</p></div>${chips}
+  <p class="mut" style="margin-top:-.4rem">Write your answer on paper first. Then open the question and compare it step by step.</p>${out}`}
+function vIqOne(q){const L=iqList(),ix=L.findIndex(x=>x.id===q.id),n=I.shown[q.id]||0,all=n>=q.p.length,mins=q.m*3;
+  return `<div class="row" style="margin-bottom:.8rem"><button class="btn" data-a="ib">← All questions</button><span class="sp"></span><button class="btn" data-a="ig" data-d="-1" ${ix>0?'':'disabled'}>← Previous</button><span class="mut">${ix+1} of ${L.length}</span><button class="btn" data-a="ig" data-d="1" ${ix<L.length-1?'':'disabled'}>Next →</button></div>
+  <div class="qbox"><div class="row">${uTag(q)}<span class="tag m">${q.m} marks</span>${srcTag(q)}<span class="sp"></span><span class="clock" id="qclock" style="display:none"></span><button class="btn sm" data-a="it" data-s="${mins*60}">Start a ${mins}-minute timer</button></div>${q.q}</div>
+  <div class="row" style="margin:.9rem 0 .2rem"><button class="btn p" data-a="in" ${all?'disabled':''}>Show next step</button><button class="btn" data-a="ia">Show the full solution</button><button class="btn" data-a="ih" ${n?'':'disabled'}>Hide</button><span class="sp"></span><span class="mut">${n} of ${q.p.length} steps shown</span></div>
+  ${points(q,n)}
+  ${all?`${q.tip?`<div class="tip"><b>In the exam:</b> ${q.tip}</div>`:''}<div class="rate"><b>How did your answer compare?</b><button class="btn ${I.rate[q.id]==='done'?'p':''}" data-a="ir" data-r="done">✔ I can do this</button><button class="btn ${I.rate[q.id]==='rev'?'w':''}" data-a="ir" data-r="rev">↻ I need to revise this</button></div>`:''}`}
+const iact={
+ iu(d){I.unit=d.u},im(d){I.m=+d.m},io(d){I.open=d.id;return true},ib(){stopQT();I.open=null;return true},
+ ig(d){stopQT();const L=iqList(),ix=L.findIndex(x=>x.id===I.open)+ +d.d;if(L[ix])I.open=L[ix].id;return true},
+ in(){I.shown[I.open]=(I.shown[I.open]||0)+1;return 'last'},ia(){I.shown[I.open]=iq(I.open).p.length},ih(){I.shown[I.open]=0},
+ ir(d){I.rate[I.open]=I.rate[I.open]===d.r?null:d.r},
+ it(d){stopQT();I.t={end:Date.now()+d.s*1000};const f=()=>{const c=$('#qclock');if(!c||!I.t)return;const l=(I.t.end-Date.now())/1000;c.style.display='';c.textContent=l<=0?'Time is up':mmss(l);c.classList.toggle('low',l<60);if(l<=0)stopQT()};I.t.int=setInterval(f,500);f();return 'timer'}};
+
+/* ---------- mock exam ---------- */
+const five=u=>IQ.filter(q=>q.m===5&&q.u===u),ten=u=>IQ.filter(q=>q.m===10&&(q.u===u||q.also===u));
+function build(mode,unit){let A=[],B=[],C=[],o;
+  if(mode==='full'){UN.forEach(u=>A.push(...pick(KEYS.filter(k=>k.startsWith(u+'-')&&!A.includes(k)),1)));pick(UN,3).forEach(u=>A.push(...pick(KEYS.filter(k=>k.startsWith(u+'-')&&!A.includes(k)),1)));A=shuffle(A);
+   B=UN.map(u=>pick(five(u),1)[0].id);C=pick(UN,3).sort((a,b)=>a-b).map(u=>pick(IQ.filter(q=>q.m===10&&q.u===u),1)[0].id);
+   o={name:'Full paper',mins:180,needB:6,needC:2}}
+  else if(mode==='unit'){A=pick(KEYS.filter(k=>k.startsWith(unit+'-')),10);B=pick(five(+unit),3).map(q=>q.id);C=pick(ten(+unit),2).map(q=>q.id);o={name:'Unit '+unit+' test',mins:90,needB:2,needC:1,unit:+unit}}
+  else{UN.forEach(u=>A.push(...pick(KEYS.filter(k=>k.startsWith(u+'-')),3)));A=shuffle(A).slice(0,20);o={name:'MCQ sprint',mins:15,needB:0,needC:0}}
+  o.full=A.length+o.needB*5+o.needC*10;o.pass=Math.ceil(o.full*.4);
+  return Object.assign(o,{mode,A,B,C,sel:{},txt:{},onp:{},sc:{},phase:'run',left:o.mins*60,end:Date.now()+o.mins*60000,paused:false,timeup:false})}
+let CLK=null;function stopClock(){clearInterval(CLK);CLK=null}
+function tick(){if(!M||M.phase!=='run'||M.paused)return;M.left=(M.end-Date.now())/1000;const c=$('#xclock');if(c){c.textContent=mmss(M.left);c.classList.toggle('low',M.left<300)}if(M.left<=0){M.timeup=true;finish()}}
+function finish(){stopClock();$('#modal').classList.remove('on');M.phase='review';M.used=M.mins*60-Math.max(0,M.left);VIEW='mock';render(true)}
+function vMock(){if(!M)return vSetup();return M.phase==='run'?vRun():vReview()}
+function vSetup(){return `<div class="ttl"><h1>Mock exam</h1><p>Choose a paper. Every paper is drawn fresh from the question bank.</p></div>
+ <div class="modes">
+  <div class="mode"><h2>Full paper</h2><span class="tag m" style="align-self:flex-start">60 marks · 3 hours</span><ul><li>Group A: 10 MCQs</li><li>Group B: 7 short questions, attempt any 6</li><li>Group C: 3 long questions, attempt any 2</li><li>Questions from every unit, 2 to 8</li></ul><button class="btn p" data-a="ms" data-mode="full">Start the full paper</button></div>
+  <div class="mode"><h2>Unit test</h2><span class="tag m" style="align-self:flex-start">30 marks · 1 hour 30 minutes</span><ul><li>10 MCQs from one unit</li><li>3 short questions, attempt any 2</li><li>2 long questions, attempt any 1</li></ul><select id="mu" aria-label="Unit">${UN.map(u=>`<option value="${u}">Unit ${u} · ${UNITS[u]}</option>`).join('')}</select><button class="btn p" data-a="ms" data-mode="unit">Start the unit test</button></div>
+  <div class="mode"><h2>MCQ sprint</h2><span class="tag m" style="align-self:flex-start">20 marks · 15 minutes</span><ul><li>20 MCQs from all units</li><li>Marked for you at the end</li><li>Good for a quick check before class</li></ul><button class="btn p" data-a="ms" data-mode="sprint">Start the sprint</button></div>
+ </div>
+ <div class="card"><h2>How it works</h2><ol><li><b>Sit the paper like the real exam.</b> Close your notes. Write the Group B and C answers on paper (or type them in the boxes). No answers are shown until you submit.</li><li><b>Submit</b> when you finish, or when the time ends.</li><li><b>Group A is marked for you.</b> For Groups B and C the solution opens step by step with the marks for each step. Give yourself the marks your answer earned, honestly.</li><li><b>Read the result:</b> total, pass or fail (pass mark is 40%), and the units where you lost the most marks.</li></ol>
+ <p class="sm mut" style="margin-bottom:0">This is a practice paper in the TU BCA pattern for Mobile Programming. It is not an official paper, and the marks per step are a guide. Unit 1 is not included.</p></div>`}
+const mOpt=(q,sel,dis)=>`<div class="xo">${q.opts.map((o,j)=>`<button class="opt ${sel===j?'sel':''}" data-a="mo" data-k="${q.k}" data-j="${j}" ${dis?'disabled':''}><b>${LET[j]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
+function wq(id,no){const q=iq(id);return `<div class="xq"><b>${no}.</b><div><div class="qt"><span>${q.q.replace(/ \[\d\+\d\]$/,'')}</span><em>[${(q.q.match(/ \[(\d\+\d)\]$/)||[0,q.m])[1]}]</em></div>
+ <textarea data-t="${id}" placeholder="Write your answer on paper, or type it here.">${esc(M.txt[id]||'')}</textarea>
+ <button class="tog ${M.onp[id]?'on':''}" data-a="mp" data-id="${id}"><i>✓</i>I answered this one on paper</button></div></div>`}
+function vRun(){const nA=M.A.filter(k=>M.sel[k]!=null).length;
+ if(M.paused)return `<div class="card cover"><h1>Paused</h1><p class="mut">The paper is hidden while the clock is stopped. ${mmss(M.left)} left.</p><button class="btn p" data-a="mz">Continue</button></div>`;
+ let n=0;return `<div class="xbar"><b>${M.name}</b><span class="clock" id="xclock">${mmss(M.left)}</span><span class="mut" id="xprog">${prog()}</span><span class="sp"></span><button class="btn" data-a="mz">Pause</button><button class="btn p" data-a="mf">Submit the paper</button></div>
+ <div class="sheet"><div class="hd"><h1>Mobile Programming</h1><p>Practice paper in the TU BCA pattern · ${M.name}${M.unit?' · '+UNITS[M.unit]:''}</p><div class="meta"><span>Full marks: ${M.full}</span><span>Pass marks: ${M.pass}</span><span>Time: ${M.mins>=60?Math.floor(M.mins/60)+' hr'+(M.mins%60?' '+M.mins%60+' min':''):M.mins+' min'}</span></div></div>
+ <p class="sm mut" style="text-align:center">Candidates are required to answer the questions in their own words as far as possible.</p>
+ <div class="grp">Group A</div><p>Attempt all the questions. [${M.A.length} × 1 = ${M.A.length}]</p>
+ ${M.A.map(k=>{const q=mq(k);n++;return `<div class="xq"><b>${n}.</b><div><div class="qt"><span>${esc(q.q)}</span></div>${mOpt(q,M.sel[k])}</div></div>`}).join('')}
+ ${M.B.length?`<div class="grp">Group B</div><p>Attempt any ${M.needB==6?'SIX':'TWO'} questions. [${M.needB} × 5 = ${M.needB*5}]</p>${M.B.map(id=>wq(id,++n)).join('')}`:''}
+ ${M.C.length?`<div class="grp">Group C</div><p>Attempt any ${M.needC==2?'TWO':'ONE'} question${M.needC>1?'s':''}. [${M.needC} × 10 = ${M.needC*10}]</p>${M.C.map(id=>wq(id,++n)).join('')}`:''}
+ </div><div class="row" style="justify-content:center;margin-top:1.2rem"><button class="btn p" data-a="mf">Submit the paper</button></div>`}
+const tried=id=>!!(M.onp[id]||(M.txt[id]||'').trim());
+function prog(){const a=M.A.filter(k=>M.sel[k]!=null).length;return `Group A ${a}/${M.A.length}`+(M.B.length?` · B ${M.B.filter(tried).length}/${M.needB} · C ${M.C.filter(tried).length}/${M.needC}`:'')}
+/* marking */
+const qsc=id=>(M.sc[id]||[]).reduce((a,b)=>a+(b||0),0);
+const marked=id=>{const s=M.sc[id]||[];return iq(id).p.every((p,i)=>s[i]!=null)};
+const best=(ids,need)=>ids.map((id,i)=>[qsc(id),-i,id]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]).slice(0,need).map(x=>x[2]);
+function totals(){const a=M.A.filter(k=>M.sel[k]===mq(k).ans).length,cb=best(M.B,M.needB),cc=best(M.C,M.needC),b=cb.reduce((s,id)=>s+qsc(id),0),c=cc.reduce((s,id)=>s+qsc(id),0);
+ const todo=[...M.B,...M.C].filter(id=>tried(id)&&!marked(id)).length;
+ const un={};UN.forEach(u=>un[u]=[0,0]);M.A.forEach(k=>{const q=mq(k);un[q.u][1]++;if(M.sel[k]===q.ans)un[q.u][0]++});[...cb,...cc].forEach(id=>{const q=iq(id);un[q.u][1]+=q.m;un[q.u][0]+=qsc(id)});
+ return {a,b,c,t:a+b+c,todo,un,counted:[...cb,...cc]}}
+function scoreHTML(){const T=totals(),wr=M.B.length>0,ok=T.t>=M.pass;
+ const v=T.todo?`<span class="verdict wait">${T.todo} written answer${T.todo>1?'s':''} still to mark</span>`:`<span class="verdict ${ok?'pass':'fail'}">${ok?'PASS':'NOT YET A PASS'}</span>`;
+ const weak=UN.filter(u=>T.un[u][1]).map(u=>[u,pct(T.un[u][0],T.un[u][1])]).sort((a,b)=>a[1]-b[1]);
+ return `<div class="res"><div><div class="big">${T.t}<small> / ${M.full}</small></div><div style="margin-top:.5rem">${v}</div><p class="sm mut" style="margin:.4rem 0 0">Pass mark ${M.pass} · time used ${mmss(M.used)}${M.timeup?' · time ran out':''}</p></div>
+ <div><table><tr><th>Group</th><th>Your marks</th><th>Out of</th></tr><tr><td>A · MCQ (marked for you)</td><td><b>${T.a}</b></td><td>${M.A.length}</td></tr>${wr?`<tr><td>B · best ${M.needB} of ${M.B.length}</td><td><b>${T.b}</b></td><td>${M.needB*5}</td></tr><tr><td>C · best ${M.needC} of ${M.C.length}</td><td><b>${T.c}</b></td><td>${M.needC*10}</td></tr>`:''}</table></div></div>
+ ${M.unit?'':`<h2 style="margin-top:1rem">Unit by unit</h2><table class="prog">${weak.map(w=>`<tr><td><b>Unit ${w[0]}</b> · ${UNITS[w[0]]}</td><td><span class="bar ${w[1]<40?'low':''}"><i style="width:${w[1]}%"></i></span>${T.un[w[0]][0]} / ${T.un[w[0]][1]}</td><td>${w[1]<40?'<b style="color:var(--bad)">Weak: revise</b>':w[1]<70?'Needs practice':'Good'}</td><td><button class="btn sm" data-a="hu" data-u="${w[0]}">Practise</button></td></tr>`).join('')}</table>${T.todo?'<p class="sm mut">The unit figures change as you mark your written answers.</p>':''}`}`}
+function vReview(){let n=0;const wr=M.B.length>0;
+ const A=M.A.map(k=>{const q=mq(k),s=M.sel[k],ok=s===q.ans;n++;return `<div class="ar ${s==null?'na':ok?'ok':''}"><i>${s==null?'–':ok?'✓':'✗'}</i><div><b>${n}. ${esc(q.q)}</b><br>${s==null?'Not answered. ':ok?'':`You chose ${LET[s]}: ${esc(q.opts[s])}. `}Answer: <b>${LET[q.ans]}: ${esc(q.opts[q.ans])}</b><br><span class="mut">${esc(q.why)}</span></div></div>`}).join('');
+ const W=(ids,g)=>ids.map(id=>{const q=iq(id);n++;const t=tried(id);
+  return `<details class="rv" ${t&&!marked(id)&&!W.o?(W.o=1,'open'):''}><summary><span>${n}. ${q.q.replace(/ \[\d\+\d\]$/,'')} <span class="mut sm">${t?'':'(not attempted)'}</span></span><em id="sc-${id}">${qsc(id)} / ${q.m}</em></summary><div>
+  ${(M.txt[id]||'').trim()?`<div class="sm mut">Your typed answer</div><div class="yours">${esc(M.txt[id])}</div>`:''}
+  <p class="sm mut">Compare your answer with each step and give yourself the marks it earned.</p>
+  ${points(q,q.p.length,(i,p)=>`<span class="mk" data-id="${id}" data-i="${i}">${Array.from({length:p[0]+1},(_,v)=>`<button class="${(M.sc[id]||[])[i]===v?'on':''} ${v?'':'z'}" data-a="mk" data-v="${v}" aria-label="${v} marks">${v}</button>`).join('')}</span>`)}
+  ${q.tip?`<div class="tip"><b>In the exam:</b> ${q.tip}</div>`:''}</div></details>`}).join('');
+ return `<div class="ttl"><h1>Your result</h1><p>${M.name}</p></div><div class="card" id="score">${scoreHTML()}</div>
+ <div class="row" style="margin:1rem 0"><button class="btn p" data-a="mn">Sit another paper</button><button class="btn" data-a="v" data-v="iq">Open the question bank</button></div>
+ ${wr?`<h2 class="uh">Mark your written answers</h2><p class="mut">Only your best ${M.needB} in Group B and best ${M.needC} in Group C are counted, as in the exam.</p><div class="uh" style="font-size:1rem">Group B · 5 marks each</div>${W(M.B)}<div class="uh" style="font-size:1rem">Group C · 10 marks each</div>${W(M.C)}`:''}
+ <h2 class="uh">Group A · your answers</h2><div class="card">${A}</div>`}
+const mact={
+ ms(d){const u=$('#mu');M=build(d.mode,u?u.value:2);stopClock();CLK=setInterval(tick,500);return true},
+ mo(d){M.sel[d.k]=M.sel[d.k]===+d.j?null:+d.j;const box=$$(`[data-k="${d.k}"]`);box.forEach(b=>b.classList.toggle('sel',M.sel[d.k]===+b.dataset.j));$('#xprog').textContent=prog();return 'none'},
+ mp(d,el){M.onp[d.id]=!M.onp[d.id];el.classList.toggle('on',M.onp[d.id]);$('#xprog').textContent=prog();return 'none'},
+ mz(){if(M.paused){M.paused=false;M.end=Date.now()+M.left*1000}else{M.left=(M.end-Date.now())/1000;M.paused=true}return true},
+ mf(){const a=M.A.filter(k=>M.sel[k]==null).length,b=Math.max(0,M.needB-M.B.filter(tried).length),c=Math.max(0,M.needC-M.C.filter(tried).length);
+  const miss=[a?`${a} MCQ${a>1?'s':''} not answered`:'',b?`${b} more Group B answer${b>1?'s':''} expected`:'',c?`${c} more Group C answer${c>1?'s':''} expected`:''].filter(Boolean);
+  modal('Submit the paper?',(miss.length?`<p><b>Check first:</b> ${miss.join(' · ')}.</p><p class="sm mut">If you wrote on paper, tick “I answered this one on paper” so the question is counted.</p>`:'<p>All questions are answered.</p>')+`<p>${mmss((M.end-Date.now())/1000)} left on the clock. You cannot change answers after submitting.</p>`,[['Keep working',()=>{}],['Submit',()=>{M.left=(M.end-Date.now())/1000;finish()}]]);return 'none'},
+ mk(d,el){const w=el.parentNode,id=w.dataset.id,i=+w.dataset.i;(M.sc[id]||(M.sc[id]=[]))[i]=+d.v;$$('button',w).forEach(b=>b.classList.toggle('on',b===el));$('#sc-'+id).textContent=qsc(id)+' / '+iq(id).m;$('#score').innerHTML=scoreHTML();return 'none'},
+ mn(){M=null;return true}};
+
+/* ---------- events ---------- */
+const ACT=Object.assign({v(d){nav(d.v);return 'none'}},pact,iact,mact);
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const f=ACT[el.dataset.a];if(!f)return;if(el.tagName==='BUTTON'&&el.closest('summary'))e.preventDefault();
+  const r=f(el.dataset,el);if(r==='none'||r==='timer')return;render(r===true);
+  if(r==='last'){const p=$$('.pt:not(.hid)').pop();if(p&&p.scrollIntoView)p.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  if(VIEW==='iq'&&I.open&&I.t){const c=$('#qclock');if(c){c.style.display='';c.textContent=mmss((I.t.end-Date.now())/1000)}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.t&&M){M.txt[t.dataset.t]=t.value;const x=$('#xprog');if(x)x.textContent=prog()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'||t.tagName==='SELECT'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('#modal').classList.contains('on'))return;
+  if(e.key==='f'||e.key==='F'){fs();return}
+  if(VIEW==='mcq'&&!P.done&&P.list.length){const k=P.list[P.i],a=P.a[k]||{},j=LET.indexOf(e.key.toUpperCase()),n='1234'.indexOf(e.key);let hit=true;
+   if((j>=0||n>=0)&&!a.rev)pact.po({j:j>=0?j:n});else if(e.key==='Enter'||e.key===' '){a.rev?pact.pn():pact.pr()}else if(e.key==='ArrowRight')pact.pn();else if(e.key==='ArrowLeft')pact.pp();else hit=false;
+   if(hit){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();render()}}
+  else if(VIEW==='iq'&&I.open&&!(t&&t.tagName==='BUTTON')){if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if((I.shown[I.open]||0)<iq(I.open).p.length){iact.in();render()}}}});
+function fs(){const d=document;if(d.fullscreenElement)d.exitFullscreen&&d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{})}
+$('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)nav(b.dataset.v)});
+$('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){ZM=Math.min(1.5,Math.max(.7,ZM+ +b.dataset.z));fit()}else fs()});
+window.addEventListener('beforeunload',e=>{if(M&&M.phase==='run'){e.preventDefault();e.returnValue=''}});
+render();
+
+</script>
+</body></html>
