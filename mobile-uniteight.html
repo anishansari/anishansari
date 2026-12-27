@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 8 · Introduction to iOS Programming</title>
+<style>
+:root{--bg:#0a1018;--pan:#0f1824;--pan2:#152233;--line:#243850;--ink:#e2ebf5;--mut:#8497ae;--g:#3ddc84;--g2:rgba(61,220,132,.15);--b:#4ea8ff;--y:#ffc552;--v:#b48cff;--r:#ff6b6b;--code:#0a121c;
+--fm:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;--fd:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{--bg:#eef2f6;--pan:#fff;--pan2:#f3f6fa;--line:#d2dce7;--ink:#14202d;--mut:#5a6c82;--g:#0c8f4f;--g2:rgba(12,143,79,.12);--b:#1a73e8;--y:#a86a00;--v:#6d3fd6;--r:#d93025;--code:#f6f8fb}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fd);display:grid;grid-template-rows:54px 1fr 58px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--pan)}
+.logo{font-weight:800;letter-spacing:.06em}.logo i{font-style:normal;color:var(--g)}
+.sub{color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:6px 12px;font-size:13px}
+.pill:hover{border-color:var(--g)}
+main{position:relative;overflow:hidden}
+.sl{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:26px;padding:22px 30px;overflow:auto;align-items:start}
+.sl.wide{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.sl.on{display:grid;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.kick{font:700 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15;margin:6px 0 12px}
+h3{margin:0 0 6px;font-size:15px}
+p{margin:0 0 10px}.mu{color:var(--mut)}.sm{font-size:13.5px}
+ul.pt{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.pt li{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:8px;padding:9px 12px}
+[data-s]{opacity:.16;transition:opacity .35s}[data-s].show{opacity:1}
+[data-s].now{border-color:var(--g);box-shadow:0 0 0 2px var(--g2)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:7px 13px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--g)}.btn.on,.btn.pri{background:var(--g);border-color:var(--g);color:#04130a}
+.tag{font:700 10.5px var(--fm);letter-spacing:.06em;border:1px dashed var(--y);color:var(--y);border-radius:4px;padding:1px 6px;text-transform:uppercase;vertical-align:middle}
+.say{background:var(--g2);border:1px solid var(--g);border-radius:10px;padding:10px 13px;min-height:62px}
+.stage{display:grid;gap:12px;align-content:start}
+/* phone */
+.phone{width:260px;height:500px;border-radius:30px;background:#05080c;border:2px solid #34465c;padding:9px;flex:none;box-shadow:0 18px 50px rgba(0,0,0,.45);margin:0 auto}
+.ph-in{height:100%;border-radius:22px;overflow:hidden;background:#fff;color:#1b1f24;display:grid;grid-template-rows:20px 44px 1fr;position:relative;font:14px/1.3 Roboto,system-ui,sans-serif}
+.ph-sb{background:#0a6b3b;color:#d9f5e6;font-size:10px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.ph-ab{background:#0f9d58;color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;padding:0 14px}
+.ph-sc{overflow:auto;background:#fff;position:relative}
+.ph-sc.hl{outline:3px dashed #ff9800;outline-offset:-3px}
+.lr{padding:11px 14px;border-bottom:1px solid #d7dbe0;display:flex;gap:10px;align-items:center;cursor:pointer;transition:background .2s}
+.lr:active,.lr.tap{background:#dff5e9}
+.lr.new{animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateX(30px)}}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.lr small{display:block;color:#6b7480;font-size:12px}
+.toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#323232;color:#fff;border-radius:18px;padding:7px 16px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.empty{color:#9aa3ad;text-align:center;padding:40px 16px;font-size:13px}
+/* code */
+pre.code{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 0;font:12.5px/1.6 var(--fm);overflow:auto;max-height:420px}
+pre.code div{padding:0 12px;white-space:pre;border-left:3px solid transparent;min-width:max-content}
+pre.code div.cur{background:var(--g2);border-left-color:var(--g)}
+.k{color:#c792ea}.s{color:#9fd68a}.c{color:var(--mut);font-style:italic}.t{color:#7fc4ff}.a{color:#f6b26b}
+:root[data-theme=light] .k{color:#7c3aed}:root[data-theme=light] .s{color:#18794e}:root[data-theme=light] .t{color:#1a73e8}:root[data-theme=light] .a{color:#b45309}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-bottom:0;background:var(--pan);border-radius:8px 8px 0 0;padding:5px 11px;font:12px var(--fm);color:var(--mut)}
+.tabs button.on{background:var(--code);color:var(--ink);border-color:var(--g)}
+.arg{border-bottom:2px dashed var(--y);cursor:pointer;padding:0 2px;border-radius:3px}.arg:hover,.arg.on{background:var(--y);color:#1a1200}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--pan2)}td:first-child{font-family:var(--fm);font-size:12.5px;white-space:nowrap}
+tr.hot td{background:var(--g2)}
+/* 3D scene */
+.w3{height:470px;perspective:1300px;background:radial-gradient(ellipse at 50% 70%,rgba(61,220,132,.12),transparent 70%);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;position:relative}
+.world{position:absolute;left:50%;top:50%;width:680px;height:400px;margin:-200px 0 0 -340px;transform-style:preserve-3d;transition:transform .15s}
+.p3{position:absolute;transform-style:preserve-3d;background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:10px;transition:border-color .3s,box-shadow .3s,opacity .4s}
+.p3.hot{border-color:var(--g);box-shadow:0 0 26px rgba(61,220,132,.45)}
+.p3 h4{margin:0 0 6px;font:700 12px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.cell{display:flex;gap:8px;align-items:center;font:13px var(--fm);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-bottom:5px;background:var(--pan2);transition:.3s}
+.cell b{color:var(--y);width:22px}.cell.used{opacity:.45}.cell.cur{border-color:var(--y);box-shadow:0 0 0 2px rgba(255,197,82,.3)}
+.tok{position:absolute;z-index:5;background:var(--y);color:#1a1200;font:700 13px var(--fm);border-radius:6px;padding:5px 10px;transition:left .7s ease-in-out,top .7s ease-in-out,background .3s,border-radius .3s,width .3s;opacity:0;transform:translateZ(60px);white-space:nowrap}
+.tok.row{background:#fff;color:#1b1f24;border-radius:2px;border-bottom:2px solid #cfd5db;font:600 13px Roboto,system-ui,sans-serif;width:150px}
+.mini{width:176px;height:330px;background:#05080c;border-radius:20px;padding:6px}.mini .ph-in{grid-template-rows:14px 30px 1fr;border-radius:15px;font-size:13px}.mini .ph-ab{font-size:13px}.mini .lr{padding:7px 10px}
+.gear{width:54px;height:54px;border-radius:50%;border:5px dashed var(--g);margin:6px auto;display:grid;place-items:center;font-weight:800;color:var(--g)}
+.gear.spin{animation:spin 1.2s linear}@keyframes spin{to{transform:rotate(360deg)}}
+.w3 .hint{position:absolute;right:10px;bottom:8px;font:11px var(--fm);color:var(--mut)}
+/* controls */
+.ctl{display:grid;gap:10px}.ctl label{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);padding:0}.sw.on{outline:3px solid var(--g);outline-offset:2px}
+input[type=range]{accent-color:var(--g);flex:1;min-width:120px}
+input[type=text]{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font-family:var(--fm);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.vars{font:13px var(--fm);display:grid;gap:4px}.vars div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0}.vars span{color:var(--mut)}
+.qz button{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:9px 12px}
+.qz button.ok{background:var(--g);color:#04130a;border-color:var(--g)}.qz button.no{background:var(--r);color:#fff;border-color:var(--r)}
+footer{display:flex;align-items:center;gap:12px;padding:0 18px;border-top:1px solid var(--line);background:var(--pan)}
+#dots{display:flex;gap:5px;flex:1;justify-content:center}#dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0}#dots button.on{background:var(--g)}#dots button.done{background:var(--mut)}
+#cnt{font:12px var(--fm);color:var(--mut);min-width:150px}
+@media(max-width:940px){.sl,.sl.wide{grid-template-columns:1fr;padding:16px}.two{grid-template-columns:1fr}body{font-size:15px}#cnt{min-width:0}}
+.sl.full{grid-template-columns:1fr}
+.lead{font-size:1.12em;color:var(--mut);max-width:60em}
+.secs{display:flex;gap:5px;flex-wrap:wrap}.secs button{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--mut)}
+.secs button.on{border-color:var(--g);color:var(--ink);background:var(--g2)}
+#dots{gap:3px}#dots button{width:13px}
+.q5{display:grid;gap:8px}.q5 .q{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 12px}
+.q5 .q>b:first-child{display:block;font:700 11.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.q5 .q.now{box-shadow:0 0 0 2px var(--g2)}
+.chk{font:700 10.5px var(--fm);letter-spacing:.06em;border:1px dashed var(--r);color:var(--r);border-radius:4px;padding:1px 6px;text-transform:uppercase;vertical-align:middle}
+.ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.icl{width:40px;height:40px;border-radius:9px;background:#3ddc84;flex:none;position:relative}.icl::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;opacity:.9}
+.gv{display:grid;padding:6px}.gc{padding:10px 4px;text-align:center;cursor:pointer;border-radius:4px;display:grid;justify-items:center;gap:2px}.gc.tap,.gc:active{background:#dff5e9}.gc small{color:#6b7480;font-size:11.5px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sec-c{cursor:pointer;transition:.15s}.sec-c:hover{border-color:var(--g);transform:translateY(-2px)}.sec-c b{color:var(--g);font:700 12px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow span{border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--pan)}.flow i{font-style:normal;color:var(--g);font-weight:800}
+.dp{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:8px;min-width:0}.dp h4{margin:0 0 6px;font:700 11.5px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.bad{background:#ffe3e3!important}.bad small{color:#c62828!important}
+.rowprev{position:relative;height:96px;background:#fff;border-radius:8px;border:2px solid var(--line);overflow:hidden;color:#1b1f24}
+.rowprev>*{position:absolute;transition:left .35s,top .35s}
+.bar{height:22px;border-radius:5px;background:var(--g);transition:width .5s;min-width:4px}.bar.r{background:var(--r)}
+.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cnt div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.cnt b{display:block;font:700 22px var(--fm);color:var(--g)}.cnt .r b{color:var(--r)}.cnt span{font-size:12.5px;color:var(--mut)}
+.rvscreen{position:absolute;left:70px;top:62px;width:230px;height:322px;border:3px solid #dfe6ee;border-radius:6px;background:rgba(255,255,255,.04);transform-style:preserve-3d}
+.rvscreen::before{content:"the screen";position:absolute;left:0;top:-22px;font:700 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.vh{position:absolute;left:6px;right:6px;height:40px;border-radius:6px;background:#fff;color:#1b1f24;display:flex;align-items:center;gap:8px;padding:0 8px;font:600 14px Roboto,system-ui,sans-serif;border-left:8px solid var(--c);transform:translateZ(24px);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.vh i{font:700 10.5px var(--fm);font-style:normal;background:var(--c);color:#fff;border-radius:4px;padding:1px 5px}
+.vh.off{opacity:.42}.vh.bind{animation:bind .6s}@keyframes bind{from{background:#ffe082}}
+.rlog div{font:12.5px var(--fm);border-left:3px solid var(--g);padding:2px 8px;margin-bottom:4px;background:var(--pan2)}.rlog div.b{border-color:var(--y)}.rlog div.n{border-color:var(--b)}
+.part{cursor:pointer}.part.on{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,197,82,.3)}
+.obj{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:10px;align-items:center;transition:.3s}.obj.hot{border-color:var(--y)}.obj small{display:block;color:var(--mut)}
+.ins input{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:13px var(--fm);width:100%}
+.ex li{margin:5px 0}
+@media(max-width:940px){.g3{grid-template-columns:1fr}.secs{display:none}}
+/* touch / smart board */
+html{overflow:hidden}body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{user-select:none;-webkit-user-select:none}
+.btn{min-height:40px}.pill{min-height:36px}footer .btn{min-width:128px;min-height:44px;font-size:15px}
+#dots button{width:15px;height:16px;border-radius:5px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--g);flex:none}
+input[type=range]{height:30px}.sw{width:32px;height:32px}
+.tabs button{padding:8px 12px}.secs button{padding:7px 12px}.arg{padding:3px 4px}
+.qz button{min-height:44px}.lr{min-height:42px}
+.w3{user-select:none;-webkit-user-select:none}
+select.btn{background:var(--pan2)}
+.zm{display:flex;align-items:center;gap:4px}.zm span{font:12px var(--fm);color:var(--mut);min-width:40px;text-align:center}
+/* fit at 1440 x 810 */
+.sl{padding:14px 26px 10px;gap:22px}.sl.q5s{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+h1{font-size:clamp(22px,2.2vw,30px);margin:4px 0 8px}p{margin:0 0 8px}
+.say{min-height:52px;padding:8px 12px}.card{padding:10px 12px}.stage{gap:10px}
+.q5{gap:6px}.q5 .q{padding:6px 11px;font-size:15px;line-height:1.42}
+ul.pt{gap:6px}ul.pt li{padding:7px 11px}
+.secs button{color:var(--ink);opacity:.75}.secs button.on{opacity:1}
+.objs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.objs2 .obj{padding:4px 8px}.objs2 .icl{width:30px;height:30px}.objs2 .icl::after{inset:8px}
+.ex{columns:2;column-gap:34px}.ex li{break-inside:avoid;margin:0 0 7px}
+.cnt4{grid-template-columns:repeat(4,minmax(0,1fr))}.cnt4 b{font-size:20px}.cnt4 span{font-size:11.5px;line-height:1.25;display:block}
+.lowcode pre.code{max-height:330px}
+@media(max-width:940px){.sl.q5s{grid-template-columns:1fr}.ex{columns:1}.cnt4{grid-template-columns:1fr 1fr}.objs2{grid-template-columns:1fr}}
+.gc.new{animation:pop .45s}
+.oldb{border:1px dashed var(--r);border-radius:8px;padding:6px 10px;font-size:13.5px;background:rgba(255,107,107,.07);margin-top:6px}.oldb>b{display:block;font-weight:600}.oldb>div{color:var(--mut)}
+.oldb>div b{color:var(--ink)}
+.tipb{border-left:3px solid var(--y);background:var(--pan);border-radius:0 8px 8px 0;padding:6px 10px;font-size:13.5px;margin:6px 0 0}
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan)}
+.win .tb{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--pan2);border-bottom:1px solid var(--line);font:12px var(--fm);color:var(--mut)}
+.win .tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.win .tb i:nth-child(2){background:#febc2e}.win .tb i:nth-child(3){background:#28c840}
+.win .bd{padding:12px;min-height:150px;font-size:14px}
+.mb{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:5px 12px;background:var(--pan2);margin:3px}
+.mb.hot{border-color:var(--g);background:var(--g);color:#04130a;font-weight:700;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--g2)}}
+.fld{display:block;border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin:4px 0;background:var(--code);font:13px var(--fm)}
+.dbt{font-family:var(--fm);font-size:13px}.dbt td,.dbt th{padding:4px 8px}.dbt tr.cur td{background:rgba(255,197,82,.25)}.dbt tr.new td{animation:bind .9s}.dbt td:first-child{white-space:nowrap}
+.frm{padding:8px 10px;display:grid;gap:6px}.frm input{border:0;border-bottom:2px solid #9aa3ad;padding:5px 2px;font:14px Roboto,system-ui,sans-serif;background:none;color:#1b1f24;width:100%;min-width:0}
+.frm input:focus{outline:0;border-color:#0f9d58}.frm .bts{display:flex;gap:5px;flex-wrap:wrap}
+.frm button{background:#d6d7d7;border:0;border-radius:3px;padding:7px 9px;font:600 12px Roboto,system-ui,sans-serif;text-transform:uppercase;color:#1b1f24;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.frm button:active{background:#bdbdbd}
+.crash{position:absolute;inset:0;background:rgba(0,0,0,.75);color:#fff;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;z-index:4}
+.crash b{display:block;font-size:15px;margin-bottom:6px}.crash button{margin-top:10px;background:#fff;color:#111;border:0;border-radius:4px;padding:6px 12px}
+.logc{background:#05070f;color:#cfe3d4;font:12px/1.5 var(--fm);padding:8px 10px;border-radius:8px;min-height:74px;max-height:150px;overflow:auto;white-space:pre-wrap;border:1px solid var(--line)}
+.logc .e{color:#fda4af}.logc .g{color:#86efac}.logc .y{color:#fde68a}
+.lane{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:5px 0}.lane b{font:600 12.5px var(--fm)}
+.lane div{height:30px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);position:relative;overflow:hidden}
+.lane div i{position:absolute;top:0;bottom:0;left:0;background:var(--b);opacity:.75;width:0}
+.node3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center}.node3>div{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;min-height:64px;transition:.3s}
+.node3>div.hot{border-color:var(--g);box-shadow:0 0 18px rgba(61,220,132,.4)}.node3>i{font-style:normal;color:var(--mut);font-size:20px;transition:.3s}.node3>i.hot{color:var(--g)}
+.jt{font:13.5px/1.7 var(--fm);background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto}
+.jt .jk{color:#7fc4ff}.jt .jv{color:#9fd68a}.jt .jp{color:#f6b26b;font-weight:700}.jt .hot{background:rgba(255,197,82,.3);border-radius:3px}
+.acc>div{border:1px solid var(--line);border-radius:8px;background:var(--pan);margin-bottom:6px;overflow:hidden}.acc h4{margin:0;padding:8px 12px;cursor:pointer;font-size:14.5px;display:flex;justify-content:space-between}.acc p{margin:0;padding:0 12px 9px;font-size:14px;color:var(--mut);display:none}.acc .open p{display:block}.acc .open{border-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:6px 13px;font-size:13.5px}.chips button.on{border-color:var(--g);background:var(--g2)}
+.map{background:#dfe9d8;border-radius:0;height:100%;width:100%;display:block}
+/* iPhone */
+.iph{width:250px;height:500px;border-radius:38px;background:#111;border:2px solid #444;padding:10px;flex:none;margin:0 auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.iph-in{height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#111;position:relative;font:15px/1.3 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;display:grid;grid-template-rows:30px 1fr}
+.iph-sb{display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600}
+.iph-sc{position:relative;overflow:hidden}
+.ibtn{color:#007aff;background:none;border:0;font:17px -apple-system,Arial,sans-serif;padding:8px 12px}
+.ibtn:active{opacity:.4}
+.itf{border:1px solid #c7c7cc;border-radius:6px;padding:7px 9px;font:15px -apple-system,Arial,sans-serif;width:100%;background:#fff;color:#111}
+.isw{width:51px;height:31px;border-radius:16px;background:#e9e9ea;border:0;position:relative;transition:.2s;padding:0}.isw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:.2s}.isw.on{background:#34c759}.isw.on::after{left:22px}
+.iseg{display:flex;background:#eeeef0;border-radius:8px;padding:2px}.iseg button{flex:1;border:0;background:none;border-radius:6px;padding:5px;font:13px -apple-system,Arial,sans-serif;color:#111}.iseg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+.itab{position:absolute;left:0;right:0;bottom:0;height:50px;border-top:1px solid #c7c7cc;background:#f7f7f7;display:flex}.itab button{flex:1;border:0;background:none;color:#8e8e93;font:11px -apple-system,Arial,sans-serif}.itab button.on{color:#007aff}
+.xc{display:grid;grid-template-columns:150px 1fr 170px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan);min-height:330px;font-size:13px}
+.xc>div{padding:8px;border-right:1px solid var(--line);min-width:0}.xc>div:last-child{border:0}.xc h5{margin:0 0 6px;font:700 11px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.xc .f{padding:4px 6px;border-radius:5px;cursor:pointer;font-family:var(--fm);font-size:12px}.xc .f.on{background:var(--g2);color:var(--ink)}
+.canvas{position:relative;background:#fff;border:2px solid #9aa3ad;border-radius:18px;width:170px;height:300px;margin:4px auto;color:#111;overflow:hidden}
+.canvas .lb{position:absolute;white-space:nowrap;font:15px -apple-system,Arial,sans-serif;transition:left .4s,top .4s}
+.canvas .gl{position:absolute;background:#ff9500;opacity:.9}
+.tree div{padding:4px 8px;border-radius:6px;cursor:pointer;font:13px var(--fm)}.tree div.on{background:var(--g2);outline:1px solid var(--g)}
+.vbox{position:absolute;border:2px solid;border-radius:6px;transition:.25s;font:10.5px var(--fm);padding:2px 4px}
+.bits{display:flex;gap:3px}.bits button,.bits span{width:30px;height:34px;border-radius:5px;border:1px solid var(--line);background:var(--pan2);font:700 15px var(--fm);display:grid;place-items:center;padding:0}.bits .one{background:var(--g);color:#04130a;border-color:var(--g)}
+.btab td,.btab th{font-family:var(--fm);font-size:13px;padding:4px 8px}
+@media(max-width:940px){.xc{grid-template-columns:1fr}.node3{grid-template-columns:1fr}.node3>i{display:none}}
+.chk7{display:flex;gap:8px;align-items:center;font-size:14px;padding:2px 0}
+.exq{border:1px solid var(--y);border-left:5px solid var(--y);border-radius:8px;padding:8px 12px;background:var(--pan)}
+.exq small{display:block;font:700 11px var(--fm);letter-spacing:.06em;color:var(--y);text-transform:uppercase;margin-bottom:2px}
+details.xd{border:1px solid var(--line);border-radius:8px;background:var(--pan);margin-bottom:6px}
+details.xd[open]{border-color:var(--g)}
+details.xd summary{padding:8px 12px;cursor:pointer;font-weight:600;font-size:14.5px}
+details.xd summary small{color:var(--y);font:700 11px var(--fm);margin-left:6px}
+details.xd>div{padding:0 12px 9px;font-size:14px}
+.sheet{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:150px}
+.sheet h3{color:var(--g)}.sheet p{margin:0 0 6px}
+.xtip{border-left:3px solid var(--y);background:var(--pan);border-radius:0 8px 8px 0;padding:6px 10px;font-size:13.5px;margin:8px 0 0}
+.exq b{font-weight:600;font-size:14.5px;line-height:1.4;display:block}
+.sl .exq+ul.pt li{padding:4px 10px;line-height:1.38}
+</style>
+</head>
+<body>
+<header><div class="logo">iOS <i>UNIT 8</i></div><div class="sub">Introduction to iOS Programming</div><div class="secs" id="secs"></div><div class="zm"><button class="pill" id="zmM" title="Smaller">A−</button><span id="zmV">100%</span><button class="pill" id="zmP" title="Larger">A+</button></div><button class="pill" id="fsB" title="Full screen (F)">⛶ Full screen</button><button class="pill" id="theme">◐ Theme</button></header>
+<main id="deck"></main>
+<footer><button class="btn" id="prev">‹ Back</button><span id="cnt"></span><div id="dots"></div><button class="btn pri" id="next">Next ›</button></footer>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ADDED='';
+/* ---------- code highlighting ---------- */
+function hl(l){const xml=/^\s*(<|android:|xmlns|\/>)/.test(l);
+  const re=xml?/("[^"]*")|(android:\w+|xmlns:android)|(<\/?[\w.?]+|\??\/?>)/g:/(\/\/.*$)|("[^"]*")|\b(public|class|extends|protected|void|new|int|long|return|super|this)\b|(@Override)/g,cls=xml?['s','a','t']:['c','s','k','a'];
+  let o='',i=0,m;while((m=re.exec(l))){o+=esc(l.slice(i,m.index));o+='<span class="'+cls[m.slice(1).findIndex(x=>x!==undefined)]+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(l.slice(i))}
+const code=(src,id)=>`<pre class="code"${id?` id="${id}"`:''}>${src.split('\n').map((l,i)=>`<div data-l="${i}">${hl(l)||' '}</div>`).join('')}</pre>`;
+const mark=(pre,txt)=>{$$('div',pre).forEach(d=>d.classList.toggle('cur',!!txt&&[].concat(txt).some(t=>d.textContent.includes(t))));const c=$('.cur',pre);if(c&&c.scrollIntoView&&pre.scrollHeight>pre.clientHeight)pre.scrollTop=Math.max(0,c.offsetTop-90)};
+/* ---------- phone ---------- */
+const phone=(id,title,cls)=>`<div class="phone ${cls||''}" id="${id}"><div class="ph-in"><div class="ph-sb"><span>9:41</span><span>▮▮▮ ◍</span></div><div class="ph-ab">${title}</div><div class="ph-sc"></div><div class="toast"></div></div></div>`;
+const COL=['#e91e63','#3f51b5','#009688','#ff9800','#795548','#607d8b','#9c27b0','#4caf50'];
+function toast(ph,t){const e=$('.toast',ph);e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+const simpleRows=(a,st)=>a.map((n,i)=>`<div class="lr" data-i="${i}" style="${st||''}">${esc(n)}</div>`).join('');
+const NAMES=['Ram','Shyam','Hari','Sita','Gita','Rita'];
+
+const SL=[];const S=o=>SL.push(o);
+/* ---------- shared pieces for the full chapter ---------- */
+const CHECK='';
+const QN=['What is it?','What problem does it solve?','Why do we need it?','Real-life examples','How does it work?'],QC=['var(--g)','var(--r)','var(--y)','var(--b)','var(--v)'];
+const Q5=a=>`<div class="q5">${a.map((t,i)=>`<div class="q" data-s="${i+1}" style="--c:${QC[i]}"><b>${i+1} · ${QN[i]}</b><div>${t}</div></div>`).join('')}</div>`;
+const PEOPLE=[['Ram','Birtamode'],['Shyam','Kathmandu'],['Hari','Pokhara'],['Gita','Birtamode'],['Sita','Kathmandu']];
+const icl='<span class="icl"></span>';
+const crow=(i,t,d,x)=>`<div class="lr${x||''}" data-i="${i}">${icl}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></div>`;
+const gcell=(i,t,d)=>`<div class="gc" data-i="${i}">${icl}<b>${esc(t)}</b><small>${esc(d)}</small></div>`;
+function tabsBox(el,id,files,src){const box=$('#'+id,el),ks=Object.keys(files);box.innerHTML=`<div class="tabs">${ks.map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div><div class="cb"></div>`;
+  const api={cur:ks[0],show(f,m){api.cur=f;$$('.tabs button',box).forEach(b=>b.classList.toggle('on',b.dataset.f===f));$('.cb',box).innerHTML=code(src?src(f):files[f]);mark($('pre',box),m)},refresh(m){api.show(api.cur,m)}};
+  $$('.tabs button',box).forEach(b=>b.onclick=()=>api.show(b.dataset.f));api.show(api.cur);return api}
+const seg=(el,id,fn)=>$$('#'+id+' button',el).forEach(b=>b.onclick=()=>{$$('#'+id+' button',el).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v,b)});
+const pick=(el,id,v)=>$$('#'+id+' button',el).forEach(x=>x.classList.toggle('on',x.dataset.v===String(v)));
+/* ---------- extra helpers for units 7 and 8 ---------- */
+function hl(l){const t=l.trim();if(/^(\/\/|\/\*|\*)/.test(t)||(/^#/.test(t)&&!/^#include/.test(t)))return '<span class="c">'+esc(l)+'</span>';
+  const xml=/^\s*(<[a-zA-Z?\/!]|android:|xmlns|tools:|\/>)/.test(l)&&!/^\s*<\?php/.test(l);
+  const re=xml?/("[^"]*")|((?:android|tools|xmlns):\w+)|(<\/?[\w.?]+|\??\/?>)/g:/(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(public|private|protected|static|final|class|extends|implements|void|new|int|long|return|super|this|try|catch|for|while|if|else|var|let|func|import|override|weak|switch|case|default|in|repeat|true|false|nil|null|echo|die|array|abstract|synchronized)\b|(@\w+|\$\w+)/g,cls=xml?['s','a','t']:['c','s','k','a'];
+  let o='',i=0,m;while((m=re.exec(l))){o+=esc(l.slice(i,m.index));o+='<span class="'+cls[m.slice(1).findIndex(x=>x!==undefined)]+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(l.slice(i))}
+const OUT='<span class="chk">outdated</span>';
+const old=(was,now)=>`<div class="oldb"><b>${OUT} ${was}</b><div>${now}</div></div>`;
+const tip=t=>`<p class="tipb"><b>Tip:</b> ${t}</p>`;
+const win=(title,body)=>`<div class="win"><div class="tb"><i></i><i></i><i></i><span>${title}</span></div><div class="bd">${body}</div></div>`;
+const iphone=(id,body)=>`<div class="iph" id="${id}"><div class="iph-in"><div class="iph-sb"><span>9:41</span><span>▮▮▮ ◍</span></div><div class="iph-sc">${body||''}</div></div></div>`;
+/* a slide that walks through numbered steps with a mock screen for each */
+function wizard(o){S({o:o.o,k:o.k,t:o.t,wide:true,steps:o.steps.length,
+  l:`<p>${o.intro}</p><ul class="pt sm" style="gap:4px">${o.steps.map((s,i)=>`<li data-s="${i+1}" style="padding:5px 10px"><b>${i+1}.</b> ${s[0]}</li>`).join('')}</ul>`,
+  r:`<div class="wz"></div>`,
+  step(n,el){const s=o.steps[n-1];$('.wz',el).innerHTML=n?win('Step '+n+' of '+o.steps.length+' · '+s[0],s[2])+`<div class="say" style="margin-top:10px">${s[1]}</div>`+(s[3]||''):win(o.t,`<div class="empty" style="color:var(--mut)">Press <b>Next</b> to start.</div>`)+(o.first||'')}})}
+function accordion(items){return `<div class="acc">${items.map((a,i)=>`<div${i?'':' class="open"'}><h4>${a[0]}<span>＋</span></h4><p>${a[1]}</p></div>`).join('')}</div>`}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.acc h4');if(h){const d=h.parentNode;[...d.parentNode.children].forEach(x=>x.classList.toggle('open',x===d&&!d.classList.contains('open')))}});
+function runSteps(me,steps,ms){const my=me._r=(me._r||0)+1;return (async()=>{for(const f of steps){if(my!==me._r)return false;f();await sleep(ms||800)}return my===me._r})()}
+/* ---------- exam questions with step-by-step solutions ---------- */
+const TU25='TU · BCA 6th semester · Mobile Programming (CACS 351) · 2025';
+const MG22='B.Sc / BCA · Mobile Application Development (Android) · April 2022';
+const xtip=t=>`<p class="xtip"><b>In the exam:</b> ${t}</p>`;
+const xq=(paper,marks,q)=>`<div class="exq"><small>${paper} · ${marks}</small><b>${q}</b></div>`;
+const xd=(q,marks,a,open)=>`<details class="xd"${open?' open':''}><summary>${q}<small>${marks}</small></summary><div>${a}</div></details>`;
+function exam(o){S({o:o.o,k:'Exam question · step-by-step solution',t:o.t,wide:!o.q5,q5:o.q5,steps:o.steps.length,
+  l:xq(o.paper,o.marks,o.q)+`<ul class="pt sm" style="margin-top:8px;gap:4px">${o.steps.map((s,i)=>`<li data-s="${i+1}" style="padding:5px 10px"><b>Step ${i+1}.</b> ${s}</li>`).join('')}</ul>${o.tip?xtip(o.tip):''}`,
+  r:o.r,init:o.init,step:o.step,leave:o.leave})}
+const SECN=[[0,'Start'],[1,'iOS'],[100,'Xcode & first app'],[200,'Connections'],[300,'Swift'],[400,'Views & controls'],[450,'Exam questions'],[500,'Finish']];
+/* ===== cover ===== */
+S({o:0,k:'Unit 8',t:'Introduction to iOS Programming',full:true,
+ l:`<p class="lead">The other big mobile platform: Apple’s iOS. You will meet the tools (Xcode), build a first app, learn the Swift language, and see how iOS screens are put together.</p><div class="g3" id="cvS" style="margin:14px 0"></div>
+ <p class="mu">Press <b>Next</b> or the → key to move on. Tap the phones and buttons to try things yourself. A red <span class="chk">outdated</span> label marks something that has changed since older notes and books were written, with what is true today.</p>`,
+ init(el){const D=[['iOS','What iOS is, its history and its platform.'],['Xcode & first app','Create a project, build a screen, run it on the simulator.'],['Connections','Outlets and actions: joining the screen to the code.'],['Swift','Variables, optionals, operators, decisions, loops, arrays, strings, functions.'],['Views & controls','View hierarchy, storyboards, UI controls, and a small calculator app.'],['Finish','Quiz and exercise questions.']];
+  $('#cvS',el).innerHTML=D.map((d,i)=>`<div class="card sec-c" data-n="${d[0]}"><b>Part ${i+1}</b><h3 style="margin:2px 0">${d[0]}</h3><div class="sm mu">${d[1]}</div></div>`).join('');$$('.sec-c',el).forEach(c=>c.onclick=()=>goSec(c.dataset.n))}});
+
+/* ===== iOS: five questions + gestures ===== */
+S({o:5,k:'iOS · the basics',t:'iOS: the five questions',q5:true,steps:5,
+ l:Q5(['<b>iOS</b> (formerly iPhone OS) is a mobile operating system created by <b>Apple</b> exclusively for its own hardware. It powers the iPhone, and it powered the iPad until iPadOS arrived in 2019. It is the second most popular mobile OS after Android.',
+  'A phone has no mouse and no room for a full keyboard. How do you control a computer that fits in your hand?',
+  'iOS answers with <b>direct manipulation</b>: you touch the thing itself, using multi-touch gestures. Controls are sliders, switches and buttons. Apple is also praised for strong accessibility features.',
+  'Swipe to the next photo, pinch to zoom, shake to undo, turn the phone to go landscape. Try each gesture on the right.',
+  '<b>iOS programming</b> is the set of processes and procedures for writing software for the iPhone. You use Apple’s SDK, the Xcode editor and the Swift language.']),
+ r:`<div class="two"><div class="stage"><div class="card"><h3>Gestures</h3><div class="row" id="gsB">${[['tap','Tap'],['swipe','Swipe'],['pinch','Pinch'],['spread','Reverse pinch'],['shake','Shake'],['rot','Rotate']].map(g=>`<button class="btn" data-g="${g[0]}">${g[1]}</button>`).join('')}</div><div class="say sm" id="gsS" style="margin-top:8px">Pick a gesture.</div></div>
+ <div class="card"><h3>Changed since older notes</h3>${old('“The current version is iOS 13” (September 2019)','A major version still comes every year. Since 2025 Apple numbers them by year, so iOS 18 was followed by <b>iOS 26</b>.')}${old('“It powers the iPhone and iPod Touch”','The iPod Touch was discontinued in 2022.')}${old('“2.1 million apps, 130 billion downloads”','Those are figures from March 2018; both have grown since.')}</div></div>
+ <div style="height:520px;display:grid;place-items:center">${iphone('ip1','<div id="gsP" style="position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s"><div id="gsI" style="width:150px;height:150px;border-radius:14px;background:#ff9500;color:#fff;display:grid;place-items:center;font-weight:700;transition:transform .45s,background .3s,box-shadow .3s">Photo 1</div></div><div style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;align-items:center"><button class="isw on" id="gsW"></button><input type="range" style="flex:1" value="60"><button class="ibtn" style="padding:4px">OK</button></div>')}</div></div>`,
+ init(el){const ph=$('#ip1',el),I=$('#gsI',el),P=$('#gsP',el),say=t=>$('#gsS',el).innerHTML=t;let n=1,land=0;ph.style.transition='transform .6s';$('#gsW',el).onclick=e=>e.target.classList.toggle('on');
+  const C=['#ff9500','#34c759','#007aff','#af52de'];
+  $$('#gsB button',el).forEach(b=>b.onclick=async()=>{const g=b.dataset.g;I.style.transform='';I.style.boxShadow='';
+   if(g==='tap'){I.style.boxShadow='0 0 0 6px #007aff';say('<b>Tap:</b> one quick touch. It selects or opens the thing you touched.')}
+   else if(g==='swipe'){I.style.transform='translateX(-260px)';await sleep(380);n=n%4+1;I.style.transition='none';I.style.transform='translateX(260px)';I.style.background=C[n-1];I.textContent='Photo '+n;I.offsetWidth;I.style.transition='';I.style.transform='';say('<b>Swipe:</b> slide a finger across the screen. Here it moves to the next photo.')}
+   else if(g==='pinch'){I.style.transform='scale(.55)';say('<b>Pinch:</b> two fingers move together. The photo zooms out.')}
+   else if(g==='spread'){I.style.transform='scale(1.5)';say('<b>Reverse pinch:</b> two fingers move apart. The photo zooms in.')}
+   else if(g==='shake'){for(const x of [10,-10,8,-8,0]){ph.style.transform=(land?'rotate(-90deg) scale(.5) ':'')+'translateX('+x+'px)';await sleep(70)}say('<b>Shake:</b> the accelerometer feels the device shaking. One common result is the <b>undo</b> command.')}
+   else{land=!land;ph.style.transform=land?'rotate(-90deg) scale(.5)':'';P.style.transform=land?'rotate(90deg)':'';say('<b>Rotate:</b> the accelerometer senses the turn in three dimensions, and the app switches between portrait and landscape.')}})}});
+
+/* timeline */
+const TL=[[2007,'iPhone OS','Unveiled in 2007 for the first iPhone. Later extended to the iPod Touch (September 2007). Steve Jobs at first wanted third-party developers to make web apps for Safari, not native apps.'],[2008,'The SDK','After developers pushed back, Apple announced a software development kit in October 2007. It was released on <b>March 6, 2008</b>. Native apps by anyone became possible.'],[2010,'iOS 4 and the iPad','After three versions called iPhone OS, <b>iOS 4</b> arrived in June 2010. The iPad was added to the family in January 2010.'],[2011,'iOS 5','Released October 12, 2011. Over 500,000 apps available. Added the Notification Center, a camera app, Siri and more. Storyboards arrived for developers.'],[2012,'iOS 6','Unveiled June 11, 2012. Included a Maps application and Passbook, for tickets and loyalty cards.'],[2013,'iOS 7','Released September 18, 2013, with an entirely redesigned user interface.'],[2014,'iOS 8 and Swift','iOS 8 (September 2014) introduced Continuity: start on one Apple device, continue on another. The same year Apple introduced the <b>Swift</b> language.'],[2015,'iOS 9','Released September 16, 2015: a revamped notifications section and more.'],[2016,'iOS 10','Released September 13, 2016: improved iMessage and Siri integration with third-party apps.'],[2019,'iOS 13 and iPadOS','Released September 19, 2019: dark mode, a swipe keyboard, redesigned Reminders and Photos. The iPad version was renamed <b>iPadOS</b>.'],[2025,'iOS 26',OUT+' Not in older notes: Apple switched to naming versions by year, so the release after iOS 18 is <b>iOS 26</b>.']];
+S({o:10,k:'iOS · history',t:'From iPhone OS to today',
+ l:`<p>Major versions of iOS are released <b>every year</b>. Tap a year.</p><div class="chips" id="tlC">${TL.map((t,i)=>`<button data-v="${i}" class="${i?'':'on'}">${t[0]}</button>`).join('')}</div>
+ <div class="say" id="tlS" style="margin-top:10px;min-height:110px"></div>
+ <p class="sm mu" style="margin-top:8px">On recent devices iOS checks for an update by itself and asks the user for permission to install it.</p>`,
+ r:`<div class="card"><h3>Timeline</h3><div id="tlB" style="position:relative;height:300px;margin:6px 4px"></div></div>`,
+ init(el){const B=$('#tlB',el),X=y=>(y-2007)/(2025-2007)*94+2;B.innerHTML='<div style="position:absolute;left:0;right:0;top:150px;height:3px;background:var(--line)"></div>'+TL.map((t,i)=>`<div data-i="${i}" style="position:absolute;left:${X(t[0])}%;top:${i%2?170:40}px;transform:translateX(-50%);text-align:center;cursor:pointer;width:86px"><div class="tl-d" style="font:700 12px var(--fm);border:1px solid var(--line);border-radius:8px;padding:4px;background:var(--pan2)">${t[0]}<br><span style="font-weight:400">${t[1]}</span></div></div><div style="position:absolute;left:${X(t[0])}%;top:${i%2?153:96}px;width:2px;height:${i%2?17:54}px;background:var(--line)"></div>`).join('');
+  const show=i=>{$('#tlS',el).innerHTML=`<b>${TL[i][0]} · ${TL[i][1]}</b><br>${TL[i][2]}`;pick(el,'tlC',i);$$('[data-i] .tl-d',B).forEach((d,k)=>{d.style.borderColor=k===i?'var(--g)':'';d.style.background=k===i?'var(--g2)':''})};
+  seg(el,'tlC',v=>show(+v));$$('[data-i]',B).forEach(d=>d.onclick=()=>show(+d.dataset.i));show(0)}});
+
+/* platform */
+const PF=[['What is the iOS SDK?','The <b>Software Development Kit</b> allows the development of mobile apps on iOS. It gives developers access to the functions and services of iOS devices, hardware and software.'],['Who can get it?','It is a <b>free download for users of Mac</b> computers. It is <b>not available for Microsoft Windows PCs</b>.'],['The simulator','The SDK contains an <b>iPhone simulator</b> that mimics the look and feel of the device on the computer while you develop.'],['Xcode','Combined with <b>Xcode</b>, the SDK lets developers write iOS apps in the officially supported languages, <b>Swift and Objective-C</b>. Other companies also make tools for building native iOS apps in other languages.'],['New versions','New versions of the SDK accompany new versions of iOS.'],['Apple Developer Program','To get technical support and to <b>distribute apps through the App Store</b>, developers subscribe to the Apple Developer Program.']];
+const TF8=[['The iOS SDK can be installed on a Windows PC.',0,'It is available only for Mac computers.'],['Swift and Objective-C are the officially supported languages.',1,'Yes, both are supported by Xcode and the SDK.'],['Apple planned from the start to let anyone build native iPhone apps.',0,'Steve Jobs first pointed developers to web apps for Safari. The SDK came in 2008 after developers objected.'],['The SDK includes a simulator.',1,'Yes: it mimics an iPhone on the computer.'],['Xcode costs money to download.',0,'Xcode is free from Apple.']];
+S({o:20,k:'iOS · the platform',t:'The iOS platform: SDK, Xcode and the developer program',
+ l:`<p>Tap each question.</p>${accordion(PF)}${old('“To test applications, developers are required to subscribe to the Apple Developer Program”','Since 2015 you can run your own app on your own iPhone with a <b>free Apple ID</b>. The paid program (US$99 a year) is needed to publish on the App Store.')}`,
+ r:`<div class="card qz" id="tf8"></div><div class="card"><h3>What you need to start</h3><ul class="sm" style="margin:0;padding-left:18px"><li>An Apple laptop or Mac computer: Xcode runs only on a Mac.</li><li><b>Xcode</b>, Apple’s integrated development environment (IDE). Download it from the Apple website or the App Store. It is completely free.</li><li>Xcode is the main tool for all Apple platforms, not only the iPhone.</li></ul></div>`,
+ init(el){let k=0,ok=0;const box=$('#tf8',el);const show=()=>{if(k>=TF8.length){box.innerHTML=`<h3>${ok} / ${TF8.length} correct</h3><button class="btn pri" style="width:auto;display:inline-block">Again</button>`;$('button',box).onclick=()=>{k=0;ok=0;show()};return}
+   const q=TF8[k];box.innerHTML=`<div class="sm mu">True or false? ${k+1} of ${TF8.length}</div><h3 style="margin:4px 0 8px">${q[0]}</h3><button>False</button><button>True</button><p class="sm" style="margin:6px 0 0"></p>`;let done=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;if(i===q[1])ok++;b.classList.add(i===q[1]?'ok':'no');$$('button',box)[q[1]].classList.add('ok');$('p',box).textContent=q[2];setTimeout(()=>{k++;show()},2200)})};show()}});
+
+/* ===== Xcode: create a project ===== */
+const XB=(b,hot)=>`<div style="text-align:center;padding:14px 0">${b.map((x,i)=>`<span class="mb${i===hot?' hot':''}">${x}</span>`).join('')}</div>`;
+const XF=(rows,btn)=>`<div style="max-width:440px;margin:auto">${rows.map(r=>`<div class="row" style="margin:4px 0"><span class="sm mu" style="width:170px">${r[0]}</span><span class="fld" style="flex:1;margin:0">${r[1]}</span></div>`).join('')}<div style="text-align:right;margin-top:8px">${btn.map((b,i)=>`<span class="mb${i===btn.length-1?' hot':''}">${b}</span>`).join('')}</div></div>`;
+wizard({o:100,k:'Xcode · environment setup',t:'Creating an Xcode project',
+ intro:'With Xcode installed, launch it and make your first project. Follow the highlighted button on each screen.',
+ steps:[['Welcome to Xcode','The welcome window has a few useful links. Select <b>Create a new Xcode project</b>.',`<div style="text-align:center"><div style="font-size:22px;font-weight:700;margin:6px 0">Welcome to Xcode</div>${XB(['Get started with a playground','Create a new Xcode project','Clone an existing project'],1)}</div>`],
+  ['Choose a template','Xcode offers project templates. Under <b>iOS → Application</b> choose <b>Single View Application</b>, then click Next.',`<div class="sm mu">iOS › Application</div>${XB(['Single View Application','Game','Tabbed Application','Master-Detail'],0)}<div style="text-align:right"><span class="mb">Next</span></div>`,old('Template name “Single View Application”','Since Xcode 12 this template is simply called <b>App</b>.')],
+  ['Configure the project','Fill in the fields and click <b>Next</b>. Choose <b>Swift</b> as the language.',XF([['Product Name','HelloWorld'],['Organization Name','your name or college'],['Organization Identifier','com.yourname'],['Language','Swift'],['User Interface','Storyboard']],['Previous','Next']),old('Xcode asking nothing about the interface','New Xcode versions default to <b>SwiftUI</b>. To follow this unit, set <b>Interface</b> to <b>Storyboard</b>.')],
+  ['Choose where to save it','Pick a folder for the project and click <b>Create</b>.',XF([['Location','Documents / Projects']],['Cancel','Create'])],
+  ['The workspace opens','Xcode creates the project and opens it. The two files you will use most are on the left: <b>Main.storyboard</b> for the user interface, and <b>ViewController.swift</b> for the source code.',`<div class="xc" style="min-height:180px"><div><h5>Navigator</h5><div class="f">AppDelegate.swift</div><div class="f on">ViewController.swift</div><div class="f on">Main.storyboard</div><div class="f">Assets.xcassets</div><div class="f">Info.plist</div></div><div><h5>Editor</h5><div class="sm mu">The file you select opens here.</div></div><div><h5>Inspectors</h5><div class="sm mu">Properties of the selected item.</div></div></div>`]]});
+
+/* build the interface + run on simulator */
+const VC0=`import UIKit
+
+class ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+    }
+
+}`;
+const DEV={se:['iPhone SE',150,266],ip:['iPhone',170,300],pad:['iPad',250,330]};
+S({o:110,k:'Xcode · building the interface',t:'Hello World: build the screen and run it',wide:true,
+ l:`<p>This is a small copy of Xcode. Do the six tasks; each one ticks itself.</p>
+ <ul class="pt sm" id="ibT" style="gap:4px">${['Main.storyboard is open: this is the visual interface editor','In the <b>Object Library</b>, click <b>Label</b> to add it to the view','In the Attributes inspector, change <b>Text</b> to Hello World','Tick <b>Center Horizontally</b> and <b>Center Vertically in Container</b>','Press <b>▶ Run</b> to open the Simulator','Choose another device in the Simulator'].map((t,i)=>`<li data-t="${i}" style="padding:5px 10px;opacity:.55">${t}</li>`).join('')}</ul>
+ <div class="say sm" id="ibS" style="margin-top:8px">Main.storyboard designs the screen. ViewController.swift holds the code.</div>
+ ${old('“The Object Library appears at the bottom right” (View → Utilities → Show Object Library)','Since Xcode 10 it opens from the <b>+</b> button in the toolbar, or View → Show Library.')}`,
+ r:`<div class="row"><button class="btn pri" id="ibRun">▶ Run</button><button class="btn" id="ibStop">■ Stop (back to the editor)</button><span class="row" id="ibD">${Object.keys(DEV).map((d,i)=>`<button class="btn${i===1?' on':''}" data-v="${d}">${DEV[d][0]}</button>`).join('')}</span></div>
+ <div class="xc"><div><h5>Navigator</h5><div class="f on" data-f="sb">Main.storyboard</div><div class="f" data-f="vc">ViewController.swift</div></div>
+ <div id="ibC"></div>
+ <div><h5>Object Library</h5><span class="mb" id="ibL" style="cursor:pointer">Label</span><h5 style="margin-top:10px">Attributes</h5><label class="sm">Text<input type="text" id="ibX" value="Label" disabled></label><h5 style="margin-top:10px">Align</h5><label class="chk7 sm"><input type="checkbox" id="ibH" disabled> Center Horizontally in Container</label><label class="chk7 sm"><input type="checkbox" id="ibV" disabled> Center Vertically in Container</label></div></div>`,
+ init(el){const me=this,st={file:'sb',has:0,text:'Label',h:0,v:0,x:18,y:30,run:0,dev:'ip'},done=new Set([0]);const tick=i=>{done.add(i);$$('#ibT li',el).forEach((l,k)=>{l.style.opacity=done.has(k)?1:.55;l.style.borderLeftColor=done.has(k)?'var(--g)':'var(--line)'})},say=t=>$('#ibS',el).innerHTML=t;
+  const draw=()=>{const C=$('#ibC',el),[nm,W,H]=st.run?DEV[st.dev]:DEV.ip;$$('.xc .f',el).forEach(f=>f.classList.toggle('on',f.dataset.f===st.file&&!st.run));
+   if(st.file==='vc'&&!st.run){C.innerHTML='<h5>ViewController.swift</h5>'+code(VC0);return}
+   const lx=st.h?'50%':st.x+'px',ly=st.v?'50%':st.y+'px',tr=`translate(${st.h?'-50%':'0'},${st.v?'-50%':'0'})`;
+   C.innerHTML=`<h5>${st.run?'Simulator · '+nm:'Main.storyboard · View Controller'}</h5><div class="canvas" id="ibK" style="width:${W}px;height:${H}px;${st.run?'border-color:#111;border-width:5px':''}">${st.has?`<span class="lb" style="left:${lx};top:${ly};transform:${tr}">${esc(st.text)}</span>`:''}${!st.run&&st.h?'<i class="gl" style="left:50%;top:0;bottom:0;width:1.5px"></i>':''}${!st.run&&st.v?'<i class="gl" style="top:50%;left:0;right:0;height:1.5px"></i>':''}</div><div class="sm mu" style="text-align:center">${st.run?'':(st.has?'Click inside the view to move the label.':'An empty view.')}</div>`;
+   if(!st.run)$('#ibK',el).onclick=e=>{if(!st.has||st.h&&st.v)return;const r=e.currentTarget.getBoundingClientRect(),k=r.width/e.currentTarget.offsetWidth||1;if(!st.h)st.x=Math.max(0,Math.min(120,(e.clientX-r.left)/k-20));if(!st.v)st.y=Math.max(0,Math.min(270,(e.clientY-r.top)/k-10));draw()}};
+  $$('.xc .f',el).forEach(f=>f.onclick=()=>{st.file=f.dataset.f;st.run=0;draw();say(st.file==='vc'?'<b>ViewController.swift</b> contains the source code of the screen.':'<b>Main.storyboard</b> is the visual interface editor.')});
+  $('#ibL',el).onclick=()=>{st.has=1;st.file='sb';st.run=0;['ibX','ibH','ibV'].forEach(i=>$('#'+i,el).disabled=false);tick(1);draw();say('A label is on the view. Its properties appear on the right.')};
+  $('#ibX',el).oninput=e=>{st.text=e.target.value;if(/hello world/i.test(st.text))tick(2);draw()};
+  const al=()=>{st.h=$('#ibH',el).checked;st.v=$('#ibV',el).checked;if(st.h&&st.v){tick(3);say('Two lines cross on the label, like a plus sign. These <b>constraints</b> keep it in the centre on every screen size.')}draw()};$('#ibH',el).onchange=al;$('#ibV',el).onchange=al;
+  $('#ibRun',el).onclick=()=>{st.run=1;tick(4);draw();say(st.has?(st.h&&st.v?'The app runs in the Simulator and the label is centred.':'The app runs, but the label sits where you left it. Try another device: without the centring constraints it is not in the middle.'):'The app runs and shows an empty white screen: no label was added.')};
+  $('#ibStop',el).onclick=()=>{st.run=0;draw()};seg(el,'ibD',v=>{st.dev=v;if(st.run){tick(5);say(st.h&&st.v?'Different screen size, and the label is still centred. That is what the two constraints are for.':'On this screen size the label is in a different place relative to the edges. Stop, tick the two Align boxes, and run again.')}draw()});tick(0);draw()}});
+/* ===== Connections: outlets and actions ===== */
+S({o:200,k:'Connections · outlets and actions',t:'Making connections between the screen and the code',q5:true,
+ l:`<div class="q5"><div class="q show" style="--c:var(--g)"><b>What is it?</b>A <b>connection</b> lets one object know where another object is in memory, so the two can communicate. Two kinds: <b>outlets</b> and <b>actions</b>.</div>
+ <div class="q show" style="--c:var(--r)"><b>What problem does it solve?</b>The label and button live in the storyboard; your Swift code lives in another file. Without a connection the code cannot see the label, and the button cannot call the code.</div>
+ <div class="q show" style="--c:var(--v)"><b>How does it work?</b><b>@IBOutlet</b>: a reference to an object (code → screen). <b>@IBAction</b>: a method triggered by a control (screen → code). IB means Interface Builder. In Xcode, hold <b>Ctrl</b> and drag from the control into the code.</div></div>
+ <div class="say sm" id="cnS" style="margin-top:8px">Click the <b>Label</b> on the canvas, then “Connect as Outlet”. Then click the <b>Button</b> and “Connect as Action”. Then run.</div>
+ ${old('<code>@IBAction func buttonaction(sender: AnyObject)</code> and <code>didReceiveMemoryWarning()</code>','Xcode now writes <code>(_ sender: Any)</code>, and its template no longer includes didReceiveMemoryWarning().')}`,
+ r:`<div class="row"><button class="btn" id="cnO">Ctrl-drag → Connect as Outlet</button><button class="btn" id="cnA">Ctrl-drag → Connect as Action</button><button class="btn pri" id="cnRun">▶ Run</button><button class="btn" id="cnRs">Reset</button></div>
+ <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start"><div><div class="sm mu" id="cnH" style="text-align:center;margin-bottom:4px">Main.storyboard</div><div class="canvas" id="cnK" style="width:180px;height:310px"><span class="lb" id="cnL" style="left:50%;top:110px;transform:translateX(-50%);padding:3px 6px;border-radius:4px;cursor:pointer">Label</span><button class="ibtn lb" id="cnB" style="left:50%;top:170px;transform:translateX(-50%);border-radius:4px">Button</button></div></div>
+ <div><div class="sm mu" style="margin-bottom:4px">ViewController.swift (Assistant editor)</div><div id="cnC"></div></div></div>`,
+ init(el){const st={sel:'',out:0,act:0,run:0},say=t=>$('#cnS',el).innerHTML=t,L=$('#cnL',el),B=$('#cnB',el);
+  const src=()=>'import UIKit\n\nclass ViewController: UIViewController {\n'+(st.out?'\n    @IBOutlet weak var labeltxt: UILabel!\n':'')+(st.act?'\n    @IBAction func buttonaction(sender: AnyObject) {\n'+(st.out?'        labeltxt.text = "We love BCA "\n':'        // nothing to change yet: no outlet for the label\n')+'    }\n':'')+'\n    override func viewDidLoad() {\n        super.viewDidLoad()\n        // Do any additional setup after loading the view.\n    }\n\n    override func didReceiveMemoryWarning() {\n        super.didReceiveMemoryWarning()\n        // Dispose of any resources that can be recreated.\n    }\n}';
+  const draw=m=>{$('#cnC',el).innerHTML=code(src());mark($('#cnC pre',el),m);L.style.outline=st.sel==='l'&&!st.run?'2px solid #007aff':'';B.style.outline=st.sel==='b'&&!st.run?'2px solid #007aff':'';$('#cnH',el).textContent=st.run?'Simulator':'Main.storyboard';$('#cnK',el).style.borderColor=st.run?'#111':'';$('#cnK',el).style.borderWidth=st.run?'5px':''};
+  L.onclick=()=>{if(st.run)return;st.sel='l';draw();say('Label selected. An outlet lets the code <b>refer to</b> this label.')};
+  B.onclick=()=>{if(!st.run){st.sel='b';draw();say('Button selected. An action is the method the button <b>calls</b> when tapped.');return}
+   if(st.act&&st.out){L.textContent='We love BCA ';draw(['@IBAction func buttonaction','labeltxt.text = "We love BCA "']);say('<b>Tap!</b> The button calls <b>buttonaction</b>, and that method uses the outlet <b>labeltxt</b> to change the label’s text.')}
+   else if(st.act){draw(['@IBAction func buttonaction']);say('The button calls buttonaction, but the method cannot change the label: there is <b>no outlet</b> for it yet.')}
+   else say('Nothing happens. The button is <b>not connected</b> to any action.')};
+  $('#cnO',el).onclick=()=>{if(st.run)return;if(st.sel!=='l')return say('Select the <b>Label</b> first. An outlet is for the object your code wants to change.');st.out=1;draw(['@IBOutlet weak var labeltxt: UILabel!','labeltxt.text = "We love BCA "']);say('<b>@IBOutlet</b> created: the variable <b>labeltxt</b> now points at the label on the screen.')};
+  $('#cnA',el).onclick=()=>{if(st.run)return;if(st.sel!=='b')return say('Select the <b>Button</b> first. An action belongs to the control the user touches.');st.act=1;draw(['@IBAction func buttonaction']);say('<b>@IBAction</b> created: the method <b>buttonaction</b> runs whenever the button is tapped.')};
+  $('#cnRun',el).onclick=()=>{st.run=1;st.sel='';L.textContent='Label';draw();say('The app is running in the Simulator. <b>Tap the button.</b>')};
+  $('#cnRs',el).onclick=()=>{Object.assign(st,{sel:'',out:0,act:0,run:0});L.textContent='Label';draw();say('Start again: select the Label and connect it as an Outlet.')};draw()}});
+
+/* ===== Swift ===== */
+const TG={struct:['Structure',`struct Point {
+    var x: Int                 // property
+    var y: Int                 // property
+    init(x: Int, y: Int) {     // initializer
+        self.x = x
+        self.y = y
+    }
+    func describe() -> String {   // instance method
+        return "(\\(x), \\(y))"
+    }
+    static func origin() -> Point {   // static method
+        return Point(x: 0, y: 0)
+    }
+}`],cls:['Class',`class Student {
+    var name: String           // property
+    init(name: String) {       // initializer
+        self.name = name
+    }
+    func greet() -> String {   // instance method
+        return "Hello, \\(name)"
+    }
+    class func school() -> String {   // class method
+        return "BCA"
+    }
+}`],en:['Enumeration',`enum Direction {
+    case north, south, east, west
+    var isVertical: Bool {     // property
+        return self == .north || self == .south
+    }
+    func opposite() -> Direction {   // instance method
+        switch self {
+        case .north: return .south
+        case .south: return .north
+        case .east:  return .west
+        case .west:  return .east
+        }
+    }
+}`]};
+S({o:300,k:'Swift · the basics',t:'Swift: the five questions',q5:true,steps:5,
+ l:Q5(['<b>Swift</b> is the programming language Apple introduced in <b>2014</b>. It replaces Objective-C as the recommended language for iOS and Mac development.',
+  'Objective-C, the older language, is wordy and easy to get wrong. Compare the two on the right.',
+  'Swift keeps the expressiveness of Objective-C with a syntax that is <b>safer, succinct and readable</b>. It emphasises type safety and adds optionals, generics, and powerful structures and enumerations, while using the same tested iOS frameworks.',
+  'The apps on an iPhone today are mostly written in Swift.',
+  'Swift types fall into three groups: <b>structures, classes and enumerations</b>. All three can have properties, initializers, instance methods, and class or static methods.']),
+ r:`<div class="g2"><div class="card"><div class="sm mu">Objective-C</div>${code('NSString *name = @"Ram";\nNSLog(@"Hello, %@", name);')}</div><div class="card"><div class="sm mu">Swift</div>${code('let name = "Ram"\nprint("Hello, \\(name)")')}</div></div>
+ <div class="card"><h3>The three groups of types</h3><div class="row" id="tgM"><button class="btn on" data-v="struct">Structure</button><button class="btn" data-v="cls">Class</button><button class="btn" data-v="en">Enumeration</button></div><div id="tgC" style="margin-top:8px"></div><p class="sm mu" style="margin:6px 0 0">Look for the four parts in the comments: property, initializer, instance method, class or static method.</p></div>
+ ${old('“Swift is a new language”','Swift is now more than ten years old and has reached major version <b>6</b>.')}`,
+ init(el){const d=v=>$('#tgC',el).innerHTML=code(TG[v][1]);seg(el,'tgM',d);d('struct')}});
+
+/* data types, variables, constants */
+const DT=[['Int / UInt','Whole numbers. Int32 and Int64 are 32- or 64-bit signed integers; UInt32 and UInt64 are unsigned.','42 and -23'],['Float','A 32-bit floating-point number, for numbers with smaller decimal parts.','3.14159'],['Double','A 64-bit floating-point number, for when values must be very large or precise.','3.14159, 0.1, -273.158'],['Bool','A Boolean value: either true or false.','true'],['String','An ordered collection of characters.','"Hello, World!"'],['Character','A single-character string literal.','"C"'],['Optional','A variable that can hold either a value or no value.','Int?'],['Tuples','Groups multiple values in a single compound value.','(1, "one")']];
+const infer=t=>{t=t.trim();return /^-?\d+$/.test(t)?['Int','A whole number, so Swift chooses Int.']:/^-?\d+\.\d+$/.test(t)?['Double','A number with a decimal point is a Double unless you write Float yourself.']:/^(true|false)$/.test(t)?['Bool','true or false.']:/^".*"$/.test(t)?['String','Text in double quotes is a String, even if it is one letter. For a Character you must write the type: let c: Character = "C".']:/^\(.+,.+\)$/.test(t)?['Tuple','Several values grouped in brackets.']:t==='nil'?['error','nil needs a type: write var x: Int? = nil']:['error','Swift cannot work out a type from this.']};
+S({o:310,k:'Swift · data types, variables, constants',t:'var, let and the built-in data types',wide:true,
+ l:`<p>Tap a type.</p><div class="chips" id="dtC">${DT.map((d,i)=>`<button data-v="${i}" class="${i?'':'on'}">${d[0]}</button>`).join('')}</div><div class="say" id="dtS" style="margin-top:8px"></div>
+ <ul class="pt sm" style="margin-top:8px"><li><b>var</b> declares a <b>variable</b>: its value can change.<br><code>var variableName = &lt;initial value&gt;</code></li><li>A <b>type annotation</b> says clearly what kind of value it stores.<br><code>var variableName:&lt;data type&gt; = &lt;optional initial value&gt;</code></li><li><b>let</b> declares a <b>constant</b>: its value cannot be modified after its definition.<br><code>let constantName = &lt;initial value&gt;</code></li></ul>`,
+ r:`<div class="g2"><div class="card ins"><h3>Playground 1 · Swift works out the type</h3><label class="sm">var x = <input id="vtI" value="42" style="width:140px;display:inline-block"></label><div class="say sm" id="vtO" style="margin-top:6px"></div>
+ <h3 style="margin-top:10px">Playground 2 · the unit’s program</h3>${code('var varA = 42\nprint(varA)\n\nvar varB:Float\nvarB = 3.14159\nprint(varB)')}<div class="logc" style="margin-top:6px">42\n3.14159</div>${old('Printed result “3.1415901184082” for varB','Current Swift prints <b>3.14159</b>.')}</div>
+ <div class="card"><h3>Playground 3 · variable or constant?</h3><div class="row" id="vcM"><button class="btn on" data-v="var">var varA = 42</button><button class="btn" data-v="let">let constA = 42</button></div><div id="vcC" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="btn pri" id="vcSet">Add the line that changes it to 50</button><button class="btn" id="vcRs">Reset</button></div><div class="logc" id="vcO" style="margin-top:8px"></div></div></div>`,
+ init(el){seg(el,'dtC',v=>$('#dtS',el).innerHTML=`<b>${DT[v][0]}.</b> ${DT[v][1]} <span class="mu">Example: <code>${esc(DT[v][2])}</code></span>`);$('#dtS',el).innerHTML=`<b>${DT[0][0]}.</b> ${DT[0][1]} <span class="mu">Example: <code>${DT[0][2]}</code></span>`;
+  const vt=()=>{const r=infer($('#vtI',el).value);$('#vtO',el).innerHTML=r[0]==='error'?'<b style="color:var(--r)">Error.</b> '+r[1]:'Type: <b>'+r[0]+'</b>. '+r[1]};$('#vtI',el).oninput=vt;vt();
+  let k='var',ch=0;const d=()=>{const n=k==='var'?'varA':'constA';$('#vcC',el).innerHTML=code(`${k} ${n} = 42\n`+(ch?`${n} = 50\n`:'')+`print(${n})`);if(ch)mark($('#vcC pre',el),[n+' = 50']);$('#vcO',el).innerHTML=!ch?'42':k==='var'?'50':'<span class="e">error: cannot assign to value: \'constA\' is a \'let\' constant</span>\n<span class="y">The program does not even start. Swift stops you before it runs.</span>'};
+  seg(el,'vcM',v=>{k=v;d()});$('#vcSet',el).onclick=()=>{ch=1;d()};$('#vcRs',el).onclick=()=>{ch=0;d()};d()}});
+
+/* optionals */
+S({o:320,k:'Swift · optionals',t:'Optionals: a value, or nothing at all',wide:true,
+ l:`<div class="q5"><div class="q show" style="--c:var(--g)"><b>What is it?</b>An <b>Optional</b> handles the absence of a value. It says either “there is a value, and it equals x” or “there isn’t a value at all”. You write a <b>?</b> after the type: <code>var perhapsInt: Int?</code></div>
+ <div class="q show" style="--c:var(--r)"><b>What problem does it solve?</b>Sometimes there is no answer: an empty text box, a name not found. In many languages using such a missing value crashes the app without warning.</div>
+ <div class="q show" style="--c:var(--y)"><b>Why do we need it?</b>Swift makes you say which variables may be empty, and makes you check before using them. Declaring <code>String?</code> with no value is the same as setting it to <b>nil</b>, which means no value.</div>
+ <div class="q show" style="--c:var(--b)"><b>Real-life example</b>A gift box. It may hold a present or be empty. You must open it and look before you can use what is inside.</div></div>`,
+ r:`<div class="g2"><div class="card"><h3>The box</h3><div class="row" id="opM"><button class="btn on" data-v="">= nil</button><button class="btn" data-v="Hello">= "Hello"</button></div>
+ <div style="margin:12px auto;width:170px;height:110px;border:3px dashed var(--y);border-radius:12px;display:grid;place-items:center;font:700 18px var(--fm)" id="opB"></div><div class="sm mu" style="text-align:center">myString : String?</div>
+ <h3 style="margin-top:10px">Try to use it</h3><div class="row"><button class="btn" data-o="if">Run the if / else check</button><button class="btn" data-o="force" style="border-color:var(--r);color:var(--r)">Force it open: myString!</button><button class="btn" data-o="iflet">if let (safe opening)</button></div></div>
+ <div><div id="opC"></div><div class="logc" id="opO" style="margin-top:8px;min-height:70px"></div><div class="say sm" id="opS" style="margin-top:8px"></div></div></div>`,
+ init(el){let v='',mode='if';const d=()=>{$('#opB',el).textContent=v?'"'+v+'"':'nil  (empty)';$('#opB',el).style.borderStyle=v?'solid':'dashed';const decl='var myString:String? = '+(v?'"'+v+'"':'nil')+'\n\n';let c,o,s,m;
+   if(mode==='if'){c=decl+'if myString != nil {\n   print(myString)\n} else {\n   print("myString has nil value")\n}';m=v?['print(myString)']:['print("myString has nil value")'];o=v?'Optional("'+v+'")':'myString has nil value';s=v?'The box is not empty, so the first branch runs. It prints <b>Optional("Hello")</b>: the value is still inside its box.':'The box is empty, so the else branch runs. This is the unit’s example.'}
+   else if(mode==='force'){c=decl+'print(myString!)';m=['print(myString!)'];o=v?v:'<span class="e">Fatal error: Unexpectedly found nil while unwrapping an Optional value</span>';s=v?'<b>!</b> forces the box open. It worked because there was a value.':'<b>Crash.</b> <b>!</b> forces the box open without checking, and it was empty. Use ! only when you are certain.'}
+   else{c=decl+'if let text = myString {\n   print(text)\n} else {\n   print("nothing inside")\n}';m=v?['if let text = myString','print(text)']:['print("nothing inside")'];o=v?v:'nothing inside';s='<b>if let</b> opens the box only if something is inside, and gives you the plain value. It can never crash. This is the usual way to open an optional.'}
+   $('#opC',el).innerHTML=code(c);mark($('#opC pre',el),m);$('#opO',el).innerHTML=o;$('#opS',el).innerHTML=s};
+  seg(el,'opM',x=>{v=x;d()});$$('[data-o]',el).forEach(b=>b.onclick=()=>{mode=b.dataset.o;d()});d()}});
+
+/* operators */
+const b8=n=>((n&255)>>>0).toString(2).padStart(8,'0').replace(/(.{4})/,'$1 ');
+S({o:330,k:'Swift · operators',t:'Operators: change A and B and watch every result',wide:true,
+ l:`<p>An <b>operator</b> is a symbol that tells the compiler to perform a mathematical or logical manipulation.</p>
+ <div class="card ctl"><label>A <input type="range" id="oA" min="0" max="100" value="10"><b id="oAv">10</b></label><label>B <input type="range" id="oB" min="0" max="100" value="20"><b id="oBv">20</b></label><div class="row"><button class="btn" id="o1">A = 10, B = 20</button><button class="btn" id="o2">A = 60, B = 13</button></div></div>
+ <div class="chips" id="oT" style="margin-top:8px">${['Arithmetic','Comparison','Logical','Bitwise','Assignment','Range','Misc'].map((t,i)=>`<button data-v="${t}" class="${i?'':'on'}">${t}</button>`).join('')}</div>
+ <div class="say sm" id="oS" style="margin-top:8px"></div>`,
+ r:`<div class="card" id="oR"></div>`,
+ init(el){let tab='Arithmetic',C=0;const A=()=>+$('#oA',el).value,B=()=>+$('#oB',el).value;
+  const T=(h,rows)=>'<table class="btab"><tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td style="white-space:normal">${c}</td>`).join('')+'</tr>').join('')+'</table>';
+  const d=()=>{const a=A(),b=B();$('#oAv',el).textContent=a;$('#oBv',el).textContent=b;let h='',s='';
+   if(tab==='Arithmetic'){h=T(['Operator','Description','With your values'],[['+','Adds two operands',`A + B = <b>${a+b}</b>`],['−','Subtracts the second operand from the first',`A − B = <b>${a-b}</b>`],['*','Multiplies both operands',`A * B = <b>${a*b}</b>`],['/','Divides numerator by denominator',a?`B / A = <b>${Math.trunc(b/a)}</b>`:'B / A: <b style="color:var(--r)">crash, division by zero</b>'],['%','Modulus: the remainder after division',a?`B % A = <b>${b%a}</b>`:'B % A: <b style="color:var(--r)">crash</b>']]);s='A and B are Int, so <b>/</b> gives a whole number: the decimal part is dropped. Set A to 0 to see what division by zero does.'}
+   else if(tab==='Comparison'){h=T(['Operator','True when…','With your values'],[['==','the two values are equal',`(A == B) is <b>${a==b}</b>`],['!=','the two values are not equal',`(A != B) is <b>${a!=b}</b>`],['>','left is greater than right',`(A > B) is <b>${a>b}</b>`],['<','left is less than right',`(A < B) is <b>${a<b}</b>`],['>=','left is greater than or equal to right',`(A >= B) is <b>${a>=b}</b>`],['<=','left is less than or equal to right',`(A <= B) is <b>${a<=b}</b>`]]);s='Every comparison gives a <b>Bool</b>: true or false.'}
+   else if(tab==='Logical'){const p=a>0,q=b>0;h=T(['Operator','Description','With p = (A > 0) and q = (B > 0)'],[['&&','Logical AND: true only if both are true',`p && q is <b>${p&&q}</b>`],['||','Logical OR: true if any one is true',`p || q is <b>${p||q}</b>`],['!','Logical NOT: reverses the logical state',`!(p && q) is <b>${!(p&&q)}</b>`]])+`<p class="sm mu" style="margin:8px 0 0">p is ${p}, q is ${q}. Slide A or B down to 0 to make one false.</p>`;s='In Swift, logical operators work only on <b>Bool</b> values. You cannot use 1 and 0 as true and false the way C does, so compare first: <code>A > 0</code>.'}
+   else if(tab==='Bitwise'){const row=(l,n,x)=>`<tr><td>${l}</td><td>${b8(n)}</td><td><b>${x==null?n:x}</b></td></tr>`;h='<table class="btab"><tr><th></th><th>binary (8 bits)</th><th>decimal</th></tr>'+row('A',a)+row('B',b)+row('A & B',a&b)+row('A | B',a|b)+row('A ^ B',a^b)+row('~A',~a,~a)+row('A << 2',a<<2,a<<2)+row('A >> 2',a>>2)+'</table><p class="sm mu" style="margin:8px 0 0">& copies a bit if it is in both. | copies it if it is in either. ^ copies it if it is in one but not both. ~ flips every bit. << and >> move the bits left or right.</p>';s='Bitwise operators work bit by bit. Press <b>A = 60, B = 13</b> for the textbook example: 12, 61, 49, -61, 240, 15.'}
+   else if(tab==='Assignment'){h=`<div class="cnt" style="grid-template-columns:1fr"><div><b>${C}</b><span>C</span></div></div><div class="row" style="margin-top:8px">${[['=','C = A + B'],['+=','C += A'],['-=','C -= A'],['*=','C *= A'],['/=','C /= A'],['%=','C %= A'],['<<=','C <<= 2'],['>>=','C >>= 2'],['&=','C &= 2'],['^=','C ^= 2'],['|=','C |= 2']].map(o=>`<button class="btn" data-op="${o[0]}" style="font-family:var(--fm)">${o[1]}</button>`).join('')}</div>`;s='<code>C += A</code> is a short way to write <code>C = C + A</code>. The same pattern works for every operator. Press the buttons and watch C.'}
+   else if(tab==='Range'){const lo=Math.min(a,b)%10,hi=lo+Math.min(6,Math.abs(a-b)%7+1),r=(x,y)=>Array.from({length:Math.max(0,y-x+1)},(_,i)=>x+i).join(', ');h=T(['Operator','Description','Example'],[['Closed range  a...b','Runs from a to b and <b>includes both</b>',`${lo}...${hi} gives <b>${r(lo,hi)}</b>`],['Half-open range  a..<b','Runs from a to b but does <b>not include b</b>',`${lo}..<${hi} gives <b>${r(lo,hi-1)}</b>`],['One-sided range  a...','From a to the end of the elements','names[2...] gives the items from index 2 to the end'],['One-sided range  ...a','From the start up to a','names[...2] gives the items at index 0, 1 and 2']]);s='Ranges are shortcuts for a run of values. They are used most in <b>for-in</b> loops and for taking part of an array.'}
+   else{h=T(['Operator','Description','With your values'],[['Unary minus','Toggles the sign of a number with a prefixed −',`-A = <b>${-a}</b>`],['Unary plus','Returns the value without any change',`+A = <b>${a}</b>`],['Ternary conditional','Condition ? X : Y. If the condition is true the result is X, otherwise Y.',`A > B ? "A is bigger" : "A is not bigger" gives <b>"${a>b?'A is bigger':'A is not bigger'}"</b>`]]);s='The ternary operator is a one-line if…else.'}
+   $('#oR',el).innerHTML='<h3>'+tab+' operators</h3>'+h;$('#oS',el).innerHTML=s;
+   $$('[data-op]',el).forEach(x=>x.onclick=()=>{const o=x.dataset.op;C=o==='='?a+b:o==='+='?C+a:o==='-='?C-a:o==='*='?C*a:o==='/='?(a?Math.trunc(C/a):C):o==='%='?(a?C%a:C):o==='<<='?C<<2:o==='>>='?C>>2:o==='&='?C&2:o==='^='?C^2:C|2;d()})};
+  $('#oA',el).oninput=d;$('#oB',el).oninput=d;const set=(x,y)=>{$('#oA',el).value=x;$('#oB',el).value=y;d()};$('#o1',el).onclick=()=>set(10,20);$('#o2',el).onclick=()=>set(60,13);seg(el,'oT',v=>{tab=v;d()});d()}});
+
+/* decision making */
+const DM={if:['if',`var varA:Int = {A};
+
+/* Check the boolean condition using if statement */
+if varA < 20 {
+   /* If condition is true then print the following */
+   print("varA is less than 20");
+}
+print("Value of variable varA is \\(varA)");`,s=>{const o=[],m=['if varA < 20 {'];if(s.A<20){o.push('varA is less than 20');m.push('print("varA is less than 20")')}o.push('Value of variable varA is '+s.A);m.push('print("Value of variable varA is');return[o,m,s.A<20?'The condition is true, so the block runs.':'The condition is false, so the block is skipped. Nothing else happens.']},10,'An <b>if</b> statement is a Boolean expression followed by one or more statements.'],
+ ifelse:['if...else',`var varA:Int = {A};
+
+/* Check the boolean condition using if statement */
+if varA < 20 {
+   /* If condition is true then print the following */
+   print("varA is less than 20");
+} else {
+   /* If condition is false then print the following */
+   print("varA is not less than 20");
+}
+print("Value of variable varA is \\(varA)");`,s=>{const t=s.A<20;return[[t?'varA is less than 20':'varA is not less than 20','Value of variable varA is '+s.A],['if varA < 20 {',t?'print("varA is less than 20")':'print("varA is not less than 20")','print("Value of variable varA is'],t?'True: the first block runs and the else block is skipped.':'False: the else block runs.']},100,'An if can be followed by an optional <b>else</b>, which runs when the expression is false.'],
+ elseif:['if...else if...else',`var varA:Int = {A};
+
+/* Check the boolean condition using if statement */
+if varA == 20 {
+   /* If condition is true then print the following */
+   print("varA is equal to than 20");
+} else if varA == 50 {
+   /* If condition is true then print the following */
+   print("varA is equal to than 50");
+} else {
+   /* If condition is false then print the following */
+   print("None of the values is matching");
+}
+print("Value of variable varA is \\(varA)");`,s=>{const o=[],m=['if varA == 20 {'];if(s.A===20){o.push('varA is equal to than 20');m.push('print("varA is equal to than 20")')}else{m.push('} else if varA == 50 {');if(s.A===50){o.push('varA is equal to than 50');m.push('print("varA is equal to than 50")')}else{o.push('None of the values is matching');m.push('print("None of the values is matching")')}}o.push('Value of variable varA is '+s.A);m.push('print("Value of variable varA is');return[o,m,'The conditions are tested from the top. The first one that is true wins; the rest are not even checked. Try 20, then 50.']},100,'<b>else if</b> tests several conditions in one statement.'],
+ nested:['Nested if',`var varA:Int = {A};
+var varB:Int = {B};
+
+/* Check the boolean condition using if statement */
+if varA == 100 {
+   /* If condition is true then print the following */
+   print("First condition is satisfied");
+
+   if varB == 200 {
+      /* If condition is true then print the following */
+      print("Second condition is also satisfied");
+   }
+}
+print("Value of variable varA is \\(varA)");
+print("Value of variable varB is \\(varB)");`,s=>{const o=[],m=['if varA == 100 {'];if(s.A===100){o.push('First condition is satisfied');m.push('print("First condition is satisfied")','if varB == 200 {');if(s.B===200){o.push('Second condition is also satisfied');m.push('print("Second condition is also satisfied")')}}o.push('Value of variable varA is '+s.A,'Value of variable varB is '+s.B);m.push('print("Value of variable varA is','print("Value of variable varB is');return[o,m,s.A===100?'The inner if is only reached because the outer one is true.':'The outer condition is false, so the inner if is never even looked at.']},100,'One if inside another.'],
+ sw:['switch',`var index = {A}
+
+switch index {
+   case 100 :
+      print( "Value of index is 100")
+   case 10,15 :
+      print( "Value of index is either 10 or 15")
+   case 5 :
+      print( "Value of index is 5")
+   default :
+      print( "default case")
+}`,s=>{const a=s.A,r=a===100?['case 100 :','Value of index is 100','print( "Value of index is 100")']:a===10||a===15?['case 10,15 :','Value of index is either 10 or 15','print( "Value of index is either 10 or 15")']:a===5?['case 5 :','Value of index is 5','print( "Value of index is 5")']:['default :','default case','print( "default case")'];return[[r[1]],['switch index {',r[0],r[2]],'Swift runs the matching case and then <b>leaves the switch</b>. No break is needed, unlike C or Java. One case can list several values.']},10,'A <b>switch</b> tests a value against a list of values.']};
+S({o:340,k:'Swift · decision making',t:'if, else and switch: move the value, follow the path',wide:true,
+ l:`<div class="chips" id="dmT">${Object.keys(DM).map((k,i)=>`<button data-v="${k}" class="${i?'':'on'}">${DM[k][0]}</button>`).join('')}</div>
+ <div class="say sm" id="dmD" style="margin-top:8px"></div>
+ <div class="card ctl" style="margin-top:8px"><label><span id="dmAn">varA</span> <input type="range" id="dmA" min="0" max="120" step="5" value="10"><b id="dmAv">10</b></label><label id="dmBl">varB <input type="range" id="dmB" min="0" max="300" step="50" value="200"><b id="dmBv">200</b></label></div>
+ <div class="card" style="margin-top:8px"><h3>Output</h3><div class="logc" id="dmO"></div></div><div class="say sm" id="dmS" style="margin-top:8px"></div>`,
+ r:`<div id="dmC"></div><p class="sm mu">The highlighted lines are the ones that actually run.</p>`,
+ init(el){let k='if';const d=()=>{const D=DM[k],s={A:+$('#dmA',el).value,B:+$('#dmB',el).value},r=D[2](s);$('#dmAv',el).textContent=s.A;$('#dmBv',el).textContent=s.B;$('#dmAn',el).textContent=k==='sw'?'index':'varA';$('#dmBl',el).style.display=k==='nested'?'':'none';
+   $('#dmC',el).innerHTML=code(D[1].replace('{A}',s.A).replace('{B}',s.B));mark($('#dmC pre',el),r[1]);$('#dmO',el).textContent=r[0].join('\n');$('#dmS',el).innerHTML=r[2];$('#dmD',el).innerHTML=D[4]};
+  seg(el,'dmT',v=>{k=v;$('#dmA',el).value=DM[k][3];d()});$('#dmA',el).oninput=d;$('#dmB',el).oninput=d;d()}});
+
+/* loops */
+S({o:350,k:'Swift · loops',t:'Loops: run them one pass at a time',wide:true,
+ l:`<div class="chips" id="lpT"><button data-v="for" class="on">for-in</button><button data-v="while">while</button><button data-v="repeat">repeat...while</button></div>
+ <div class="say sm" id="lpD" style="margin-top:8px"></div>
+ <div class="card ctl ins" style="margin-top:8px"><label id="lpFl" class="sm">someInts (numbers with commas)<input id="lpF" value="10, 20, 30"></label><label id="lpWl">start value of index <input type="range" id="lpW" min="8" max="20" value="10"><b id="lpWv">10</b></label>
+ <div class="row"><button class="btn pri" id="lpStep">Next pass ›</button><button class="btn" id="lpRun">▶ Run all</button><button class="btn" id="lpRs">Reset</button></div></div>
+ <div class="card" style="margin-top:8px"><h3>Variables</h3><div class="vars" id="lpV"></div></div>`,
+ r:`<div id="lpC"></div><div class="card"><h3>Output</h3><div class="logc" id="lpO" style="min-height:110px"></div></div><div class="say sm" id="lpS"></div>`,
+ init(el){const me=this;let k='for',st;const arr=()=>$('#lpF',el).value.split(',').map(x=>parseInt(x,10)).filter(x=>!isNaN(x));
+  const src=()=>k==='for'?`var someInts:[Int] = [${arr().join(', ')}]\n\nfor index in someInts {\n   print( "Value of index is \\(index)")\n}`:k==='while'?`var index = ${$('#lpW',el).value}\n\nwhile index < 15 {\n   print( "Value of index is \\(index)")\n   index = index + 1\n}`:`var index = ${$('#lpW',el).value}\n\nrepeat {\n   print( "Value of index is \\(index)")\n   index = index + 1\n}\nwhile index < 15`;
+  const reset=()=>{me._r=(me._r||0)+1;st={i:0,index:+$('#lpW',el).value,out:[],done:0,first:1};draw(null,'Press <b>Next pass</b>.')};
+  const draw=(m,s)=>{$('#lpWv',el).textContent=$('#lpW',el).value;$('#lpFl',el).style.display=k==='for'?'':'none';$('#lpWl',el).style.display=k==='for'?'none':'';$('#lpC',el).innerHTML=code(src());mark($('#lpC pre',el),m);$('#lpO',el).textContent=st.out.join('\n');$('#lpS',el).innerHTML=s;
+   $('#lpV',el).innerHTML=k==='for'?`<div><span>someInts</span><b>[${arr().join(', ')}]</b></div><div><span>index</span><b>${st.i?arr()[st.i-1]:'–'}</b></div>`:`<div><span>index</span><b>${st.index}</b></div><div><span>index &lt; 15</span><b>${st.index<15}</b></div>`;
+   $('#lpD',el).innerHTML=k==='for'?'<b>for-in</b> performs a set of statements for each item in a range, sequence or collection.':k==='while'?'<b>while</b> repeats while a condition is true. It tests the condition <b>before</b> executing the loop body.':'<b>repeat...while</b> is like while, except that it tests the condition at the <b>end</b> of the loop body.'};
+  const step=()=>{if(st.done)return false;const P='print( "Value of index is';
+   if(k==='for'){const a=arr();if(st.i>=a.length){st.done=1;draw(null,a.length?'No items left. The loop ends.':'The array is empty, so the body never runs.');return false}st.i++;st.out.push('Value of index is '+a[st.i-1]);draw(['for index in someInts {',P],`Pass ${st.i}: index takes the value of item ${st.i}, which is <b>${a[st.i-1]}</b>.`)}
+   else if(k==='while'){if(st.index<15){st.out.push('Value of index is '+st.index);st.index++;draw(['while index < 15 {',P,'index = index + 1'],'The condition was true, so the body ran and index grew by 1.')}else{st.done=1;draw(['while index < 15 {'],st.out.length?'index is 15, so the condition is false and the loop ends.':'<b>The condition is false at the very start, so the body never runs.</b> No output at all.');return false}}
+   else{if(st.first||st.index<15){const f=st.first;st.first=0;st.out.push('Value of index is '+st.index);st.index++;draw(['repeat {',P,'index = index + 1'],f?'The body runs <b>first</b>, before any check.':'The check at the bottom was true, so the body ran again.')}else{st.done=1;draw(['while index < 15'],st.out.length===1?'<b>The body ran once even though the condition was never true</b>, because the check comes at the end. Compare with while.':'The check at the bottom is false. The loop ends.');return false}}return true};
+  $('#lpStep',el).onclick=()=>{me._r=(me._r||0)+1;step()};$('#lpRun',el).onclick=async()=>{reset();const my=me._r;while(my===me._r&&step())await sleep(650)};$('#lpRs',el).onclick=reset;$('#lpF',el).oninput=reset;$('#lpW',el).oninput=reset;seg(el,'lpT',v=>{k=v;reset()});reset()},
+ leave(){this._r=(this._r||0)+1}});
+
+/* arrays, strings, functions */
+S({o:360,k:'Swift · arrays',t:'Arrays: a row of numbered boxes',wide:true,
+ l:`<p>An array holds several values of the <b>same type</b>, in order. Each box has an index, starting at <b>0</b>.</p>
+ <ul class="pt sm"><li>An empty array of a type: <code>var someArray = [SomeType]()</code></li><li>An array with values: <code>var someInts:[Int] = [10, 20, 30]</code></li><li>Read a value with <b>subscript syntax</b>: the index in square brackets after the name. <code>var someVar = someArray[index]</code></li></ul>
+ ${old('<code>var someInts = [Int](count: 3, repeatedValue: 0)</code>','This old form no longer compiles. Since Swift 3 it is written <code>[Int](repeating: 0, count: 3)</code>.')}`,
+ r:`<div class="card ctl"><label>count <input type="range" id="arN" min="1" max="6" value="3"><b id="arNv">3</b></label><label>repeated value <input type="range" id="arV" min="0" max="50" step="5" value="10"><b id="arVv">10</b></label><label>index to read <input type="range" id="arI" min="0" max="7" value="0"><b id="arIv">0</b></label></div>
+ <div class="card"><div class="bits" id="arB" style="flex-wrap:wrap"></div></div><div id="arC"></div><div class="logc" id="arO"></div>`,
+ init(el){const d=()=>{const n=+$('#arN',el).value,v=+$('#arV',el).value,i=+$('#arI',el).value;$('#arNv',el).textContent=n;$('#arVv',el).textContent=v;$('#arIv',el).textContent=i;
+   $('#arB',el).innerHTML=Array.from({length:n},(_,k)=>`<div style="text-align:center"><span style="width:54px;height:44px" class="${k===i?'one':''}">${v}</span><div class="sm mu">[${k}]</div></div>`).join('');
+   $('#arC',el).innerHTML=code(`var someInts = [Int](repeating: ${v}, count: ${n})\n\nvar someVar = someInts[${i}]\nprint( "Value at index ${i} is \\(someVar)" )`);$('#arO',el).innerHTML=i<n?`Value at index ${i} is ${v}`:`<span class="e">Fatal error: Index out of range</span>\n<span class="y">The array has ${n} box${n>1?'es':''}: index 0 to ${n-1}. There is no box ${i}, so the app crashes.</span>`};
+  ['arN','arV','arI'].forEach(x=>$('#'+x,el).oninput=d);d()}});
+
+S({o:370,k:'Swift · strings',t:'Strings: type your own and see every result',wide:true,
+ l:`<p>A String is created from a <b>string literal</b> (text in double quotes) or by creating an <b>instance</b> of String.</p>
+ <div class="card ctl ins"><label class="sm">constA<input id="stA" value="Hello,"></label><label class="sm">constB<input id="stB" value="World!"></label><p class="sm mu" style="margin:0">Clear a box completely to see isEmpty change.</p></div>
+ ${old('“Swift strings do not have a length property, but you can use the global count() function”','That was the first version of Swift. Today every string has a <b>.count</b> property, which is what the code itself uses: <code>varA.count</code>.')}`,
+ r:`<div id="stC"></div><div class="logc" id="stO" style="min-height:120px"></div><div class="say sm" id="stS"></div>`,
+ init(el){const q=s=>'"'+s.replace(/"/g,'\\"')+'"',d=()=>{const a=$('#stA',el).value,b=$('#stB',el).value;
+   $('#stC',el).innerHTML=code(`let constA = ${q(a)}                 // string literal\nlet constB = String(${q(b)})         // String instance\n\nprint( constA.isEmpty )                  // is it empty?\nvar stringA = constA + constB            // concatenation\nprint( stringA )\nprint( "\\(stringA), length is \\(stringA.count)" )\n\nif constA == constB {                    // comparison\n   print( "\\(constA) and \\(constB) are equal" )\n} else {\n   print( "\\(constA) and \\(constB) are not equal" )\n}`);
+   $('#stO',el).textContent=[String(a.length===0),a+b,`${a+b}, length is ${[...(a+b)].length}`,a===b?`${a} and ${b} are equal`:`${a} and ${b} are not equal`].join('\n');
+   $('#stS',el).innerHTML='<b>+</b> joins two strings exactly as they are: it adds no space. <b>==</b> compares the text, letter by letter, and capital letters count as different.'};
+  $('#stA',el).oninput=d;$('#stB',el).oninput=d;d()}});
+
+const FP=[['func','The keyword that starts every function.'],['mult','The <b>name</b> of the function. You use it to call the function.'],['(no1: Int, no2: Int)','The <b>parameters</b>: each has a name and a type. When you call the function, arguments must be given in the same order.'],['-> Int','The <b>return type</b>. The arrow <b>-></b> is followed by the type of value the function gives back.'],['return no1*no2','The <b>body</b> does the work, and <b>return</b> hands the result back to the caller.']];
+S({o:380,k:'Swift · functions',t:'Functions: name, parameters, return type',wide:true,
+ l:`<p>A function is a named block of code you can call again and again. Tap each coloured part.</p>
+ <pre class="code" style="font-size:15px"><div style="white-space:pre-wrap;min-width:0"><span class="arg" data-i="0">func</span> <span class="arg" data-i="1">mult</span><span class="arg" data-i="2">(no1: Int, no2: Int)</span> <span class="arg" data-i="3">-> Int</span> {
+   <span class="arg" data-i="4">return no1*no2</span>
+}</div></pre>
+ <div class="say" id="fnS" style="margin-top:8px">Five parts.</div>
+ ${code('func funcname(Parameters) -> returntype {\n   Statement1\n   Statement2\n   ---\n   Statement N\n   return parameters\n}')}`,
+ r:`<div class="g2"><div class="card ctl ins"><h3>With parameters</h3><label class="sm">no1 <input type="number" id="fnA" value="2" style="width:90px;display:inline-block"></label><label class="sm">no2 <input type="number" id="fnB" value="20" style="width:90px;display:inline-block"></label><label class="sm"><input type="checkbox" id="fnSw"> write the arguments in the wrong order</label><div id="fnC"></div><div class="logc" id="fnO"></div></div>
+ <div class="card ctl ins"><h3>Returning a String</h3><label class="sm">name <input id="fnN" value="First Program"></label><div id="fnC2"></div><div class="logc" id="fnO2"></div>
+ <h3 style="margin-top:8px">Without parameters</h3>${code('func votersname() -> String {\n   return "Alice"\n}\nprint(votersname())')}<div class="logc">Alice</div></div></div>`,
+ init(el){$$('.arg',el).forEach(a=>a.onclick=()=>{$$('.arg',el).forEach(x=>x.classList.toggle('on',x===a));const p=FP[+a.dataset.i];$('#fnS',el).innerHTML=`<b style="font-family:var(--fm)">${esc(p[0])}</b><br>${p[1]}`});
+  const d=()=>{const a=parseInt($('#fnA',el).value,10)||0,b=parseInt($('#fnB',el).value,10)||0,sw=$('#fnSw',el).checked;$('#fnC',el).innerHTML=code('func mult(no1: Int, no2: Int) -> Int {\n   return no1*no2\n}\nprint(mult('+(sw?`no2: ${b}, no1: ${a}`:`no1: ${a}, no2: ${b}`)+'))');$('#fnO',el).innerHTML=sw?"<span class=\"e\">error: argument 'no1' must precede argument 'no2'</span>":String(a*b);
+   const n=$('#fnN',el).value;$('#fnC2',el).innerHTML=code('func student(name: String) -> String {\n   return name\n}\nprint(student(name: "'+n.replace(/"/g,'\\"')+'"))');$('#fnO2',el).textContent=n};
+  ['fnA','fnB','fnN'].forEach(x=>$('#'+x,el).oninput=d);$('#fnSw',el).onchange=d;d()}});
+/* ===== Views and the view hierarchy ===== */
+/* id, name, parent, depth, [x,y,w,h] inside a 200 x 360 window, colour */
+const VH=[['win','Window',null,0,[0,0,200,360],'#8e8e93'],['root','Root view','win',1,[6,6,188,348],'#007aff'],['nav','Navigation bar','root',2,[12,14,176,44],'#ff9500'],['title','Title label','nav',3,[60,24,80,24],'#ff3b30'],['content','Content view','root',2,[12,66,176,280],'#34c759'],['img','Image view','content',3,[24,80,152,110],'#af52de'],['lbl','Label','content',3,[24,200,152,30],'#ff3b30'],['btn','Button','content',3,[54,250,92,36],'#5856d6']];
+S({o:400,k:'Views · the view hierarchy',t:'Views inside views: the view hierarchy',q5:true,
+ l:`<div class="q5"><div class="q show" style="--c:var(--g)"><b>What is it?</b>A <b>view hierarchy</b> defines the relationships of views in a window to each other. Think of an upside-down tree with the <b>window</b> at the top.</div>
+ <div class="q show" style="--c:var(--r)"><b>What problem does it solve?</b>A screen has many pieces. iOS needs to know which piece is inside which, what is drawn on top of what, and who should react to a touch.</div>
+ <div class="q show" style="--c:var(--v)"><b>How does it work?</b>The essential fact is <b>enclosure</b>: one view contains other views, and the window contains them all. Each view has a <b>super view</b> (the view that encloses it) and any number of <b>sub views</b> (the views it encloses).</div></div>
+ <div class="say sm" id="vhS" style="margin-top:8px"></div>
+ <ul class="pt sm" style="margin-top:8px"><li>You build compound views by adding <b>sub views</b> to a <b>super view</b>.</li><li>The hierarchy decides the <b>layering order</b> when the window is drawn, and it is a major part of the <b>responder chain</b> that handles touches.</li></ul>`,
+ r:`<div class="row"><button class="btn" id="vh3">Pull the layers apart (3D)</button><span class="sm mu">In 3D, drag to turn the stack.</span></div>
+ <div style="display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;align-items:start"><div class="card"><h3>The tree. Tap a view.</h3><div class="tree" id="vhT"></div></div><div class="w3" id="vhW" style="height:430px"><div class="world" id="vhWd" style="width:200px;height:360px;margin:-180px 0 0 -100px"></div></div></div>`,
+ init(el){let sel='root',ex=0,rx=0,ry=0,d=null;const W=$('#vhWd',el),sc=$('#vhW',el);
+  $('#vhT',el).innerHTML=VH.map(v=>`<div data-v="${v[0]}" style="margin-left:${v[3]*20}px;border-left:4px solid ${v[5]}">${v[1]}</div>`).join('');
+  W.innerHTML=VH.map(v=>`<div class="vbox" data-v="${v[0]}" style="left:${v[4][0]}px;top:${v[4][1]}px;width:${v[4][2]}px;height:${v[4][3]}px;border-color:${v[5]};color:${v[5]};background:${v[5]}22;cursor:pointer">${v[1]}</div>`).join('');
+  const draw=()=>{W.style.transform=ex?`rotateX(${rx}deg) rotateY(${ry}deg)`:'';$$('.vbox',W).forEach(b=>{const v=VH.find(x=>x[0]===b.dataset.v);b.style.transform=ex?`translateZ(${v[3]*46-70}px)`:'';b.style.boxShadow=v[0]===sel?'0 0 0 3px #fff, 0 0 18px '+v[5]:'';b.style.background=v[5]+(v[0]===sel?'66':'22')});
+   $$('#vhT div',el).forEach(t=>t.classList.toggle('on',t.dataset.v===sel));const v=VH.find(x=>x[0]===sel),sup=VH.find(x=>x[0]===v[2]),subs=VH.filter(x=>x[2]===sel).map(x=>x[1]);
+   $('#vhS',el).innerHTML=`<b>${v[1]}</b><br>Super view: ${sup?'<b>'+sup[1]+'</b>':'none. The window is the topmost node, the only view without a super view.'}<br>Sub views: ${subs.length?'<b>'+subs.join(', ')+'</b>':'none. A view may have any number of sub views, or none.'}`;$('#vh3',el).textContent=ex?'Put the layers back (flat)':'Pull the layers apart (3D)'};
+  const pick1=e=>{const t=e.target.closest('[data-v]');if(t){sel=t.dataset.v;draw()}};$('#vhT',el).onclick=pick1;W.onclick=pick1;
+  $('#vh3',el).onclick=()=>{ex=!ex;rx=ex?18:0;ry=ex?-38:0;draw()};
+  sc.onpointerdown=e=>{if(!ex)return;d={x:e.clientX,y:e.clientY,rx,ry}};sc.onpointermove=e=>{if(!d)return;ry=Math.max(-70,Math.min(70,d.ry+(e.clientX-d.x)*.4));rx=Math.max(-20,Math.min(60,d.rx-(e.clientY-d.y)*.4));draw()};sc.onpointerup=sc.onpointercancel=sc.onpointerleave=()=>d=null;draw()}});
+
+/* storyboard and view controllers */
+const SBE=`MyExample[9912:704408] [WindowScene] Failed to instantiate the default
+view controller for UIMainStoryboardFile 'Main' - perhaps the
+designated entry point is not set?`;
+const scene=(x,y,t,sub,arrow)=>`<g><rect x="${x}" y="${y}" width="120" height="150" rx="10" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><text x="${x+60}" y="${y+22}" text-anchor="middle" font-size="12" font-weight="700" fill="#111">${t}</text><text x="${x+60}" y="${y+80}" text-anchor="middle" font-size="11" fill="#666">${sub}</text>${arrow?`<path d="M${x-34} ${y+75}H${x-6}" stroke="#34c759" stroke-width="4" marker-end="url(#ah)"/>`:''}</g>`;
+S({o:410,k:'Views · storyboard and view controllers',t:'Storyboards: several screens in one file',q5:true,steps:5,
+ l:`<div class="q5"><div class="q show" style="--c:var(--g)"><b>What is it?</b>A <b>storyboard</b> lets you design the views of <b>multiple view controllers</b> in one file, and create the <b>transitions</b> between them. A view controller manages one screen.</div>
+ <div class="q show" style="--c:var(--y)"><b>Why do we need it?</b>It saves time building user interfaces, and you can see the whole flow of the app at once. Auto Layout and Size Classes make the screens resize for different iPhones and iPads.</div></div>
+ <ul class="pt sm" style="margin-top:8px;gap:4px"><li data-s="1">A new project: one view controller. The arrow on its left marks it as the <b>initial view controller</b>.</li><li data-s="2">Drag a <b>Tab Bar Controller</b> from the Object Library. It comes with two view controllers, one for each tab. It is a <b>container</b> view controller.</li><li data-s="3">Build and run. The app cannot find a starting screen.</li><li data-s="4">Select the Tab Bar Controller and tick <b>Is Initial View Controller</b> in the Attributes inspector.</li><li data-s="5">Build and run again: two tabs. Tap them on the phone.</li></ul>
+ ${old('Project options “Use Core Data, Include Unit Tests and UI Tests”, and storyboards as the standard way','Xcode now shows <b>Storage</b> and <b>Include Tests</b>, and new projects default to <b>SwiftUI</b>. Storyboards still work: choose Interface → Storyboard.')}`,
+ r:`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start"><div class="stage"><div class="card" style="padding:6px"><svg viewBox="0 0 470 340" id="sbV" style="width:100%;display:block;background:var(--code);border-radius:8px"></svg></div>
+ <label class="chk7 card"><input type="checkbox" id="sbI"> Is Initial View Controller (for the Tab Bar Controller)</label><div class="logc" id="sbL" style="min-height:64px"></div></div>${iphone('ip3','')}</div>`,
+ init(el){const me=this;me.n=0;me.d=()=>{const n=me.n,ini=$('#sbI',el).checked,tab=n>=2;$('#sbI',el).disabled=!tab;
+   $('#sbV',el).innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34c759"/></marker></defs>'+(tab?scene(50,95,'Tab Bar Controller','[ Item 1 | Item 2 ]',ini)+scene(310,10,'Item 1','View Controller')+scene(310,180,'Item 2','View Controller')+'<path d="M170 150C240 150 240 85 310 85M170 190C240 190 240 255 310 255" fill="none" stroke="#9aa3ad" stroke-width="2.5"/><circle cx="240" cy="118" r="9" fill="#ff9500"/><circle cx="240" cy="222" r="9" fill="#ff9500"/><text x="240" y="174" text-anchor="middle" font-size="10" fill="#94a1c9">embed relationship</text>':scene(175,95,'View Controller','empty view',true));
+   const run=n===3||n>=5,ok=!tab||ini,sc=$('#ip3 .iph-sc',el),L=$('#sbL',el);
+   if(!run){sc.innerHTML='<div class="empty" style="padding-top:150px">App not running</div>';L.textContent=n===4?(ini?'Entry point set. Press Next to run.':'Tick the box above.'):''}
+   else if(!ok){sc.innerHTML='<div style="height:100%;background:#000"></div>';L.innerHTML='<span class="e">'+SBE+'</span>\n<span class="y">The app did not find the initial view controller to show.</span>'}
+   else{L.innerHTML='<span class="g">Build succeeded. Running on the Simulator.</span>';let t=me.tab||0;sc.innerHTML=tab?`<div style="display:grid;place-items:center;height:calc(100% - 50px);font-size:20px;color:#8e8e93">Item ${t+1}</div><div class="itab"><button class="${t?'':'on'}" data-t="0">■<br>Item 1</button><button class="${t?'on':''}" data-t="1">●<br>Item 2</button></div>`:'<div class="empty" style="padding-top:150px">empty view</div>';$$('.itab button',sc).forEach(b=>b.onclick=()=>{me.tab=+b.dataset.t;me.d()})}};
+  $('#sbI',el).onchange=me.d;me.d()},
+ step(n,el){this.n=n;if(n<4)$('#sbI',el).checked=false;if(n>=5&&!$('#sbI',el).checked)$('#sbI',el).checked=true;this.d()}});
+
+/* controls gallery */
+const UC=[['Button','UIButton','A view that performs custom actions based on user interaction. When tapped it runs the action attached to it. You can change its look with a title or an image.',s=>`<div style="display:grid;place-items:center;height:100%;gap:0"><div><button class="ibtn" id="ucB" style="background:#007aff;color:#fff;border-radius:10px;padding:10px 22px">Tap me</button><div id="ucO" style="text-align:center;margin-top:12px;color:#666">Tapped 0 times</div></div></div>`,(sc)=>{let n=0;const o=$('#ucO',sc);$('#ucB',sc).onclick=()=>o.textContent='Tapped '+(++n)+' times'}],
+ ['Label','UILabel','Displays plain static text or styled text. It is read-only: the user cannot edit it. You can style it with a font, size and background colour.',s=>`<div style="padding:60px 16px;text-align:center"><div style="font-size:26px;font-weight:700">Hello World</div><div style="margin-top:14px;color:#ff3b30;font-style:italic">styled text</div><div style="margin-top:14px;background:#ffcc00;padding:6px;border-radius:6px">with a background</div></div>`],
+ ['Text Field','UITextField','Lets the user enter a <b>single line of text</b>. It brings up the keyboard when touched. Good for small inputs such as a name or an email.',s=>`<div style="padding:60px 16px"><input class="itf" id="ucT" placeholder="Enter your name"><div id="ucO" style="margin-top:12px;color:#666">You typed: </div></div><div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:#d1d3d9;display:grid;place-items:center;color:#555;font-size:13px">keyboard appears here</div>`,(sc)=>{$('#ucT',sc).oninput=e=>$('#ucO',sc).textContent='You typed: '+e.target.value}],
+ ['Image View','UIImageView','Shows images, and resizes them automatically to fit the size of the view. It can show one image or an animated sequence.',s=>`<div style="padding:30px 16px;text-align:center"><div id="ucI" style="margin:auto;width:180px;height:120px;border-radius:10px;background:linear-gradient(135deg,#5ac8fa,#34c759);display:grid;place-items:center;color:#fff;font-weight:700;transition:.4s">image</div><div class="iseg" style="margin-top:16px"><button class="on" data-z="180,120">Wide</button><button data-z="110,150">Tall</button><button data-z="70,70">Small</button></div><div style="margin-top:10px;color:#666;font-size:13px">The image is resized to fit the view.</div></div>`,(sc)=>{$$('.iseg button',sc).forEach(b=>b.onclick=()=>{const z=b.dataset.z.split(',');$('#ucI',sc).style.width=z[0]+'px';$('#ucI',sc).style.height=z[1]+'px';$$('.iseg button',sc).forEach(x=>x.classList.toggle('on',x===b))})}],
+ ['Progress View','UIProgressView','Shows the progress of a task, so people are not left staring at a static screen during a long operation. It tells them how long the task will take.',s=>`<div style="padding:80px 20px;text-align:center"><div style="height:5px;border-radius:3px;background:#e5e5ea;overflow:hidden"><div id="ucP" style="height:100%;width:0;background:#007aff;transition:width .2s"></div></div><div id="ucO" style="margin-top:10px;color:#666">0%</div><button class="ibtn" id="ucB" style="margin-top:14px">Start download</button></div>`,(sc,me)=>{$('#ucB',sc).onclick=async()=>{const my=me._r=(me._r||0)+1;for(let p=0;p<=100;p+=4){if(my!==me._r||!$('#ucP',sc))return;$('#ucP',sc).style.width=p+'%';$('#ucO',sc).textContent=p+'%'+(p===100?' · done':'');await sleep(90)}}}],
+ ['Date Picker','UIDatePicker','Selects a date, a time, or both. It also provides a countdown timer. Its <b>modes</b> set which of these it shows.',s=>`<div style="padding:40px 14px;text-align:center"><div class="iseg" id="ucM"><button class="on" data-m="date">Date</button><button data-m="time">Time</button><button data-m="both">Both</button><button data-m="count">Timer</button></div><div id="ucD" style="margin-top:26px;font-size:20px"></div></div>`,(sc)=>{const W=(a)=>`<span style="display:inline-block;margin:0 3px;padding:8px 10px;background:#eeeef0;border-radius:8px">${a}</span>`,T={date:W('23')+W('December')+W('2026'),time:W('9')+W('41')+W('AM'),both:W('Wed 23 Dec')+W('9')+W('41')+W('AM'),count:W('0 hours')+W('15 min')};const d=m=>$('#ucD',sc).innerHTML=T[m];$$('#ucM button',sc).forEach(b=>b.onclick=()=>{$$('#ucM button',sc).forEach(x=>x.classList.toggle('on',x===b));d(b.dataset.m)});d('date')}],
+ ['Switch','UISwitch','Lets the user see and change an option that is either <b>on or off</b>, such as turning a setting on or off.',s=>`<div style="padding:70px 18px">${['Wi-Fi','Bluetooth','Dark mode'].map((t,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e5e5ea"><span>${t}</span><button class="isw${i?'':' on'}"></button></div>`).join('')}</div>`,(sc)=>{$$('.isw',sc).forEach(b=>b.onclick=()=>{b.classList.toggle('on');if(b===$$('.isw',sc)[2]){sc.style.background=b.classList.contains('on')?'#1c1c1e':'';sc.style.color=b.classList.contains('on')?'#fff':''}})}],
+ ['Slider','UISlider','A horizontal bar with a thumb that slides between a <b>minimum and maximum</b> value. Used for things like screen brightness or speaker volume.',s=>`<div style="padding:90px 18px;text-align:center"><div>Brightness</div><input type="range" id="ucR" min="20" max="100" value="100" style="width:100%;margin-top:10px"><div id="ucO" style="margin-top:8px;color:#666">100%</div></div><div id="ucK" style="position:absolute;inset:0;background:#000;opacity:0;pointer-events:none"></div>`,(sc)=>{$('#ucR',sc).oninput=e=>{$('#ucK',sc).style.opacity=(100-e.target.value)/115;$('#ucO',sc).textContent=e.target.value+'%'}}],
+ ['Segmented Control','UISegmentedControl','A horizontal control made of several <b>segments</b>. Each segment acts as a separate button or view.',s=>`<div style="padding:50px 14px"><div class="iseg" id="ucG"><button class="on">Map</button><button>Transit</button><button>Satellite</button></div><div id="ucO" style="margin-top:20px;height:170px;border-radius:10px;background:#dfe9d8;display:grid;place-items:center;color:#555">Map view</div></div>`,(sc)=>{const C=['#dfe9d8','#d6e4ff','#3a4a3a'];$$('#ucG button',sc).forEach((b,i)=>b.onclick=()=>{$$('#ucG button',sc).forEach(x=>x.classList.toggle('on',x===b));const o=$('#ucO',sc);o.textContent=b.textContent+' view';o.style.background=C[i];o.style.color=i===2?'#fff':'#555'})}],
+ ['Web View','UIWebView','Embeds a website or rich HTML content inside the app. It acts like an HTML iframe.',s=>`<div style="padding:34px 10px 0"><div style="border:1px solid #c7c7cc;border-radius:8px;overflow:hidden"><div style="background:#f2f2f7;padding:5px 8px;font-size:11px;color:#666">example.com</div><div style="padding:12px;height:260px"><div style="font-size:18px;font-weight:700;color:#007aff">A web page</div><p style="font-size:13px">This HTML page is shown inside the app, without opening the browser.</p><div style="height:8px;background:#e5e5ea;border-radius:4px;margin:6px 0"></div><div style="height:8px;background:#e5e5ea;border-radius:4px;width:70%"></div></div></div></div>`,null,old('The class <b>UIWebView</b>','UIWebView has been deprecated since iOS 12 and the App Store no longer accepts apps that use it. Use <b>WKWebView</b> (from the WebKit framework) instead.')],
+ ['Scroll View','UIScrollView','Shows content that is <b>larger than its own boundaries</b>, such as a long document or several images. Seeing one tells you there is more content beyond the visible area.',s=>`<div style="height:100%;overflow:auto;padding:14px">${Array.from({length:9},(_,i)=>`<div style="height:90px;border-radius:10px;margin-bottom:10px;background:${['#ff9500','#34c759','#007aff','#af52de','#ff3b30'][i%5]};color:#fff;display:grid;place-items:center;font-weight:700">Image ${i+1}</div>`).join('')}</div>`]];
+S({o:420,k:'Views · widgets and their attributes',t:'The UI controls: try each one',wide:true,
+ l:`<p>Tap a control. It appears on the iPhone, and it works.</p><div class="chips" id="ucC">${UC.map((u,i)=>`<button data-v="${i}" class="${i?'':'on'}">${u[0]}</button>`).join('')}</div>
+ <div class="say" id="ucS" style="margin-top:10px"></div><div id="ucX"></div>`,
+ r:`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start"><div class="card"><h3>Class to use in code</h3><div id="ucN" style="font:700 22px var(--fm);color:var(--g)"></div><p class="sm mu" style="margin:8px 0 0">Every control is a class from UIKit. You add it in the storyboard, then connect it to your code with an outlet or an action.</p></div>${iphone('ip4','')}</div>`,
+ init(el){const me=this,sc=$('#ip4 .iph-sc',el);const show=i=>{me._r=(me._r||0)+1;const u=UC[i];sc.style.background='';sc.style.color='';sc.innerHTML=u[3]();if(u[4])u[4](sc,me);$('#ucS',el).innerHTML=`<b>${u[0]}.</b> ${u[2]}`;$('#ucN',el).textContent=u[1];$('#ucX',el).innerHTML=u[5]||''};seg(el,'ucC',v=>show(+v));show(0)},
+ leave(){this._r=(this._r||0)+1}});
+
+/* simple application */
+const APPS8={sum:{n:'Add two numbers',f:['First number','Second number'],b:'Add',code:`import UIKit
+
+class ViewController: UIViewController {
+
+    @IBOutlet weak var txtFirst: UITextField!
+    @IBOutlet weak var txtSecond: UITextField!
+    @IBOutlet weak var lblRes: UILabel!
+    @IBOutlet weak var btnClick: UIButton!
+
+    @IBAction func btnClick(sender: AnyObject) {
+        let first= Double(txtFirst.text!)
+        let second= Double(txtSecond.text!)
+        let res=Double(first! + second!)
+        lblRes.text="Sum is \\(res)"
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view, typically
+        // from a nib.
+    }
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        // Dispose of any resources that can be recreated.
+    }
+}`,m:['@IBAction func btnClick','let first= Double(txtFirst.text!)','let second= Double(txtSecond.text!)','let res=Double(first! + second!)','lblRes.text="Sum is'],calc:v=>'Sum is '+fmt(v[0]+v[1]),crash:1},
+ safe:{n:'Add two numbers, safely',f:['First number','Second number'],b:'Add',code:`@IBAction func btnClick(sender: AnyObject) {
+    if let first = Double(txtFirst.text!),
+       let second = Double(txtSecond.text!) {
+        let res = first + second
+        lblRes.text = "Sum is \\(res)"
+    } else {
+        lblRes.text = "Please enter two numbers"
+    }
+}`,m:['if let first = Double(txtFirst.text!)','let second = Double(txtSecond.text!)','let res = first + second','lblRes.text = "Sum is'],bad:['} else {','lblRes.text = "Please enter two numbers"'],calc:v=>'Sum is '+fmt(v[0]+v[1])},
+ si:{n:'Simple interest',f:['Principal','Time (years)','Rate (%)'],b:'Calculate',code:`@IBOutlet weak var txtP: UITextField!
+@IBOutlet weak var txtT: UITextField!
+@IBOutlet weak var txtR: UITextField!
+@IBOutlet weak var lblRes: UILabel!
+
+@IBAction func btnClick(sender: AnyObject) {
+    if let p = Double(txtP.text!),
+       let t = Double(txtT.text!),
+       let r = Double(txtR.text!) {
+        let si = (p * t * r) / 100
+        lblRes.text = "Simple interest is \\(si)"
+    } else {
+        lblRes.text = "Please enter three numbers"
+    }
+}`,m:['if let p = Double(txtP.text!)','let si = (p * t * r) / 100','lblRes.text = "Simple interest is'],bad:['} else {','lblRes.text = "Please enter three numbers"'],calc:v=>'Simple interest is '+fmt(v[0]*v[1]*v[2]/100)},
+ rect:{n:'Rectangle',f:['Length','Breadth'],b:'Calculate',code:`@IBOutlet weak var txtL: UITextField!
+@IBOutlet weak var txtB: UITextField!
+@IBOutlet weak var lblRes: UILabel!
+
+@IBAction func btnClick(sender: AnyObject) {
+    if let l = Double(txtL.text!),
+       let b = Double(txtB.text!) {
+        let area = l * b
+        let perimeter = 2 * (l + b)
+        lblRes.text = "Area \\(area), perimeter \\(perimeter)"
+    } else {
+        lblRes.text = "Please enter two numbers"
+    }
+}`,m:['if let l = Double(txtL.text!)','let area = l * b','let perimeter = 2 * (l + b)','lblRes.text = "Area'],bad:['} else {','lblRes.text = "Please enter two numbers"'],calc:v=>'Area '+fmt(v[0]*v[1])+', perimeter '+fmt(2*(v[0]+v[1]))}};
+function fmt(x){return Number.isInteger(x)?x+'.0':String(+x.toFixed(6))}
+S({o:430,k:'Views · a simple iOS application',t:'A complete app: adding two numbers',wide:true,
+ l:`<p>Two text fields, a button and a label. Type numbers on the iPhone and press the button. <b>Then try it with a box left empty.</b></p>
+ <div class="chips" id="saT"><button data-v="sum" class="on">The app</button><button data-v="safe">A safer version</button><button data-v="si">Exercise: simple interest</button><button data-v="rect">Exercise: rectangle</button></div>
+ <div class="say" id="saS" style="margin-top:10px"></div>
+ <ul class="pt sm" style="margin-top:8px"><li><b>@IBOutlet</b> gives the code a name for each control.</li><li><b>@IBAction</b> runs when the button is tapped.</li><li><code>txtFirst.text!</code> reads the text; <code>Double(...)</code> tries to turn it into a number and gives an <b>optional</b>, because the text may not be a number.</li></ul>`,
+ r:`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start"><div class="lowcode" id="saC"></div>${iphone('ip5','')}</div>`,
+ init(el){let k='sum';const sc=$('#ip5 .iph-sc',el),say=t=>$('#saS',el).innerHTML=t;
+  const build=()=>{const A=APPS8[k];$('#saC',el).innerHTML=code(A.code);sc.innerHTML=`<div style="padding:34px 16px;display:grid;gap:12px">${A.f.map((f,i)=>`<input class="itf" data-i="${i}" placeholder="${f}" inputmode="decimal">`).join('')}<button class="ibtn" id="saB" style="background:#007aff;color:#fff;border-radius:8px">${A.b}</button><div id="saL" style="text-align:center;font-size:17px;min-height:44px">Result</div></div>`;
+   say(k==='sum'?'This is the unit’s program. It works when both boxes hold numbers.':k==='safe'?'The same app, but it <b>checks</b> the optionals with <b>if let</b> before using them. It cannot crash on bad input.':'A worked answer to an exercise question, written in the same way.');
+   $('#saB',sc).onclick=()=>{const raw=$$('.itf',sc).map(x=>x.value.trim()),v=raw.map(Number),bad=raw.some((r,i)=>r===''||isNaN(v[i])),pre=$('#saC pre',el);
+    if(bad&&A.crash){mark(pre,['let res=Double(first! + second!)']);sc.insertAdjacentHTML('beforeend','<div class="crash"><div><b>The app crashed</b>Fatal error: Unexpectedly found nil while unwrapping an Optional value<br><button>Run again</button></div></div>');$('.crash button',sc).onclick=build;say('<b>Crash.</b> A box was empty or not a number, so <code>Double(...)</code> returned <b>nil</b>. The <b>!</b> then forced open an empty optional. Now try “A safer version”.')}
+    else if(bad){mark(pre,A.bad);$('#saL',sc).textContent=A.bad[1].replace(/.*"(.*)"/,'$1');say('The input was not valid, so the <b>else</b> branch ran. No crash.')}
+    else{mark(pre,A.m);$('#saL',sc).textContent=A.calc(v);say('The values are read, converted to Double, calculated, and shown in the label with <code>\\( )</code> inside the string.')}}};
+  seg(el,'saT',v=>{k=v;build()});build()}});
+
+/* ===== Finish ===== */
+const Q8=[['Which company develops iOS?',['Google','Apple','Microsoft'],1],['Which tool do you need to build iOS apps?',['Android Studio','Xcode','Visual Basic'],1],['In which file do you design the user interface in this unit?',['ViewController.swift','Main.storyboard','Info.plist'],1],['An @IBOutlet is…',['a method called by a button','a reference from the code to an object on screen','a kind of loop'],1],['Which keyword declares a constant in Swift?',['var','let','const'],1],['What does var perhapsInt: Int? mean?',['It must always hold a number','It can hold an Int or no value at all','It is a decimal number'],1],['What does 1..<5 give?',['1, 2, 3, 4','1, 2, 3, 4, 5','5 only'],0],['index starts at 20. How many times does a repeat...while index < 15 loop print?',['0 times','1 time','5 times'],1],['The view that encloses another view is its…',['sub view','super view','storyboard'],1],['Which control lets the user choose between on and off?',['UISlider','UISwitch','UILabel'],1]];
+S({o:500,k:'Finish · quiz',t:'Ten questions on the whole unit',
+ l:`<ul class="pt sm"><li><b>iOS</b> is Apple’s mobile OS; apps are built on a Mac with <b>Xcode</b>.</li><li>A screen is designed in <b>Main.storyboard</b>; its code is in <b>ViewController.swift</b>.</li><li><b>Outlets</b> and <b>actions</b> connect the two.</li><li><b>Swift:</b> var and let, optionals, operators, if and switch, three loops, arrays, strings, functions.</li><li>Views form a <b>hierarchy</b>; a storyboard holds several view controllers.</li></ul>`,
+ r:`<div class="card qz" id="q8"></div>`,
+ init(el){let k=0,sc=0;const box=$('#q8',el);const show=()=>{if(k>=Q8.length){box.innerHTML=`<h3>Score: ${sc} / ${Q8.length}</h3><p class="mu">${sc>=8?'Well done.':sc>=5?'Good. Revisit the parts you missed.':'Go through the unit once more, then try again.'}</p><button class="btn pri" style="width:auto;display:inline-block">Try again</button>`;$('button',box).onclick=()=>{k=0;sc=0;show()};return}
+   const q=Q8[k];box.innerHTML=`<div class="sm mu">Question ${k+1} of ${Q8.length} · score ${sc}</div><h3 style="margin:4px 0 8px">${esc(q[0])}</h3>`+q[1].map(o=>`<button>${esc(o)}</button>`).join('');let done=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;if(i===q[2])sc++;b.classList.add(i===q[2]?'ok':'no');$$('button',box)[q[2]].classList.add('ok');setTimeout(()=>{k++;show()},1200)})};show()}});
+const EX8=[['What do you mean by iOS programming? Explain.','iOS'],['Explain iOS platform in detail.','iOS'],['Explain the procedure for developing hello world application in iOS.','Xcode & first app'],['What do you mean by connections? How can you connect UI controls to application code? Explain with example.','Connections'],['What do you mean by swift language? Explain process of declaring and using variables in swift language.','Swift'],['Explain different types of operators used in swift language.','Swift'],['Explain branching and looping statements used in swift language in detail.','Swift'],['How can you create array and use array in swift language? Explain.','Swift'],['Explain view hierarchy in iOS programming in detail.','Views & controls'],['What do you mean by storyboard and view controllers? Explain with example.','Views & controls'],['What are different types of UI controls used in iOS programming? Explain in detail.','Views & controls'],['Develop an iOS application to calculate simple interest.','Views & controls'],['Develop an iOS application to calculate area and perimeter of rectangle.','Views & controls']];
+S({o:510,k:'Finish · exercise',t:'Exercise questions',full:true,
+ l:`<p class="lead">Thirteen practice questions. The button beside each one opens the part that helps you answer it. Questions 12 and 13 have worked examples on the “complete app” slide.</p><div class="card"><ol class="ex" id="ex8" style="margin:0;padding-left:24px"></ol></div>`,
+ init(el){$('#ex8',el).innerHTML=EX8.map(q=>`<li>${esc(q[0])} <button class="pill sm" data-n="${q[1]}">see: ${q[1]}</button></li>`).join('');$$('#ex8 button',el).forEach(b=>b.onclick=()=>goSec(b.dataset.n))}});
+/* ===== Unit 8 · exam question ===== */
+const FACT={loop:`func factorial(n: Int) -> Int {
+    var result = 1
+    if n > 1 {
+        for i in 1...n {
+            result = result * i
+        }
+    }
+    return result
+}
+
+let number = {N}
+print("Factorial of \\(number) is \\(factorial(n: number))")`,rec:`func factorial(n: Int) -> Int {
+    if n <= 1 {
+        return 1
+    }
+    return n * factorial(n: n - 1)
+}
+
+let number = {N}
+print("Factorial of \\(number) is \\(factorial(n: number))")`};
+const FS=[null,null,null,['func factorial(n: Int) -> Int {'],['var result = 1'],['if n > 1 {','for i in 1...n {','result = result * i'],['return result'],['let number =','print("Factorial of']];
+exam({o:450,t:'ViewController, and a factorial function in Swift',paper:TU25,marks:'Question 8 · 1 + 4 marks',q:'Define ViewController. Write a Swift program to calculate factorial of a number using function.',
+ steps:['<b>Define ViewController (1 mark).</b> One or two sentences are enough. Open the answer on the right.','<b>Plan the function.</b> Factorial of 5 is 5 × 4 × 3 × 2 × 1 = 120. The function takes one whole number and gives one whole number back.','<b>Function header:</b> <code>func</code>, a name, the parameter with its type, <code>-></code> and the return type.','<b>Start value:</b> a variable <code>result</code> set to 1.','<b>Loop:</b> multiply result by every number from 1 to n, using the closed range <code>1...n</code>.','<b>Return</b> the result.','<b>Call the function and print.</b> Move the slider to test other numbers.'],
+ tip:'The question says “using function”, so the calculation must be inside a func and you must call it. The check <code>if n > 1</code> keeps 0 and 1 safe: their factorial is 1.',
+ r:`${xd('Model answer: define ViewController','1 mark','<p>A <b>view controller</b> manages <b>one screen</b> of an iOS app: it owns the screen’s views, connects them to code through outlets and actions, and responds to what the user does. In code it is a class that inherits from <b>UIViewController</b>, for example <code>class ViewController: UIViewController</code> in ViewController.swift. A storyboard can hold several view controllers.</p>',true)}
+ <div class="row"><span class="row" id="e8M"><button class="btn on" data-v="loop">With a loop</button><button class="btn" data-v="rec">With recursion</button></span><label class="row sm" style="flex:1;min-width:220px">number <input type="range" id="e8N" min="0" max="12" value="5"><b id="e8Nv">5</b></label></div>
+ <div class="g2"><div><div id="e8C"></div><div class="logc" id="e8O" style="margin-top:8px;min-height:40px"></div></div><div class="card"><h3 id="e8H">What the loop does</h3><div id="e8T"></div></div></div>`,
+ init(el){const me=this;me.k='loop';me.n=0;me.d=()=>{const N=+$('#e8N',el).value;$('#e8Nv',el).textContent=N;$('#e8C',el).innerHTML=code(FACT[me.k].replace('{N}',N));if(me.k==='loop')mark($('#e8C pre',el),FS[me.n]);
+   let f=1,rows='';if(me.k==='loop'){for(let i=1;i<=N&&N>1;i++){f*=i;rows+=`<tr><td>${i}</td><td>${f/i} × ${i}</td><td><b>${f}</b></td></tr>`}$('#e8H',el).textContent='What the loop does';$('#e8T',el).innerHTML=N>1?'<table class="btab"><tr><th>i</th><th>result × i</th><th>result</th></tr>'+rows+'</table>':'<p class="sm">n is '+N+', which is not greater than 1. The loop is skipped and result stays <b>1</b>.</p>'}
+   else{for(let i=2;i<=N;i++)f*=i;const ch=[];for(let i=N;i>1;i--)ch.push(`factorial(${i}) = ${i} × factorial(${i-1})`);ch.push(`factorial(${Math.min(N,1)}) = 1`);$('#e8H',el).textContent='What recursion does';$('#e8T',el).innerHTML='<p class="sm mu">The function calls itself with a smaller number until it reaches 1.</p><div class="logc">'+ch.join('\n')+'</div>'}
+   $('#e8O',el).textContent=me.n>=7||me.k==='rec'?`Factorial of ${N} is ${f}`:'(output appears at step 7)'};
+  $('#e8N',el).oninput=me.d;seg(el,'e8M',v=>{me.k=v;me.d()});me.d()},
+ step(n,el){this.n=n;this.d()}});
+/* ---------- engine ---------- */
+SL.sort((a,b)=>a.o-b.o);
+SL.forEach(s=>{s.sec=SECN.filter(x=>s.o>=x[0]).pop()[1]});
+let CUR=-1,ST=0;const deck=$('#deck');
+deck.innerHTML=SL.map((s,i)=>`<section class="sl${s.q5?' q5s':s.wide?' wide':''}${s.full?' full':''}" data-i="${i}"><div><div class="kick">${s.k}</div><h1>${s.t}</h1>${s.l}</div>${s.full?'':`<div class="stage">${s.r}</div>`}</section>`).join('');
+const EL=$$('.sl');$('#dots').innerHTML=SL.map((s,i)=>`<button data-i="${i}" title="${esc(s.sec+' · '+s.t)}"></button>`).join('');
+$('#secs').innerHTML=SECN.slice(1).map(x=>`<button data-s="${x[1]}">${x[1]}</button>`).join('');
+function goSec(n){const i=SL.findIndex(s=>s.sec===n);if(i>=0)go(i)}
+SL.forEach((s,i)=>{try{s.init&&s.init(EL[i])}catch(e){console.error('init',i,s.t,e)}});
+function paint(fwd){const s=SL[CUR],el=EL[CUR];$$('[data-s]',el).forEach(x=>{const n=+x.dataset.s;x.classList.toggle('show',ST>=n);x.classList.toggle('now',ST===n)});
+  try{const p=s.step&&s.step(ST,el,!!fwd);if(p&&p.catch)p.catch(e=>console.error('step',s.t,e))}catch(e){console.error('step',s.t,e)}
+  $('#cnt').textContent=(CUR+1)+' / '+SL.length+(s.steps?' · step '+ST+' of '+s.steps:'');$$('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===CUR);b.classList.toggle('done',i<CUR)});
+  $$('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s.sec));
+  $('#next').textContent=s.steps&&ST<s.steps?'Next step ›':CUR<SL.length-1?'Next slide ›':'End';$('#prev').disabled=CUR===0&&ST===0}
+function go(i,atEnd){i=Math.max(0,Math.min(SL.length-1,i));if(CUR>=0&&SL[CUR].leave)try{SL[CUR].leave(EL[CUR])}catch(e){}CUR=i;ST=atEnd?(SL[i].steps||0):0;EL.forEach((e,k)=>e.classList.toggle('on',k===i));EL[i].scrollTop=0;paint(false)}
+function next(){const s=SL[CUR];if(s.steps&&ST<s.steps){ST++;paint(true)}else if(CUR<SL.length-1)go(CUR+1)}
+function prev(){if(ST>0){ST--;paint(false)}else if(CUR>0)go(CUR-1,true)}
+$('#next').onclick=next;$('#prev').onclick=prev;$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#secs').onclick=e=>{const b=e.target.closest('button');if(b)goSec(b.dataset.s)};
+/* keys: a text box keeps its keys; a slider keeps the arrows; everything else moves the deck */
+addEventListener('keydown',e=>{const t=e.target,tg=t.tagName,txt=tg==='TEXTAREA'||tg==='SELECT'||(tg==='INPUT'&&!/range|checkbox/.test(t.type));if(txt||e.ctrlKey||e.metaKey||e.altKey)return;const rng=tg==='INPUT'&&t.type==='range';
+  if(e.key==='PageDown'||(!rng&&(e.key==='ArrowRight'||e.key===' '))){e.preventDefault();next()}else if(e.key==='PageUp'||(!rng&&e.key==='ArrowLeft')){e.preventDefault();prev()}else if(e.key==='f'||e.key==='F')fs()});
+/* after a tap, give the keyboard back to the deck so a clicker never gets stuck on a control */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b.blur)b.blur()});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[type=range],input[type=checkbox],select'))t.blur()});
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='light'?'dark':'light'};
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
+$('#fsB').onclick=fs;
+/* fit the whole deck to the screen: designed at 1440 x 810, scaled up for a smart board */
+let ZM=1;const BW=1440,BH=810;
+function fit(){const W=window.innerWidth||BW,H=window.innerHeight||BH,b=document.body;let z=(W<1000?1:Math.max(.55,Math.min(W/BW,H/BH)))*ZM;
+  b.style.width=(W/z)+'px';b.style.height=(H/z)+'px';
+  if(window.CSS&&CSS.supports&&CSS.supports('zoom','1')){b.style.zoom=z;b.style.transform=''}else{b.style.transformOrigin='0 0';b.style.transform='scale('+z+')'}
+  $('#zmV').textContent=Math.round(ZM*100)+'%'}
+$('#zmP').onclick=()=>{ZM=Math.min(1.6,+(ZM+.1).toFixed(2));fit()};$('#zmM').onclick=()=>{ZM=Math.max(.7,+(ZM-.1).toFixed(2));fit()};
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);fit();
+go(0);
+
+</script>
+</body>
+</html>
