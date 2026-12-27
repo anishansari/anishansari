@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android Unit 7 · Advanced Android Concepts</title>
+<style>
+:root{--bg:#0a1018;--pan:#0f1824;--pan2:#152233;--line:#243850;--ink:#e2ebf5;--mut:#8497ae;--g:#3ddc84;--g2:rgba(61,220,132,.15);--b:#4ea8ff;--y:#ffc552;--v:#b48cff;--r:#ff6b6b;--code:#0a121c;
+--fm:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;--fd:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{--bg:#eef2f6;--pan:#fff;--pan2:#f3f6fa;--line:#d2dce7;--ink:#14202d;--mut:#5a6c82;--g:#0c8f4f;--g2:rgba(12,143,79,.12);--b:#1a73e8;--y:#a86a00;--v:#6d3fd6;--r:#d93025;--code:#f6f8fb}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fd);display:grid;grid-template-rows:54px 1fr 58px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--pan)}
+.logo{font-weight:800;letter-spacing:.06em}.logo i{font-style:normal;color:var(--g)}
+.sub{color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:6px 12px;font-size:13px}
+.pill:hover{border-color:var(--g)}
+main{position:relative;overflow:hidden}
+.sl{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:26px;padding:22px 30px;overflow:auto;align-items:start}
+.sl.wide{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.sl.on{display:grid;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.kick{font:700 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+h1{font-size:clamp(24px,2.5vw,34px);line-height:1.15;margin:6px 0 12px}
+h3{margin:0 0 6px;font-size:15px}
+p{margin:0 0 10px}.mu{color:var(--mut)}.sm{font-size:13.5px}
+ul.pt{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.pt li{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:8px;padding:9px 12px}
+[data-s]{opacity:.16;transition:opacity .35s}[data-s].show{opacity:1}
+[data-s].now{border-color:var(--g);box-shadow:0 0 0 2px var(--g2)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:7px 13px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--g)}.btn.on,.btn.pri{background:var(--g);border-color:var(--g);color:#04130a}
+.tag{font:700 10.5px var(--fm);letter-spacing:.06em;border:1px dashed var(--y);color:var(--y);border-radius:4px;padding:1px 6px;text-transform:uppercase;vertical-align:middle}
+.say{background:var(--g2);border:1px solid var(--g);border-radius:10px;padding:10px 13px;min-height:62px}
+.stage{display:grid;gap:12px;align-content:start}
+/* phone */
+.phone{width:260px;height:500px;border-radius:30px;background:#05080c;border:2px solid #34465c;padding:9px;flex:none;box-shadow:0 18px 50px rgba(0,0,0,.45);margin:0 auto}
+.ph-in{height:100%;border-radius:22px;overflow:hidden;background:#fff;color:#1b1f24;display:grid;grid-template-rows:20px 44px 1fr;position:relative;font:14px/1.3 Roboto,system-ui,sans-serif}
+.ph-sb{background:#0a6b3b;color:#d9f5e6;font-size:10px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.ph-ab{background:#0f9d58;color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;padding:0 14px}
+.ph-sc{overflow:auto;background:#fff;position:relative}
+.ph-sc.hl{outline:3px dashed #ff9800;outline-offset:-3px}
+.lr{padding:11px 14px;border-bottom:1px solid #d7dbe0;display:flex;gap:10px;align-items:center;cursor:pointer;transition:background .2s}
+.lr:active,.lr.tap{background:#dff5e9}
+.lr.new{animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateX(30px)}}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.lr small{display:block;color:#6b7480;font-size:12px}
+.toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#323232;color:#fff;border-radius:18px;padding:7px 16px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.empty{color:#9aa3ad;text-align:center;padding:40px 16px;font-size:13px}
+/* code */
+pre.code{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 0;font:12.5px/1.6 var(--fm);overflow:auto;max-height:420px}
+pre.code div{padding:0 12px;white-space:pre;border-left:3px solid transparent;min-width:max-content}
+pre.code div.cur{background:var(--g2);border-left-color:var(--g)}
+.k{color:#c792ea}.s{color:#9fd68a}.c{color:var(--mut);font-style:italic}.t{color:#7fc4ff}.a{color:#f6b26b}
+:root[data-theme=light] .k{color:#7c3aed}:root[data-theme=light] .s{color:#18794e}:root[data-theme=light] .t{color:#1a73e8}:root[data-theme=light] .a{color:#b45309}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-bottom:0;background:var(--pan);border-radius:8px 8px 0 0;padding:5px 11px;font:12px var(--fm);color:var(--mut)}
+.tabs button.on{background:var(--code);color:var(--ink);border-color:var(--g)}
+.arg{border-bottom:2px dashed var(--y);cursor:pointer;padding:0 2px;border-radius:3px}.arg:hover,.arg.on{background:var(--y);color:#1a1200}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--pan2)}td:first-child{font-family:var(--fm);font-size:12.5px;white-space:nowrap}
+tr.hot td{background:var(--g2)}
+/* 3D scene */
+.w3{height:470px;perspective:1300px;background:radial-gradient(ellipse at 50% 70%,rgba(61,220,132,.12),transparent 70%);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:grab;touch-action:none;position:relative}
+.world{position:absolute;left:50%;top:50%;width:680px;height:400px;margin:-200px 0 0 -340px;transform-style:preserve-3d;transition:transform .15s}
+.p3{position:absolute;transform-style:preserve-3d;background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:10px;transition:border-color .3s,box-shadow .3s,opacity .4s}
+.p3.hot{border-color:var(--g);box-shadow:0 0 26px rgba(61,220,132,.45)}
+.p3 h4{margin:0 0 6px;font:700 12px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.cell{display:flex;gap:8px;align-items:center;font:13px var(--fm);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-bottom:5px;background:var(--pan2);transition:.3s}
+.cell b{color:var(--y);width:22px}.cell.used{opacity:.45}.cell.cur{border-color:var(--y);box-shadow:0 0 0 2px rgba(255,197,82,.3)}
+.tok{position:absolute;z-index:5;background:var(--y);color:#1a1200;font:700 13px var(--fm);border-radius:6px;padding:5px 10px;transition:left .7s ease-in-out,top .7s ease-in-out,background .3s,border-radius .3s,width .3s;opacity:0;transform:translateZ(60px);white-space:nowrap}
+.tok.row{background:#fff;color:#1b1f24;border-radius:2px;border-bottom:2px solid #cfd5db;font:600 13px Roboto,system-ui,sans-serif;width:150px}
+.mini{width:176px;height:330px;background:#05080c;border-radius:20px;padding:6px}.mini .ph-in{grid-template-rows:14px 30px 1fr;border-radius:15px;font-size:13px}.mini .ph-ab{font-size:13px}.mini .lr{padding:7px 10px}
+.gear{width:54px;height:54px;border-radius:50%;border:5px dashed var(--g);margin:6px auto;display:grid;place-items:center;font-weight:800;color:var(--g)}
+.gear.spin{animation:spin 1.2s linear}@keyframes spin{to{transform:rotate(360deg)}}
+.w3 .hint{position:absolute;right:10px;bottom:8px;font:11px var(--fm);color:var(--mut)}
+/* controls */
+.ctl{display:grid;gap:10px}.ctl label{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);padding:0}.sw.on{outline:3px solid var(--g);outline-offset:2px}
+input[type=range]{accent-color:var(--g);flex:1;min-width:120px}
+input[type=text]{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;font-family:var(--fm);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.vars{font:13px var(--fm);display:grid;gap:4px}.vars div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0}.vars span{color:var(--mut)}
+.qz button{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:9px 12px}
+.qz button.ok{background:var(--g);color:#04130a;border-color:var(--g)}.qz button.no{background:var(--r);color:#fff;border-color:var(--r)}
+footer{display:flex;align-items:center;gap:12px;padding:0 18px;border-top:1px solid var(--line);background:var(--pan)}
+#dots{display:flex;gap:5px;flex:1;justify-content:center}#dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0}#dots button.on{background:var(--g)}#dots button.done{background:var(--mut)}
+#cnt{font:12px var(--fm);color:var(--mut);min-width:150px}
+@media(max-width:940px){.sl,.sl.wide{grid-template-columns:1fr;padding:16px}.two{grid-template-columns:1fr}body{font-size:15px}#cnt{min-width:0}}
+.sl.full{grid-template-columns:1fr}
+.lead{font-size:1.12em;color:var(--mut);max-width:60em}
+.secs{display:flex;gap:5px;flex-wrap:wrap}.secs button{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--mut)}
+.secs button.on{border-color:var(--g);color:var(--ink);background:var(--g2)}
+#dots{gap:3px}#dots button{width:13px}
+.q5{display:grid;gap:8px}.q5 .q{background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:8px 12px}
+.q5 .q>b:first-child{display:block;font:700 11.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.q5 .q.now{box-shadow:0 0 0 2px var(--g2)}
+.chk{font:700 10.5px var(--fm);letter-spacing:.06em;border:1px dashed var(--r);color:var(--r);border-radius:4px;padding:1px 6px;text-transform:uppercase;vertical-align:middle}
+.ic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.icl{width:40px;height:40px;border-radius:9px;background:#3ddc84;flex:none;position:relative}.icl::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;opacity:.9}
+.gv{display:grid;padding:6px}.gc{padding:10px 4px;text-align:center;cursor:pointer;border-radius:4px;display:grid;justify-items:center;gap:2px}.gc.tap,.gc:active{background:#dff5e9}.gc small{color:#6b7480;font-size:11.5px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sec-c{cursor:pointer;transition:.15s}.sec-c:hover{border-color:var(--g);transform:translateY(-2px)}.sec-c b{color:var(--g);font:700 12px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow span{border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--pan)}.flow i{font-style:normal;color:var(--g);font-weight:800}
+.dp{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:8px;min-width:0}.dp h4{margin:0 0 6px;font:700 11.5px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.bad{background:#ffe3e3!important}.bad small{color:#c62828!important}
+.rowprev{position:relative;height:96px;background:#fff;border-radius:8px;border:2px solid var(--line);overflow:hidden;color:#1b1f24}
+.rowprev>*{position:absolute;transition:left .35s,top .35s}
+.bar{height:22px;border-radius:5px;background:var(--g);transition:width .5s;min-width:4px}.bar.r{background:var(--r)}
+.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cnt div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.cnt b{display:block;font:700 22px var(--fm);color:var(--g)}.cnt .r b{color:var(--r)}.cnt span{font-size:12.5px;color:var(--mut)}
+.rvscreen{position:absolute;left:70px;top:62px;width:230px;height:322px;border:3px solid #dfe6ee;border-radius:6px;background:rgba(255,255,255,.04);transform-style:preserve-3d}
+.rvscreen::before{content:"the screen";position:absolute;left:0;top:-22px;font:700 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.vh{position:absolute;left:6px;right:6px;height:40px;border-radius:6px;background:#fff;color:#1b1f24;display:flex;align-items:center;gap:8px;padding:0 8px;font:600 14px Roboto,system-ui,sans-serif;border-left:8px solid var(--c);transform:translateZ(24px);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.vh i{font:700 10.5px var(--fm);font-style:normal;background:var(--c);color:#fff;border-radius:4px;padding:1px 5px}
+.vh.off{opacity:.42}.vh.bind{animation:bind .6s}@keyframes bind{from{background:#ffe082}}
+.rlog div{font:12.5px var(--fm);border-left:3px solid var(--g);padding:2px 8px;margin-bottom:4px;background:var(--pan2)}.rlog div.b{border-color:var(--y)}.rlog div.n{border-color:var(--b)}
+.part{cursor:pointer}.part.on{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,197,82,.3)}
+.obj{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:10px;align-items:center;transition:.3s}.obj.hot{border-color:var(--y)}.obj small{display:block;color:var(--mut)}
+.ins input{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:13px var(--fm);width:100%}
+.ex li{margin:5px 0}
+@media(max-width:940px){.g3{grid-template-columns:1fr}.secs{display:none}}
+/* touch / smart board */
+html{overflow:hidden}body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{user-select:none;-webkit-user-select:none}
+.btn{min-height:40px}.pill{min-height:36px}footer .btn{min-width:128px;min-height:44px;font-size:15px}
+#dots button{width:15px;height:16px;border-radius:5px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--g);flex:none}
+input[type=range]{height:30px}.sw{width:32px;height:32px}
+.tabs button{padding:8px 12px}.secs button{padding:7px 12px}.arg{padding:3px 4px}
+.qz button{min-height:44px}.lr{min-height:42px}
+.w3{user-select:none;-webkit-user-select:none}
+select.btn{background:var(--pan2)}
+.zm{display:flex;align-items:center;gap:4px}.zm span{font:12px var(--fm);color:var(--mut);min-width:40px;text-align:center}
+/* fit at 1440 x 810 */
+.sl{padding:14px 26px 10px;gap:22px}.sl.q5s{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+h1{font-size:clamp(22px,2.2vw,30px);margin:4px 0 8px}p{margin:0 0 8px}
+.say{min-height:52px;padding:8px 12px}.card{padding:10px 12px}.stage{gap:10px}
+.q5{gap:6px}.q5 .q{padding:6px 11px;font-size:15px;line-height:1.42}
+ul.pt{gap:6px}ul.pt li{padding:7px 11px}
+.secs button{color:var(--ink);opacity:.75}.secs button.on{opacity:1}
+.objs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.objs2 .obj{padding:4px 8px}.objs2 .icl{width:30px;height:30px}.objs2 .icl::after{inset:8px}
+.ex{columns:2;column-gap:34px}.ex li{break-inside:avoid;margin:0 0 7px}
+.cnt4{grid-template-columns:repeat(4,minmax(0,1fr))}.cnt4 b{font-size:20px}.cnt4 span{font-size:11.5px;line-height:1.25;display:block}
+.lowcode pre.code{max-height:330px}
+@media(max-width:940px){.sl.q5s{grid-template-columns:1fr}.ex{columns:1}.cnt4{grid-template-columns:1fr 1fr}.objs2{grid-template-columns:1fr}}
+.gc.new{animation:pop .45s}
+.oldb{border:1px dashed var(--r);border-radius:8px;padding:6px 10px;font-size:13.5px;background:rgba(255,107,107,.07);margin-top:6px}.oldb>b{display:block;font-weight:600}.oldb>div{color:var(--mut)}
+.oldb>div b{color:var(--ink)}
+.tipb{border-left:3px solid var(--y);background:var(--pan);border-radius:0 8px 8px 0;padding:6px 10px;font-size:13.5px;margin:6px 0 0}
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan)}
+.win .tb{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--pan2);border-bottom:1px solid var(--line);font:12px var(--fm);color:var(--mut)}
+.win .tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.win .tb i:nth-child(2){background:#febc2e}.win .tb i:nth-child(3){background:#28c840}
+.win .bd{padding:12px;min-height:150px;font-size:14px}
+.mb{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:5px 12px;background:var(--pan2);margin:3px}
+.mb.hot{border-color:var(--g);background:var(--g);color:#04130a;font-weight:700;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--g2)}}
+.fld{display:block;border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin:4px 0;background:var(--code);font:13px var(--fm)}
+.dbt{font-family:var(--fm);font-size:13px}.dbt td,.dbt th{padding:4px 8px}.dbt tr.cur td{background:rgba(255,197,82,.25)}.dbt tr.new td{animation:bind .9s}.dbt td:first-child{white-space:nowrap}
+.frm{padding:8px 10px;display:grid;gap:6px}.frm input{border:0;border-bottom:2px solid #9aa3ad;padding:5px 2px;font:14px Roboto,system-ui,sans-serif;background:none;color:#1b1f24;width:100%;min-width:0}
+.frm input:focus{outline:0;border-color:#0f9d58}.frm .bts{display:flex;gap:5px;flex-wrap:wrap}
+.frm button{background:#d6d7d7;border:0;border-radius:3px;padding:7px 9px;font:600 12px Roboto,system-ui,sans-serif;text-transform:uppercase;color:#1b1f24;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.frm button:active{background:#bdbdbd}
+.crash{position:absolute;inset:0;background:rgba(0,0,0,.75);color:#fff;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;z-index:4}
+.crash b{display:block;font-size:15px;margin-bottom:6px}.crash button{margin-top:10px;background:#fff;color:#111;border:0;border-radius:4px;padding:6px 12px}
+.logc{background:#05070f;color:#cfe3d4;font:12px/1.5 var(--fm);padding:8px 10px;border-radius:8px;min-height:74px;max-height:150px;overflow:auto;white-space:pre-wrap;border:1px solid var(--line)}
+.logc .e{color:#fda4af}.logc .g{color:#86efac}.logc .y{color:#fde68a}
+.lane{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:5px 0}.lane b{font:600 12.5px var(--fm)}
+.lane div{height:30px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);position:relative;overflow:hidden}
+.lane div i{position:absolute;top:0;bottom:0;left:0;background:var(--b);opacity:.75;width:0}
+.node3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center}.node3>div{background:var(--pan);border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;min-height:64px;transition:.3s}
+.node3>div.hot{border-color:var(--g);box-shadow:0 0 18px rgba(61,220,132,.4)}.node3>i{font-style:normal;color:var(--mut);font-size:20px;transition:.3s}.node3>i.hot{color:var(--g)}
+.jt{font:13.5px/1.7 var(--fm);background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow:auto}
+.jt .jk{color:#7fc4ff}.jt .jv{color:#9fd68a}.jt .jp{color:#f6b26b;font-weight:700}.jt .hot{background:rgba(255,197,82,.3);border-radius:3px}
+.acc>div{border:1px solid var(--line);border-radius:8px;background:var(--pan);margin-bottom:6px;overflow:hidden}.acc h4{margin:0;padding:8px 12px;cursor:pointer;font-size:14.5px;display:flex;justify-content:space-between}.acc p{margin:0;padding:0 12px 9px;font-size:14px;color:var(--mut);display:none}.acc .open p{display:block}.acc .open{border-color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:6px 13px;font-size:13.5px}.chips button.on{border-color:var(--g);background:var(--g2)}
+.map{background:#dfe9d8;border-radius:0;height:100%;width:100%;display:block}
+/* iPhone */
+.iph{width:250px;height:500px;border-radius:38px;background:#111;border:2px solid #444;padding:10px;flex:none;margin:0 auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.iph-in{height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#111;position:relative;font:15px/1.3 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;display:grid;grid-template-rows:30px 1fr}
+.iph-sb{display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600}
+.iph-sc{position:relative;overflow:hidden}
+.ibtn{color:#007aff;background:none;border:0;font:17px -apple-system,Arial,sans-serif;padding:8px 12px}
+.ibtn:active{opacity:.4}
+.itf{border:1px solid #c7c7cc;border-radius:6px;padding:7px 9px;font:15px -apple-system,Arial,sans-serif;width:100%;background:#fff;color:#111}
+.isw{width:51px;height:31px;border-radius:16px;background:#e9e9ea;border:0;position:relative;transition:.2s;padding:0}.isw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:.2s}.isw.on{background:#34c759}.isw.on::after{left:22px}
+.iseg{display:flex;background:#eeeef0;border-radius:8px;padding:2px}.iseg button{flex:1;border:0;background:none;border-radius:6px;padding:5px;font:13px -apple-system,Arial,sans-serif;color:#111}.iseg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+.itab{position:absolute;left:0;right:0;bottom:0;height:50px;border-top:1px solid #c7c7cc;background:#f7f7f7;display:flex}.itab button{flex:1;border:0;background:none;color:#8e8e93;font:11px -apple-system,Arial,sans-serif}.itab button.on{color:#007aff}
+.xc{display:grid;grid-template-columns:150px 1fr 170px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan);min-height:330px;font-size:13px}
+.xc>div{padding:8px;border-right:1px solid var(--line);min-width:0}.xc>div:last-child{border:0}.xc h5{margin:0 0 6px;font:700 11px var(--fm);letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.xc .f{padding:4px 6px;border-radius:5px;cursor:pointer;font-family:var(--fm);font-size:12px}.xc .f.on{background:var(--g2);color:var(--ink)}
+.canvas{position:relative;background:#fff;border:2px solid #9aa3ad;border-radius:18px;width:170px;height:300px;margin:4px auto;color:#111;overflow:hidden}
+.canvas .lb{position:absolute;white-space:nowrap;font:15px -apple-system,Arial,sans-serif;transition:left .4s,top .4s}
+.canvas .gl{position:absolute;background:#ff9500;opacity:.9}
+.tree div{padding:4px 8px;border-radius:6px;cursor:pointer;font:13px var(--fm)}.tree div.on{background:var(--g2);outline:1px solid var(--g)}
+.vbox{position:absolute;border:2px solid;border-radius:6px;transition:.25s;font:10.5px var(--fm);padding:2px 4px}
+.bits{display:flex;gap:3px}.bits button,.bits span{width:30px;height:34px;border-radius:5px;border:1px solid var(--line);background:var(--pan2);font:700 15px var(--fm);display:grid;place-items:center;padding:0}.bits .one{background:var(--g);color:#04130a;border-color:var(--g)}
+.btab td,.btab th{font-family:var(--fm);font-size:13px;padding:4px 8px}
+@media(max-width:940px){.xc{grid-template-columns:1fr}.node3{grid-template-columns:1fr}.node3>i{display:none}}
+.chk7{display:flex;gap:8px;align-items:center;font-size:14px;padding:2px 0}
+.exq{border:1px solid var(--y);border-left:5px solid var(--y);border-radius:8px;padding:8px 12px;background:var(--pan)}
+.exq small{display:block;font:700 11px var(--fm);letter-spacing:.06em;color:var(--y);text-transform:uppercase;margin-bottom:2px}
+details.xd{border:1px solid var(--line);border-radius:8px;background:var(--pan);margin-bottom:6px}
+details.xd[open]{border-color:var(--g)}
+details.xd summary{padding:8px 12px;cursor:pointer;font-weight:600;font-size:14.5px}
+details.xd summary small{color:var(--y);font:700 11px var(--fm);margin-left:6px}
+details.xd>div{padding:0 12px 9px;font-size:14px}
+.sheet{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:150px}
+.sheet h3{color:var(--g)}.sheet p{margin:0 0 6px}
+.xtip{border-left:3px solid var(--y);background:var(--pan);border-radius:0 8px 8px 0;padding:6px 10px;font-size:13.5px;margin:8px 0 0}
+.exq b{font-weight:600;font-size:14.5px;line-height:1.4;display:block}
+.sl .exq+ul.pt li{padding:4px 10px;line-height:1.38}
+</style>
+</head>
+<body>
+<header><div class="logo">ANDROID <i>UNIT 7</i></div><div class="sub">Advanced Android Concepts</div><div class="secs" id="secs"></div><div class="zm"><button class="pill" id="zmM" title="Smaller">A−</button><span id="zmV">100%</span><button class="pill" id="zmP" title="Larger">A+</button></div><button class="pill" id="fsB" title="Full screen (F)">⛶ Full screen</button><button class="pill" id="theme">◐ Theme</button></header>
+<main id="deck"></main>
+<footer><button class="btn" id="prev">‹ Back</button><span id="cnt"></span><div id="dots"></div><button class="btn pri" id="next">Next ›</button></footer>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ADDED='';
+/* ---------- code highlighting ---------- */
+function hl(l){const xml=/^\s*(<|android:|xmlns|\/>)/.test(l);
+  const re=xml?/("[^"]*")|(android:\w+|xmlns:android)|(<\/?[\w.?]+|\??\/?>)/g:/(\/\/.*$)|("[^"]*")|\b(public|class|extends|protected|void|new|int|long|return|super|this)\b|(@Override)/g,cls=xml?['s','a','t']:['c','s','k','a'];
+  let o='',i=0,m;while((m=re.exec(l))){o+=esc(l.slice(i,m.index));o+='<span class="'+cls[m.slice(1).findIndex(x=>x!==undefined)]+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(l.slice(i))}
+const code=(src,id)=>`<pre class="code"${id?` id="${id}"`:''}>${src.split('\n').map((l,i)=>`<div data-l="${i}">${hl(l)||' '}</div>`).join('')}</pre>`;
+const mark=(pre,txt)=>{$$('div',pre).forEach(d=>d.classList.toggle('cur',!!txt&&[].concat(txt).some(t=>d.textContent.includes(t))));const c=$('.cur',pre);if(c&&c.scrollIntoView&&pre.scrollHeight>pre.clientHeight)pre.scrollTop=Math.max(0,c.offsetTop-90)};
+/* ---------- phone ---------- */
+const phone=(id,title,cls)=>`<div class="phone ${cls||''}" id="${id}"><div class="ph-in"><div class="ph-sb"><span>9:41</span><span>▮▮▮ ◍</span></div><div class="ph-ab">${title}</div><div class="ph-sc"></div><div class="toast"></div></div></div>`;
+const COL=['#e91e63','#3f51b5','#009688','#ff9800','#795548','#607d8b','#9c27b0','#4caf50'];
+function toast(ph,t){const e=$('.toast',ph);e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+const simpleRows=(a,st)=>a.map((n,i)=>`<div class="lr" data-i="${i}" style="${st||''}">${esc(n)}</div>`).join('');
+const NAMES=['Ram','Shyam','Hari','Sita','Gita','Rita'];
+
+const SL=[];const S=o=>SL.push(o);
+/* ---------- shared pieces for the full chapter ---------- */
+const CHECK='';
+const QN=['What is it?','What problem does it solve?','Why do we need it?','Real-life examples','How does it work?'],QC=['var(--g)','var(--r)','var(--y)','var(--b)','var(--v)'];
+const Q5=a=>`<div class="q5">${a.map((t,i)=>`<div class="q" data-s="${i+1}" style="--c:${QC[i]}"><b>${i+1} · ${QN[i]}</b><div>${t}</div></div>`).join('')}</div>`;
+const PEOPLE=[['Ram','Birtamode'],['Shyam','Kathmandu'],['Hari','Pokhara'],['Gita','Birtamode'],['Sita','Kathmandu']];
+const icl='<span class="icl"></span>';
+const crow=(i,t,d,x)=>`<div class="lr${x||''}" data-i="${i}">${icl}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></div>`;
+const gcell=(i,t,d)=>`<div class="gc" data-i="${i}">${icl}<b>${esc(t)}</b><small>${esc(d)}</small></div>`;
+function tabsBox(el,id,files,src){const box=$('#'+id,el),ks=Object.keys(files);box.innerHTML=`<div class="tabs">${ks.map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div><div class="cb"></div>`;
+  const api={cur:ks[0],show(f,m){api.cur=f;$$('.tabs button',box).forEach(b=>b.classList.toggle('on',b.dataset.f===f));$('.cb',box).innerHTML=code(src?src(f):files[f]);mark($('pre',box),m)},refresh(m){api.show(api.cur,m)}};
+  $$('.tabs button',box).forEach(b=>b.onclick=()=>api.show(b.dataset.f));api.show(api.cur);return api}
+const seg=(el,id,fn)=>$$('#'+id+' button',el).forEach(b=>b.onclick=()=>{$$('#'+id+' button',el).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v,b)});
+const pick=(el,id,v)=>$$('#'+id+' button',el).forEach(x=>x.classList.toggle('on',x.dataset.v===String(v)));
+/* ---------- extra helpers for units 7 and 8 ---------- */
+function hl(l){const t=l.trim();if(/^(\/\/|\/\*|\*)/.test(t)||(/^#/.test(t)&&!/^#include/.test(t)))return '<span class="c">'+esc(l)+'</span>';
+  const xml=/^\s*(<[a-zA-Z?\/!]|android:|xmlns|tools:|\/>)/.test(l)&&!/^\s*<\?php/.test(l);
+  const re=xml?/("[^"]*")|((?:android|tools|xmlns):\w+)|(<\/?[\w.?]+|\??\/?>)/g:/(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(public|private|protected|static|final|class|extends|implements|void|new|int|long|return|super|this|try|catch|for|while|if|else|var|let|func|import|override|weak|switch|case|default|in|repeat|true|false|nil|null|echo|die|array|abstract|synchronized)\b|(@\w+|\$\w+)/g,cls=xml?['s','a','t']:['c','s','k','a'];
+  let o='',i=0,m;while((m=re.exec(l))){o+=esc(l.slice(i,m.index));o+='<span class="'+cls[m.slice(1).findIndex(x=>x!==undefined)]+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(l.slice(i))}
+const OUT='<span class="chk">outdated</span>';
+const old=(was,now)=>`<div class="oldb"><b>${OUT} ${was}</b><div>${now}</div></div>`;
+const tip=t=>`<p class="tipb"><b>Tip:</b> ${t}</p>`;
+const win=(title,body)=>`<div class="win"><div class="tb"><i></i><i></i><i></i><span>${title}</span></div><div class="bd">${body}</div></div>`;
+const iphone=(id,body)=>`<div class="iph" id="${id}"><div class="iph-in"><div class="iph-sb"><span>9:41</span><span>▮▮▮ ◍</span></div><div class="iph-sc">${body||''}</div></div></div>`;
+/* a slide that walks through numbered steps with a mock screen for each */
+function wizard(o){S({o:o.o,k:o.k,t:o.t,wide:true,steps:o.steps.length,
+  l:`<p>${o.intro}</p><ul class="pt sm" style="gap:4px">${o.steps.map((s,i)=>`<li data-s="${i+1}" style="padding:5px 10px"><b>${i+1}.</b> ${s[0]}</li>`).join('')}</ul>`,
+  r:`<div class="wz"></div>`,
+  step(n,el){const s=o.steps[n-1];$('.wz',el).innerHTML=n?win('Step '+n+' of '+o.steps.length+' · '+s[0],s[2])+`<div class="say" style="margin-top:10px">${s[1]}</div>`+(s[3]||''):win(o.t,`<div class="empty" style="color:var(--mut)">Press <b>Next</b> to start.</div>`)+(o.first||'')}})}
+function accordion(items){return `<div class="acc">${items.map((a,i)=>`<div${i?'':' class="open"'}><h4>${a[0]}<span>＋</span></h4><p>${a[1]}</p></div>`).join('')}</div>`}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.acc h4');if(h){const d=h.parentNode;[...d.parentNode.children].forEach(x=>x.classList.toggle('open',x===d&&!d.classList.contains('open')))}});
+function runSteps(me,steps,ms){const my=me._r=(me._r||0)+1;return (async()=>{for(const f of steps){if(my!==me._r)return false;f();await sleep(ms||800)}return my===me._r})()}
+/* ---------- exam questions with step-by-step solutions ---------- */
+const TU25='TU · BCA 6th semester · Mobile Programming (CACS 351) · 2025';
+const MG22='B.Sc / BCA · Mobile Application Development (Android) · April 2022';
+const xtip=t=>`<p class="xtip"><b>In the exam:</b> ${t}</p>`;
+const xq=(paper,marks,q)=>`<div class="exq"><small>${paper} · ${marks}</small><b>${q}</b></div>`;
+const xd=(q,marks,a,open)=>`<details class="xd"${open?' open':''}><summary>${q}<small>${marks}</small></summary><div>${a}</div></details>`;
+function exam(o){S({o:o.o,k:'Exam question · step-by-step solution',t:o.t,wide:!o.q5,q5:o.q5,steps:o.steps.length,
+  l:xq(o.paper,o.marks,o.q)+`<ul class="pt sm" style="margin-top:8px;gap:4px">${o.steps.map((s,i)=>`<li data-s="${i+1}" style="padding:5px 10px"><b>Step ${i+1}.</b> ${s}</li>`).join('')}</ul>${o.tip?xtip(o.tip):''}`,
+  r:o.r,init:o.init,step:o.step,leave:o.leave})}
+const SECN=[[0,'Start'],[1,'SQLite'],[100,'CRUD app'],[200,'API & JSON'],[300,'Remote server'],[400,'Google Maps'],[500,'Publishing'],[550,'Exam questions'],[600,'Finish']];
+/* ===== cover ===== */
+S({o:0,k:'Unit 7',t:'Advanced Android Concepts',full:true,
+ l:`<p class="lead">Real apps remember things, talk to servers, show maps and reach users through the Play Store. This unit covers all four.</p><div class="g3" id="cvS" style="margin:14px 0"></div><p class="mu">Press <b>Next</b> or the → key to move on. On every slide you can tap the phone and the buttons to try things yourself.</p>`,
+ init(el){const D=[['SQLite','A database inside the phone.'],['CRUD app','Insert, select, update and delete, then show the rows in a list.'],['API & JSON','How two programs talk, and the format they use.'],['Remote server','Get data from a server and send data to it with Volley.'],['Google Maps','Put a map with a marker in your app.'],['Publishing','Sign the app and upload it to the Play Store.']];
+  $('#cvS',el).innerHTML=D.map((d,i)=>`<div class="card sec-c" data-n="${d[0]}"><b>Part ${i+1}</b><h3 style="margin:2px 0">${d[0]}</h3><div class="sm mu">${d[1]}</div></div>`).join('');$$('.sec-c',el).forEach(c=>c.onclick=()=>goSec(c.dataset.n))}});
+
+/* ===== SQLite: five questions ===== */
+S({o:5,k:'SQLite · the basics',t:'SQLite: the five questions',q5:true,steps:5,
+ l:Q5(['<b>SQLite</b> is an open-source <b>relational database</b> used on Android devices for storing, manipulating and retrieving <b>persistent</b> data. It is very lightweight and comes with the Android OS.',
+  'Variables live in memory. When the app is closed, everything in them is gone. Try it on the right: add notes, then close and reopen the app.',
+  'Apps must remember things: contacts, notes, scores, settings. SQLite keeps them in a <b>file on the phone</b>, with no server and no connection such as JDBC or ODBC to set up.',
+  'Your contact list, saved notes, a to-do list, the chat history of a messaging app, offline game progress.',
+  'Your app creates a database file. Inside it are <b>tables</b> with rows and columns. You talk to it with <b>SQL</b> through two Android classes: SQLiteOpenHelper and SQLiteDatabase.']),
+ r:`<div class="row" id="sqM"><button class="btn on" data-v="0">Keep notes in a variable</button><button class="btn" data-v="1">Save notes in SQLite</button></div>
+ <div class="two"><div class="stage"><div class="card"><h3>What is stored where</h3><div class="g2"><div class="dp"><h4>Memory (RAM)</h4><div id="sqR"></div></div><div class="dp"><h4>File: mydb</h4><div id="sqF"></div></div></div></div><div class="say sm" id="sqSay"></div></div>
+ ${phone('p71','My Notes')}</div>`,
+ init(el){const me=this;me.m=0;let ram=[],file=[],n=0;const sc=$('#p71 .ph-sc',el);
+  me.draw=msg=>{pick(el,'sqM',me.m);const list=a=>a.length?a.map(x=>`<div class="cell">${esc(x)}</div>`).join(''):'<span class="sm mu">empty</span>';$('#sqR',el).innerHTML=list(ram);$('#sqF',el).innerHTML=me.m?list(file):'<span class="sm mu">not used</span>';
+   sc.innerHTML=`<div class="frm"><div class="bts"><button data-a="add">Add a note</button><button data-a="close">Close and reopen app</button></div></div>`+(ram.length?simpleRows(ram):'<div class="empty">No notes</div>');
+   $('#sqSay',el).innerHTML=msg||(me.m?'Each note is written to the database file as well as shown on screen.':'The notes exist only in a variable, in memory.')};
+  sc.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='add'){const t=['Buy milk','Call Sita','Submit assignment','Pay fees','Lab at 2 pm'][n++%5];ram.push(t);if(me.m)file.push(t);me.draw()}
+   else if(a==='close'){ram=me.m?file.slice():[];me.draw(me.m?'<b>The app was closed and opened again.</b> Memory was wiped, but the notes were read back from the file. Nothing is lost.':'<b>The app was closed and opened again.</b> Memory was wiped, and the notes were only in memory. They are gone.')}};
+  seg(el,'sqM',v=>{me.m=+v;ram=[];file=[];n=0;me.draw()});me.draw()},
+ step(n,el){const m=n>=3?1:0;if(m!==this.m)$$('#sqM button',el)[m].click()}});
+
+/* features */
+const SQF=[['Totally free','SQLite is open-source, so no license is required to work with it.'],['Serverless','It does not require a different server process or system to operate.'],['Very flexible','You can work on multiple databases in the same session at the same time.'],['No configuration','No setup or administration is required.'],['Cross-platform','It runs on Windows, Mac OS, Linux and Unix, and on many embedded operating systems.'],['Storing data is easy','It provides an efficient way to store data.'],['Variable column length','The length of a column is not fixed. A value takes only the space it needs: 10 characters in a varchar(200) column do not use the whole 200.'],['Many APIs','It has APIs for many languages: .NET languages, PHP, Java, Objective-C, Python and more.'],['Written in ANSI-C','It provides a simple and easy-to-use API.'],['Available everywhere','UNIX (Linux, Mac OS X, Android, iOS) and Windows (Win32, WinCE, WinRT).']];
+const SQV=[[27,'3.19'],[26,'3.18'],[24,'3.9'],[21,'3.8'],[11,'3.7'],[8,'3.6'],[3,'3.5'],[1,'3.4']];
+S({o:10,k:'SQLite · features',t:'Why SQLite is popular',
+ l:`<p>Tap a feature to read what it means.</p><div class="chips" id="sfC">${SQF.map((f,i)=>`<button data-v="${i}" class="${i?'':'on'}">${f[0]}</button>`).join('')}</div><div class="say" id="sfS" style="margin-top:10px"></div>`,
+ r:`<div class="card"><h3>Which SQLite version is on the phone?</h3><p class="sm mu">The version of SQLite depends on the version of Android. Move the slider.</p><label class="row">Android API level <input type="range" id="sfA" min="1" max="27" value="27"><b id="sfAv"></b></label><div class="cnt" style="margin-top:8px"><div><b id="sfV"></b><span>SQLite version</span></div><div><b id="sfFrom"></b><span>introduced at API level</span></div></div>
+ <table style="margin-top:10px"><tr><th>Android API</th>${SQV.map(v=>`<td data-a="${v[0]}">API ${v[0]}</td>`).join('')}</tr><tr><th>SQLite</th>${SQV.map(v=>`<td data-a="${v[0]}">${v[1]}</td>`).join('')}</tr></table><p class="sm mu" style="margin-top:6px">The table stops at API 27. Newer Android versions carry newer SQLite versions.</p></div>`,
+ init(el){seg(el,'sfC',v=>$('#sfS',el).innerHTML='<b>'+SQF[v][0]+'.</b> '+SQF[v][1]);$('#sfS',el).innerHTML='<b>'+SQF[0][0]+'.</b> '+SQF[0][1];
+  const d=()=>{const a=+$('#sfA',el).value,v=SQV.find(x=>a>=x[0]);$('#sfAv',el).textContent=a;$('#sfV',el).textContent=v[1];$('#sfFrom',el).textContent=v[0];$$('td[data-a]',el).forEach(t=>t.style.background=+t.dataset.a===v[0]?'var(--g2)':'')};$('#sfA',el).oninput=d;d()}});
+
+/* SQL vs SQLite */
+const SVS=[['A query language used to talk to a relational database system',0],['An embeddable relational database management system, written in ANSI-C',1],['A standard that specifies how a schema is created and how data is inserted or updated',0],['File-based: it has no separate server process',1],['Its main components are DDL, DML, Embedded SQL and Dynamic SQL',0],['Supports many SQL features but does not support stored procedures',1],['Used with databases like MySQL, Oracle, Microsoft SQL Server and IBM DB2; it is not a database itself',0],['A database management system itself, which uses SQL',1],['You get an extension for it in whatever language you program in, to access the database',1]];
+S({o:20,k:'SQLite · compare',t:'SQL and SQLite are not the same thing',
+ l:`<p><b>SQL</b> is a language. <b>SQLite</b> is a database that understands that language. Sort the statements.</p><div class="card qz" id="svG"></div>`,
+ r:`<table><tr><th>SQL</th><th>SQLite</th></tr><tr><td style="font-family:inherit;white-space:normal">Structured Query Language, used to query a relational database system.</td><td>An embeddable relational database management system written in ANSI-C.</td></tr>
+ <tr><td style="font-family:inherit;white-space:normal">A standard: how a schema is created, data inserted or updated, transactions started and stopped.</td><td>File-based. Unlike most SQL databases it has no separate server process.</td></tr>
+ <tr><td style="font-family:inherit;white-space:normal">Main components: DDL, DML, Embedded SQL and Dynamic SQL.</td><td>Supports many features of SQL, has high performance, and does not support stored procedures.</td></tr>
+ <tr><td style="font-family:inherit;white-space:normal">Used with MySQL, Oracle, Microsoft SQL Server, IBM DB2. It is not a database itself.</td><td>A portable database resource: you need an SQLite extension in the language you program in.</td></tr>
+ <tr><td style="font-family:inherit;white-space:normal">A conventional SQL database runs as a service (like Oracle DB) that you connect to.</td><td>No such service: the app opens the file directly.</td></tr>
+ <tr><td style="font-family:inherit;white-space:normal">A query language used by different SQL databases.</td><td>A database management system itself, which uses SQL.</td></tr></table>`,
+ init(el){let k=0,ok=0;const box=$('#svG',el);const show=()=>{if(k>=SVS.length){box.innerHTML=`<h3>${ok} / ${SVS.length} right first time</h3><button class="btn pri" style="width:auto;display:inline-block">Play again</button>`;$('button',box).onclick=()=>{k=0;ok=0;show()};return}
+   const q=SVS[k];box.innerHTML=`<div class="sm mu">${k+1} of ${SVS.length} · SQL or SQLite?</div><h3 style="margin:4px 0 8px">${q[0]}</h3><button>SQL</button><button>SQLite</button><p class="sm" style="margin:6px 0 0"></p>`;let tried=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(i===q[1]){b.classList.add('ok');if(!tried)ok++;setTimeout(()=>{k++;show()},700)}else{tried=1;b.classList.add('no');$('p',box).textContent='Is this about the language, or about the database program?'}})};show()}});
+
+/* advantages */
+S({o:30,k:'SQLite · advantages and limits',t:'What SQLite is good at, and where it stops',
+ l:`<h3 style="color:var(--g)">Advantages</h3>`+accordion([['Lightweight','So light that it is easy to use as embedded software in devices like televisions, mobile phones, cameras and home electronic devices.'],['Better performance','Reading and writing are very fast, almost 35% faster than the file system. It loads only the data that is needed, and when you edit a small part it overwrites only the part of the file that changed.'],['No installation needed','Easy to learn. You do not install or configure it: the libraries are ready for creating a database.'],['Reliable','It updates your content continuously, so little or no work is lost in a power failure or crash. Its queries are smaller than equivalent procedural code, so there is less room for bugs.']]),
+ r:accordion([['Portable','Portable across all 32-bit and 64-bit operating systems and big- and little-endian architectures. Multiple processes can attach to the same file and read and write without interfering with each other.'],['Accessible','Accessible through a wide variety of third-party tools. Its content is more likely to be recoverable if it has been lost. Data lives longer than code.'],['Reduces cost and complexity','Content is accessed and updated using concise SQL queries instead of lengthy, error-prone procedural code. It can be extended later just by adding new tables or columns, and it keeps backwards compatibility.']])+
+ `<h3 style="color:var(--r);margin-top:6px">Disadvantages</h3><ul class="pt"><li style="border-left-color:var(--r)">It is used to handle <b>low to medium traffic</b> HTTP requests.</li><li style="border-left-color:var(--r)">Database size is restricted to <b>2GB</b> in most cases.</li></ul>`});
+
+/* two classes + lifecycle */
+const HM=[['onCreate(SQLiteDatabase db)','Called <b>only once</b>, when the database is created for the first time.','h'],['onUpgrade(db, oldVersion, newVersion)','Called when the database needs to be <b>upgraded</b>.','h'],['close()','Closes the database object.','h'],['onDowngrade(db, oldVersion, newVersion)','Called when the database needs to be downgraded.','h'],
+ ['execSQL(String sql)','Executes an SQL query that is <b>not a select</b>. Basically used for creating the database and tables.','d'],['insert(table, nullColumnHack, values)','Inserts a record. <b>table</b> is the table name. If <b>nullColumnHack</b> is null, Android stores null values when the values are empty. <b>values</b> holds the data to store.','d'],['update(table, values, whereClause, whereArgs)','Updates a row.','d'],['rawQuery(String query, String[] selectionArgs)','Returns a <b>Cursor</b> over the result set.','d']];
+S({o:40,k:'SQLite · establishing connection',t:'Two classes do all the work',wide:true,
+ l:`<p><b>SQLiteOpenHelper</b> creates the database and manages its version. <b>SQLiteDatabase</b> has the methods that work on the data. Tap a method.</p>
+ <div class="g2"><div><div class="sm mu" style="font-family:var(--fm)">SQLiteOpenHelper</div><div class="chips" style="flex-direction:column">${HM.filter(m=>m[2]==='h').map(m=>`<button data-m="${HM.indexOf(m)}" style="text-align:left;border-radius:8px;font:12px var(--fm)">${m[0]}</button>`).join('')}</div></div>
+ <div><div class="sm mu" style="font-family:var(--fm)">SQLiteDatabase</div><div class="chips" style="flex-direction:column">${HM.filter(m=>m[2]==='d').map(m=>`<button data-m="${HM.indexOf(m)}" style="text-align:left;border-radius:8px;font:12px var(--fm)">${m[0]}</button>`).join('')}</div></div></div>
+ <div class="say" id="hmS" style="margin-top:8px">You must provide <b>onCreate()</b> and <b>onUpgrade()</b> in your own class that extends SQLiteOpenHelper.</div>`,
+ r:`<div class="card"><h3>When are onCreate() and onUpgrade() called? Try it.</h3><div class="row"><button class="btn pri" id="lcOpen">Open the app</button><button class="btn" id="lcIns">Insert a row</button><button class="btn" id="lcVer">Raise DATABASE_VERSION in the code</button><button class="btn" id="lcUn">Uninstall the app</button></div>
+ <div class="cnt" style="margin-top:8px"><div><b id="lcCv">1</b><span>DATABASE_VERSION in your code</span></div><div><b id="lcDv">–</b><span>version of the database file on the phone</span></div></div>
+ <label class="row sm" style="margin-top:6px"><input type="checkbox" id="lcFix"> In onUpgrade, drop the table by its real name: <code>"DROP TABLE IF EXISTS mytable"</code></label></div>
+ <div class="g2"><div class="logc" id="lcLog" style="max-height:170px;min-height:150px"></div><div class="card"><h3>File mydb · table mytable</h3><div id="lcT"></div></div></div>
+ ${tip('The sample onUpgrade drops <code>DATABASE_NAME</code>, which is “mydb”. No table has that name, so the old table stays and creating it again fails. Tick the box to use the table name instead.')}`,
+ init(el){$$('[data-m]',el).forEach(b=>b.onclick=()=>{$$('[data-m]',el).forEach(x=>x.classList.toggle('on',x===b));const m=HM[+b.dataset.m];$('#hmS',el).innerHTML='<b style="font-family:var(--fm)">'+m[0]+'</b><br>'+m[1]});
+  let cv=1,dv=0,rows=null,n=0;const L=$('#lcLog',el),log=(t,c)=>{L.insertAdjacentHTML('beforeend',`<div class="${c||''}">${t}</div>`);L.scrollTop=L.scrollHeight};
+  const draw=()=>{$('#lcCv',el).textContent=cv;$('#lcDv',el).textContent=dv||'–';$('#lcT',el).innerHTML=rows==null?'<span class="sm mu">No database file yet.</span>':'<table class="dbt"><tr><th>id</th><th>name</th><th>address</th></tr>'+(rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">no rows</td></tr>')+'</table>'};
+  $('#lcOpen',el).onclick=()=>{log('— app opened, database requested —','y');if(rows==null){rows=[];dv=cv;log('No file “mydb” yet. Android creates it.');log('onCreate() is called → CREATE TABLE mytable(...)','g')}
+   else if(cv>dv){log(`File is version ${dv}, code says ${cv}.`);log(`onUpgrade(db, ${dv}, ${cv}) is called`,'g');if($('#lcFix',el).checked){log('DROP TABLE IF EXISTS mytable → table and its rows are removed');rows=[];log('onCreate(db) → CREATE TABLE mytable(...)','g');dv=cv}else{log('DROP TABLE IF EXISTS mydb → there is no table called mydb, nothing happens');log('onCreate(db) → CREATE TABLE mytable → ERROR: table mytable already exists','e');log('The app crashes.','e')}}
+   else log('File exists and the version is the same. Neither onCreate() nor onUpgrade() is called.');draw()};
+  $('#lcIns',el).onclick=()=>{if(rows==null){log('Open the app first: there is no database yet.','e');return}const p=PEOPLE[n++%5];rows.push([rows.length+1,p[0],p[1]]);draw()};
+  $('#lcVer',el).onclick=()=>{cv++;log(`You changed the code: DATABASE_VERSION = ${cv}. Open the app to see what happens.`,'y');draw()};
+  $('#lcUn',el).onclick=()=>{rows=null;dv=0;log('App uninstalled. Its database file is deleted with it.','y');draw()};draw();log('Press “Open the app”.')}});
+
+/* helper class: create */
+const HELPER_TOP=`public class MyDbHelper extends SQLiteOpenHelper{
+    // Database Version
+    private static final int DATABASE_VERSION = 1;
+    // Database Name
+    private static final String DATABASE_NAME = "mydb";
+
+    public MyDbHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    // Creating Tables
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // create notes table
+        String createQuery="CREATE TABLE mytable(id INTEGER PRIMARY
+                       KEY,name TEXT,address TEXT)";
+        db.execSQL(createQuery);
+    }
+
+    // Upgrading database
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int
+               newVersion) {
+        // Drop older table if existed
+        db.execSQL("DROP TABLE IF EXISTS " + DATABASE_NAME);
+        // Create tables again
+        onCreate(db);
+    }`;
+const HELPER_CRUD=`
+    //code to insert data
+    public void insertData(int id,String name, String address){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues contentValues=new ContentValues();
+        contentValues.put("id",id);
+        contentValues.put("name",name);
+        contentValues.put("address",address);
+        //inserting row
+        db.insert("mytable",null,contentValues);
+        db.close();
+    }
+
+    //code to select data
+    public Cursor selectData(){
+         SQLiteDatabase db=this.getReadableDatabase();
+         String query="SELECT * FROM mytable";
+         Cursor cursor=db.rawQuery(query,null);
+         return cursor;
+    }
+
+    //code to update data
+    public void updateData(String id,String name, String address){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues contentValues=new ContentValues();
+        contentValues.put("name",name);
+        contentValues.put("address",address);
+        //updating row
+        db.update("mytable",contentValues,"id=?",new String[]{id});
+        db.close();
+    }
+
+    //code to delete data
+    public void deleteData(String id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        //deleting row
+        db.delete("mytable","id=?",new String[]{id});
+    }
+}`;
+const HC=[null,[['public class MyDbHelper extends SQLiteOpenHelper'],'<b>Your helper class</b> extends SQLiteOpenHelper. Everything about the database lives in this one class.'],
+ [['DATABASE_VERSION = 1','DATABASE_NAME = "mydb"'],'<b>Two constants:</b> the version number (start at 1) and the name of the database file.'],
+ [['public MyDbHelper(Context context)','super(context, DATABASE_NAME, null, DATABASE_VERSION)'],'<b>Constructor.</b> It passes the name and version up to SQLiteOpenHelper. No file is created yet.'],
+ [['public void onCreate(SQLiteDatabase db)'],'<b>onCreate()</b> runs once, the first time the database is opened.'],
+ [['String createQuery="CREATE TABLE mytable','KEY,name TEXT,address TEXT)'],'<b>The SQL.</b> A table named <b>mytable</b> with three columns. <b>id</b> is an INTEGER and the PRIMARY KEY, so no two rows may share an id.'],
+ [['db.execSQL(createQuery)'],'<b>execSQL</b> runs the statement. The empty table now exists inside the file mydb.'],
+ [['public void onUpgrade','db.execSQL("DROP TABLE IF EXISTS','onCreate(db)'],'<b>onUpgrade()</b> runs when you raise DATABASE_VERSION. It drops the old table and creates a fresh one. All old rows are lost.']];
+S({o:50,k:'SQLite · creating database and tables',t:'MyDbHelper: create the database and its table',wide:true,steps:7,
+ l:`<p>Press <b>Next</b> to read the class one part at a time.</p><div class="say" id="hcS"></div>
+ <div class="card" style="margin-top:10px"><h3>What exists on the phone</h3><div id="hcD"></div></div>
+ ${tip('In step 7, the name after DROP TABLE IF EXISTS should be the table, <code>mytable</code>, not the database name.')}`,
+ r:`<div id="hcC">${code(HELPER_TOP+'\n    // ... insert, select, update, delete come next\n}')}</div>`,
+ step(n,el){mark($('#hcC pre',el),n?HC[n][0]:null);$('#hcS',el).innerHTML=n?HC[n][1]:'The first half of the helper class is on the right.';
+  $('#hcD',el).innerHTML=n<4?'<span class="sm mu">Nothing yet. The database is created when it is first opened.</span>':n<6?'<div class="dp"><h4>file: mydb</h4><span class="sm mu">no tables yet</span></div>':'<div class="dp"><h4>file: mydb · table: mytable</h4><table class="dbt"><tr><th>id <small>INTEGER PRIMARY KEY</small></th><th>name <small>TEXT</small></th><th>address <small>TEXT</small></th></tr><tr><td colspan="3" class="mu">no rows</td></tr></table></div>'}});
+/* ===== CRUD app ===== */
+const DB7=[{id:1,name:'Ram',address:'Birtamode'},{id:2,name:'Sita',address:'Kathmandu'}];
+const dbHTML=(cur,nw)=>'<table class="dbt"><tr><th>id</th><th>name</th><th>address</th></tr>'+(DB7.map((r,i)=>`<tr class="${i===cur?'cur':''}${r.id===nw?' new':''}"><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.address)}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">no rows</td></tr>')+'</table>';
+const form7=x=>`<div class="frm"><input data-f="id" placeholder="Enter Id" inputmode="numeric"><input data-f="name" placeholder="Enter Name"><input data-f="address" placeholder="Enter Address"><div class="bts"><button data-a="insert">Insert</button><button data-a="select">Select</button><button data-a="update">Update</button><button data-a="delete">Delete</button></div>${x}</div>`;
+const ACT_TOP=`public class SqliteExample extends AppCompatActivity {
+    EditText edtId,edtName,edtAddress;
+    Button btnInsert,btnSelect,btnUpdate,btnDelete;
+    TextView txtData;
+    MyDbHelper myDbHelper;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.sqlite_example);
+
+        //creating object of MyDbHelper class
+        myDbHelper=new MyDbHelper(this);
+
+        edtId=findViewById(R.id.edtId);
+        edtName=findViewById(R.id.edtName);
+        edtAddress=findViewById(R.id.edtAddress);
+        btnInsert=findViewById(R.id.btnInsert);
+        btnUpdate=findViewById(R.id.btnUpdate);
+        btnSelect=findViewById(R.id.btnSelect);
+        btnDelete=findViewById(R.id.btnDelete);
+        txtData=findViewById(R.id.txtData);
+
+        btnInsert.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int id=Integer.parseInt(edtId.getText().toString());
+                String name=edtName.getText().toString();
+                String address=edtAddress.getText().toString();
+                //calling insert function
+                myDbHelper.insertData(id,name,address);
+                Toast.makeText(getApplicationContext(),"Data Inserted
+                       Successfully !", Toast.LENGTH_SHORT).show();
+            }
+        });
+`;
+const SEL_TV=String.raw`        btnSelect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //retrieving data
+                int id=0;
+                String name="",address="";
+                //calling select function
+                Cursor cursor=myDbHelper.selectData();
+                while (cursor.moveToNext()){
+                    id=cursor.getInt(0);
+                    name=cursor.getString(1);
+                    address=cursor.getString(2);
+                }
+                //displaying data in TextView
+                txtData.setText("Id="+id+"\t Name="+name+"\tAddress="
+                                              +address);
+            }
+        });
+`;
+const ACT_END=`        btnUpdate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String id=edtId.getText().toString();
+                String name=edtName.getText().toString();
+                String address=edtAddress.getText().toString();
+                //calling insert function
+                myDbHelper.updateData(id,name,address);
+                Toast.makeText(getApplicationContext(),"Data Updated
+                       Successfully !",Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        btnDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String id=edtId.getText().toString();
+                //calling delete function
+                myDbHelper.deleteData(id);
+                Toast.makeText(getApplicationContext(),"Data Deleted
+                       Successfully !",Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}`;
+const SQL_XML=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="5dp"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Id"
+        android:inputType="number"
+        android:id="@+id/edtId" />
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name"
+        android:layout_below="@+id/edtId"
+        android:id="@+id/edtName" />
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Address"
+        android:layout_below="@+id/edtName"
+        android:id="@+id/edtAddress" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtAddress"
+        android:id="@+id/btnInsert"
+        android:text="Insert" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtAddress"
+        android:layout_toRightOf="@+id/btnInsert"
+        android:id="@+id/btnSelect"
+        android:layout_marginLeft="10dp"
+        android:text="Select" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtAddress"
+        android:layout_toRightOf="@+id/btnSelect"
+        android:id="@+id/btnUpdate"
+        android:layout_marginLeft="10dp"
+        android:text="Update" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtAddress"
+        android:layout_toRightOf="@+id/btnUpdate"
+        android:id="@+id/btnDelete"
+        android:layout_marginLeft="10dp"
+        android:text="Delete" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Selected Data:"
+        android:layout_below="@+id/btnSelect"
+        android:layout_marginTop="10dp"
+        android:id="@+id/txtData"
+        android:textSize="18sp" />
+</RelativeLayout>`;
+/* shared engine for the three CRUD screens: runs one button press as animated steps */
+function crud(me,el,pid,tb,actFile,onSelect){const ph=$('#'+pid,el),sc=$('.ph-sc',ph),say=t=>$('.csay',el).innerHTML=t,tbl=(c,n)=>$('.cdb',el).innerHTML=dbHTML(c,n),cv=o=>$('.ccv',el).innerHTML=o?Object.entries(o).map(([k,v])=>`<div><span>"${k}"</span><b>${esc(String(v))}</b></div>`).join(''):'<span class="sm mu">empty</span>';
+  const val=f=>$('[data-f='+f+']',sc).value.trim();tbl();cv();
+  const crash=(t,d)=>{sc.insertAdjacentHTML('beforeend',`<div class="crash"><div><b>App has stopped</b>${t}<br><small>${d}</small><br><button>Open app again</button></div></div>`);$('.crash button',sc).onclick=()=>$('.crash',sc).remove()};
+  sc.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a||$('.crash',sc))return;const id=val('id'),name=val('name'),address=val('address');
+   if(a==='insert'){if(!/^\d+$/.test(id)){me._r=(me._r||0)+1;tb.show(actFile,['int id=Integer.parseInt']);say('<b>Crash.</b> The Id box is empty or not a number, so <code>Integer.parseInt()</code> throws a NumberFormatException. Always check the input first.');crash('java.lang.NumberFormatException','Integer.parseInt("'+esc(id)+'")');return}
+    const dup=DB7.some(r=>r.id===+id);runSteps(me,[()=>{tb.show(actFile,['int id=Integer.parseInt','String name=edtName','String address=edtAddress']);say('<b>Read the three boxes.</b> The id is converted from text to an int.')},
+     ()=>{tb.show(actFile,['myDbHelper.insertData(id,name,address)']);say('Call <b>insertData()</b> in the helper class.')},
+     ()=>{tb.show('MyDbHelper.java',['public void insertData','SQLiteDatabase db = this.getWritableDatabase()']);say('<b>getWritableDatabase()</b> opens the database for writing.')},
+     ()=>{tb.show('MyDbHelper.java',['ContentValues contentValues=new ContentValues()','contentValues.put("id",id)','contentValues.put("name",name)','contentValues.put("address",address)']);cv({id,name,address});say('<b>ContentValues</b> is a small box of column-name → value pairs. One <code>put()</code> per column.')},
+     ()=>{tb.show('MyDbHelper.java',['db.insert("mytable",null,contentValues)']);if(!dup){DB7.push({id:+id,name,address});tbl(-1,+id)}say(dup?`<b>db.insert() fails</b> and returns -1: id ${id} already exists and id is the PRIMARY KEY. The table is unchanged.`:'<b>db.insert()</b> adds the row to mytable. The same as <code>INSERT INTO mytable(id,name,address) VALUES(…)</code>.')},
+     ()=>{tb.show('MyDbHelper.java',['db.close()']);cv();say('Close the database.')},
+     ()=>{tb.show(actFile,['Toast.makeText(getApplicationContext(),"Data Inserted','Successfully !"']);toast(ph,'Data Inserted Successfully !');say(dup?'<b>Look carefully:</b> the Toast still says “Inserted Successfully”, because the code never checks what insert() returned. The row was not added.':'Back in the activity, a Toast tells the user.')}])}
+   else if(a==='select')onSelect({sc,ph,say,tbl,tb});
+   else if(a==='update'){const hit=DB7.find(r=>String(r.id)===id);runSteps(me,[()=>{tb.show(actFile,['myDbHelper.updateData(id,name,address)']);say('Read the boxes and call <b>updateData()</b>. Here id stays a String.')},
+     ()=>{tb.show('MyDbHelper.java',['public void updateData']);cv({name,address});say('ContentValues holds only the columns to change: <b>name</b> and <b>address</b>.')},
+     ()=>{tb.show('MyDbHelper.java',['db.update("mytable",contentValues,"id=?",new String[]{id})']);if(hit){hit.name=name;hit.address=address;tbl(DB7.indexOf(hit))}say(hit?`<b>db.update()</b>: the <code>?</code> in "id=?" is replaced by ${esc(id)}. Same as <code>UPDATE mytable SET name=…, address=… WHERE id=${esc(id)}</code>.`:`<b>db.update()</b> finds no row with id ${esc(id)||'(empty)'}. Zero rows change.`)},
+     ()=>{cv();tb.show(actFile,['Toast.makeText(getApplicationContext(),"Data Updated']);toast(ph,'Data Updated Successfully !');say(hit?'A Toast confirms the update.':'The Toast still says “Updated Successfully”, although nothing matched.')}])}
+   else if(a==='delete'){const i=DB7.findIndex(r=>String(r.id)===id);runSteps(me,[()=>{tb.show(actFile,['myDbHelper.deleteData(id)']);if(i>=0)tbl(i);say('Read the Id box and call <b>deleteData()</b>.')},
+     ()=>{tb.show('MyDbHelper.java',['public void deleteData','db.delete("mytable","id=?",new String[]{id})']);if(i>=0){DB7.splice(i,1);tbl()}say(i>=0?`<b>db.delete()</b> removes the row. Same as <code>DELETE FROM mytable WHERE id=${esc(id)}</code>.`:`No row has id ${esc(id)||'(empty)'}. Nothing is deleted.`)},
+     ()=>{tb.show(actFile,['Toast.makeText(getApplicationContext(),"Data Deleted']);toast(ph,'Data Deleted Successfully !');say('A Toast is shown.')}])}});
+  return {tbl,say}}
+const crudLeft=(intro,extra)=>`<p>${intro}</p><div class="say csay">Type in the boxes on the phone, then press a button.</div><div class="g2" style="margin-top:8px"><div class="card"><h3>Table mytable</h3><div class="cdb"></div></div><div class="card"><h3>ContentValues</h3><div class="vars ccv"></div>${extra||''}</div></div>`;
+
+S({o:100,k:'CRUD app · the example',t:'Insert, select, update, delete: try all four',wide:true,
+ l:crudLeft('This is the real app. The table on this slide is its database. Try: insert id 3, select, update id 1, delete id 2, insert id 1 again, insert with the Id box empty.','<h3 style="margin-top:8px">Inside the select loop</h3><div class="vars" id="c1V"><div><span>id</span><b>0</b></div><div><span>name</span><b>""</b></div><div><span>address</span><b>""</b></div></div>'),
+ r:`<div class="two"><div id="c1F" class="lowcode"></div>${phone('p72','SqliteExample')}</div>`,
+ init(el){const me=this,tb=tabsBox(el,'c1F',{'SqliteExample.java':ACT_TOP+'\n'+SEL_TV+'\n'+ACT_END,'MyDbHelper.java':HELPER_TOP+HELPER_CRUD,'sqlite_example.xml':SQL_XML});tb.id='c1F';
+  $('#p72 .ph-sc',el).innerHTML=form7('<div style="font-size:15px;margin-top:6px" id="c1T">Selected Data:</div>');
+  me.api=crud(me,el,'p72',tb,'SqliteExample.java',({say,tbl})=>{const V=$$('#c1V b',el),steps=[()=>{tb.show('SqliteExample.java',['Cursor cursor=myDbHelper.selectData()']);V[0].textContent='0';V[1].textContent=V[2].textContent='""';say('Call <b>selectData()</b>.')},
+    ()=>{tb.show('MyDbHelper.java',['public Cursor selectData','String query="SELECT * FROM mytable"','Cursor cursor=db.rawQuery(query,null)','return cursor']);say('<b>rawQuery()</b> runs the SELECT and returns a <b>Cursor</b>: a pointer that starts <b>before</b> the first row.')}];
+   DB7.forEach((r,i)=>steps.push(()=>{tb.show('SqliteExample.java',['while (cursor.moveToNext())','id=cursor.getInt(0)','name=cursor.getString(1)','address=cursor.getString(2)']);tbl(i);V[0].textContent=r.id;V[1].textContent='"'+r.name+'"';V[2].textContent='"'+r.address+'"';say(`<b>moveToNext()</b> moves the cursor to row ${i+1}. Column 0, 1 and 2 are copied into id, name and address`+(i?', <b>replacing</b> the values of the previous row.':'.'))}));
+   steps.push(()=>{tbl();tb.show('SqliteExample.java',['txtData.setText("Id="+id','+address);']);const l=DB7[DB7.length-1];$('#c1T',el).textContent=l?`Id=${l.id}\t Name=${l.name}\tAddress=${l.address}`:'Id=0\t Name=\tAddress=';say(DB7.length>1?`moveToNext() returned false, so the loop ended. The variables hold only the <b>last row</b>, so the TextView shows one row out of ${DB7.length}. The next slide fixes this.`:'The loop ended and the TextView shows what the variables hold.')});runSteps(me,steps,1100)})},
+ leave(){this._r=(this._r||0)+1}});
+
+/* ListView / RecyclerView versions */
+const LIST_ITEMS7=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:id="@+id/relat"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:layout_margin="10dp"
+        android:text="Id"
+        android:textStyle="bold"
+        android:id="@+id/txtId" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/txtName"
+        android:textStyle="bold"
+        android:layout_toRightOf="@+id/txtId"
+        android:layout_marginTop="10dp"
+        android:text="Name" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/txtAddress"
+        android:text="Address"
+        android:layout_marginLeft="10dp"
+        android:layout_below="@+id/txtName" />
+</RelativeLayout>`;
+const SEL_LV=`btnSelect.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        //creating dynamic array using Arraylist
+        //array is not suitable for this example
+        ArrayList<Integer> id=new ArrayList<>();
+        ArrayList<String> name=new ArrayList<>();
+        ArrayList<String> address=new ArrayList<>();
+        //calling select function
+        Cursor cursor=myDbHelper.selectData();
+        while (cursor.moveToNext()){
+            id.add(cursor.getInt(0));
+            name.add(cursor.getString(1));
+            address.add(cursor.getString(2));
+        }
+        ListAdapter adapter=new ListAdapter
+                       (SqliteExample.this,id,name,address);
+        listView.setAdapter(adapter);
+    }
+});`;
+const SEL_RV=`btnSelect.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        ArrayList<DataModel> data=new ArrayList<>();
+        //calling select function
+        Cursor cursor=myDbHelper.selectData();
+        while (cursor.moveToNext()){
+           int id=cursor.getInt(0);
+           String name=cursor.getString(1);
+           String address=cursor.getString(2);
+           DataModel dataModel=new DataModel(id,name,address);
+           data.add(dataModel);
+        }
+        //plotting in recyclerview
+        layoutManager=new LinearLayoutManager
+                               (SqliteExample.this);
+        recyclerView.setLayoutManager(layoutManager);
+        recyclerViewAdapter=new RecyclerViewAdapter
+                       (SqliteExample.this,data);
+        recyclerView.setAdapter(recyclerViewAdapter);
+    }
+});`;
+const LISTAD7=`public class ListAdapter extends ArrayAdapter<String> {
+    Activity context;
+    ArrayList<Integer> id;
+    ArrayList<String> name;
+    ArrayList<String> address;
+
+    public ListAdapter(Activity context, ArrayList<Integer> id,
+               ArrayList<String> name, ArrayList<String> address) {
+        //ArrayAdapter needs String so we are supplying title
+        super(context, R.layout.list_items,name);
+        this.context=context;
+        this.id=id;
+        this.name=name;
+        this.address=address;
+    }
+
+    public View getView(int position, View view, ViewGroup parent) {
+        LayoutInflater inflater=context.getLayoutInflater();
+        View rowView=inflater.inflate(R.layout.list_items, null,true);
+
+        //wiring widgets
+        TextView txtId = (TextView) rowView.findViewById(R.id.txtId);
+        TextView txtName = (TextView) rowView.findViewById(R.id.txtName);
+        TextView txtAddress = (TextView) rowView.findViewById
+                              (R.id.txtAddress);
+
+        txtId.setText(id.get(position).toString());
+        txtName.setText(name.get(position).toString());
+        txtAddress.setText(address.get(position).toString());
+        return rowView;
+    };
+}`;
+const DATAMODEL=`public class DataModel {
+    private int id;
+    private String name;
+    private String address;
+
+    public DataModel(int id, String name, String address){
+        this.id=id;
+        this.name=name;
+        this.address=address;
+    }
+    public int getId(){
+        return id;
+    }
+    public String getName(){
+        return name;
+    }
+    public String getAddress(){
+        return address;
+    }
+}`;
+const RVAD7=`public class RecyclerViewAdapter extends
+RecyclerView.Adapter<RecyclerViewAdapter.ViewHolder> {
+    Activity context;
+    ArrayList<DataModel> data;
+
+    public RecyclerViewAdapter(Activity context, ArrayList<DataModel>
+               data){
+        this.context=context;
+        this.data=data;
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType)
+{
+        LayoutInflater layoutInflater = LayoutInflater.from(context);
+        View listItem= layoutInflater.inflate(R.layout.list_items,
+               parent, false);
+        ViewHolder viewHolder = new ViewHolder(listItem);
+        return viewHolder;
+    }
+
+    @Override
+    public void onBindViewHolder(ViewHolder holder, int position) {
+        final DataModel current=data.get(position);
+        holder.txtId.setText(current.getId()+"");
+        holder.txtName.setText(current.getName());
+        holder.txtAddress.setText(current.getAddress());
+    }
+
+    @Override
+    public int getItemCount() {
+        return data.size();
+    }
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        TextView txtId,txtName,txtAddress;
+        ImageView imageView;
+        public ViewHolder(View itemView) {
+            super(itemView);
+            txtId = itemView.findViewById(R.id.txtId);
+            txtName = itemView.findViewById(R.id.txtName);
+            txtAddress = itemView.findViewById(R.id.txtAddress);
+        }
+    }
+}`;
+const row7=(r,x)=>`<div class="lr${x||''}" style="display:block;padding:6px 10px"><b style="margin-right:10px">${r.id}</b><b>${esc(r.name)}</b><div style="margin-left:10px;color:#444">${esc(r.address)}</div></div>`;
+S({o:110,k:'CRUD app · show every row',t:'Displaying the data in a ListView or RecyclerView',wide:true,
+ l:`<p>A TextView showed only one row. A <b>ListView</b>, <b>GridView</b> or <b>RecyclerView</b> shows them all. Press <b>Select</b> on the phone.</p>
+ <div class="row" id="c2M"><button class="btn on" data-v="lv">ListView + three ArrayLists</button><button class="btn" data-v="rv">RecyclerView + DataModel</button></div>
+ <div class="say csay" style="margin-top:8px">Press Select. Insert, Update and Delete work as before.</div>
+ <div class="g2" style="margin-top:8px"><div class="card"><h3>Table mytable</h3><div class="cdb"></div></div><div class="card"><h3 id="c2H">The lists being filled</h3><div id="c2L" class="sm"></div><div class="vars ccv" hidden></div></div></div>`,
+ r:`<div class="two"><div id="c2F" class="lowcode"></div>${phone('p73','SqliteExample')}</div>`,
+ init(el){const me=this;let mode='lv';const files=()=>mode==='lv'?{'btnSelect (ListView)':SEL_LV,'ListAdapter.java':LISTAD7,'list_items.xml':LIST_ITEMS7,'MyDbHelper.java':HELPER_TOP+HELPER_CRUD}:{'btnSelect (RecyclerView)':SEL_RV,'DataModel.java':DATAMODEL,'RecyclerViewAdapter.java':RVAD7,'list_items.xml':LIST_ITEMS7,'MyDbHelper.java':HELPER_TOP+HELPER_CRUD};
+  const tb={id:'c2F',show(f,m){this.t.show(f,m)},t:null};const mkTabs=()=>{tb.t=tabsBox(el,'c2F',files())};mkTabs();
+  $('#p73 .ph-sc',el).innerHTML=form7('<div style="font-size:15px;margin-top:6px">Selected Data:</div><div id="c2R"></div>');
+  const act=()=>mode==='lv'?'btnSelect (ListView)':'btnSelect (RecyclerView)';
+  const lists=k=>{$('#c2L',el).innerHTML=mode==='lv'?'<div class="g3">'+[['id',r=>r.id],['name',r=>r.name],['address',r=>r.address]].map(a=>`<div><div class="mu" style="font-family:var(--fm)">${a[0]}</div>${DB7.slice(0,k).map((r,i)=>`<div class="cell"><b>${i}</b>${esc(String(a[1](r)))}</div>`).join('')||'<span class="mu">[ ]</span>'}</div>`).join('')+'</div>':'<div class="objs2">'+(DB7.slice(0,k).map((r,i)=>`<div class="obj"><span><b>${r.id} · ${esc(r.name)}</b><small>${esc(r.address)}</small></span><span class="sm mu" style="margin-left:auto">${i}</span></div>`).join('')||'<span class="mu">empty list</span>')+'</div>'};
+  me.api=crud(me,el,'p73',{id:'c2F',show(f,m){tb.t.show(f==='SqliteExample.java'?act():f,f==='SqliteExample.java'?null:m)}},'SqliteExample.java',({say,tbl})=>{const steps=[()=>{tb.t.show(act(),mode==='lv'?['ArrayList<Integer> id=new','ArrayList<String> name=new','ArrayList<String> address=new']:['ArrayList<DataModel> data=new ArrayList<>()']);lists(0);$('#c2R',el).innerHTML='';say(mode==='lv'?'Three empty <b>ArrayLists</b>. An ArrayList can grow; a plain array cannot, and we do not know how many rows will come.':'One empty <b>ArrayList of DataModel</b> objects.')}];
+    DB7.forEach((r,i)=>steps.push(()=>{tb.t.show(act(),mode==='lv'?['while (cursor.moveToNext())','id.add(cursor.getInt(0))','name.add(cursor.getString(1))','address.add(cursor.getString(2))']:['while (cursor.moveToNext())','int id=cursor.getInt(0)','String name=cursor.getString(1)','String address=cursor.getString(2)','DataModel dataModel=new DataModel(id,name,address)','data.add(dataModel)']);tbl(i);lists(i+1);say(`Row ${i+1}: this time the values are <b>added</b> to the list${mode==='lv'?'s':' as one DataModel object'}, not overwritten.`)}));
+    steps.push(()=>{tbl();tb.t.show(act(),mode==='lv'?['ListAdapter adapter=new ListAdapter','(SqliteExample.this,id,name,address)','listView.setAdapter(adapter)']:['layoutManager=new LinearLayoutManager','recyclerView.setLayoutManager(layoutManager)','recyclerViewAdapter=new RecyclerViewAdapter','recyclerView.setAdapter(recyclerViewAdapter)']);$('#c2R',el).innerHTML=DB7.map(r=>row7(r,' new')).join('');say(DB7.length?`The adapter turns ${DB7.length} item${DB7.length>1?'s':''} into rows. Every row of the table is on screen.`:'The table is empty, so the list is empty.')});runSteps(me,steps,1000)});
+  seg(el,'c2M',v=>{mode=v;me._r=(me._r||0)+1;mkTabs();lists(0);$('#c2R',el).innerHTML='';$('#c2H',el).textContent=mode==='lv'?'The lists being filled':'The DataModel objects';me.api.say(mode==='lv'?'Three parallel ArrayLists and a ListAdapter that extends ArrayAdapter.':'One DataModel object per row, shown by a RecyclerView adapter. The layout needs a RecyclerView in place of the ListView.')});lists(0)},
+ step(){ },leave(){this._r=(this._r||0)+1}});
+
+/* ===== API ===== */
+S({o:205,k:'API · the basics',t:'API: the five questions',q5:true,steps:5,
+ l:Q5(['<b>API</b> stands for Application Programming Interface: a collection of communication protocols and subroutines that programs use to <b>communicate with each other</b>.',
+  'Your app does not have the hotel’s rooms, the weather, or the bank balance. That data lives in someone else’s system, and your app cannot reach inside it.',
+  'With an API call a developer uses a feature <b>without writing the complex code for it</b>. The API takes the request to the service provider and brings the result back.',
+  'Searching for a hotel room online: you choose location, dates and price, and the API carries your request to the booking system and returns the rooms. Try it on the right.',
+  'Request → API → service provider → response. A GUI is for people to use a program; an API is for <b>programs</b> to use a program.']),
+ r:`<div class="card"><h3>Find a hotel room</h3><div class="row"><select id="apL" class="btn"><option>Pokhara</option><option>Kathmandu</option><option>Birtamode</option></select><select id="apN" class="btn"><option value="1">1 night</option><option value="2">2 nights</option><option value="3">3 nights</option></select><button class="btn pri" id="apGo">Search</button></div></div>
+ <div class="node3" id="apD"><div><b>Your app</b><div class="sm mu">the user</div></div><i>⇄</i><div><b>API</b><div class="sm mu">the interface in between</div></div><i>⇄</i><div><b>Hotel booking system</b><div class="sm mu">the service provider</div></div></div>
+ <div class="logc" id="apLog" style="min-height:120px"></div><div class="card" id="apR"><span class="sm mu">Results appear here.</span></div>`,
+ init(el){const me=this,H={Pokhara:[['Lake View Inn',2500],['Fewa Guest House',1800]],Kathmandu:[['Thamel Stay',3000],['Durbar Lodge',2200],['City Rooms',1500]],Birtamode:[['Mechi Hotel',1600]]};const N=$$('#apD>*',el),hot=i=>N.forEach((n,k)=>n.classList.toggle('hot',k===i)),L=$('#apLog',el);
+  $('#apGo',el).onclick=()=>{const loc=$('#apL',el).value,n=+$('#apN',el).value;L.innerHTML='';$('#apR',el).innerHTML='<span class="sm mu">Waiting…</span>';const log=(t,c)=>L.insertAdjacentHTML('beforeend',`<div class="${c||''}">${t}</div>`);
+   runSteps(me,[()=>{hot(0);log('App: the user wants rooms in '+loc+' for '+n+' night(s).')},()=>{hot(1);log('→ request to the API: location='+loc+', nights='+n,'y')},()=>{hot(3);log('API passes the request to the booking system.')},()=>{hot(4);log('Booking system looks up free rooms.')},()=>{hot(3);log('← it returns the rooms to the API.','g')},()=>{hot(1);log('← the API sends the result back to the app.','g')},
+    ()=>{hot(0);$('#apR',el).innerHTML='<h3>Rooms in '+loc+'</h3>'+H[loc].map(h=>`<div class="obj" style="margin-top:5px"><span><b>${h[0]}</b><small>Rs. ${h[1]} × ${n} = Rs. ${h[1]*n}</small></span></div>`).join('')}],650)}},
+ leave(){this._r=(this._r||0)+1}});
+
+const APIT=[['Web APIs','Also called <b>web services</b>. Used widely over the web and easily accessed using the <b>HTTP</b> protocol. Many clients can use one web API from their phones, tablets or PCs.'],['Local APIs','The programmer gets local middleware services. <b>TAPI</b> (Telephony Application Programming Interface) and <b>.NET</b> are common examples.'],['Program APIs','Make a remote program appear to be local by using <b>RPCs</b> (Remote Procedure Calls). <b>SOAP</b> is a well-known example.'],
+ ['SOAP','Simple Object Access Protocol. Defines messages in <b>XML</b> format, used by web applications to communicate with each other.'],['REST','Representational State Transfer. Uses <b>HTTP</b> to GET, POST, PUT or DELETE data.'],['JSON-RPC','Uses <b>JSON</b> for data transfer. A light-weight remote procedure call defining few data structure types.'],['XML-RPC','Based on <b>XML</b> and uses HTTP for data transfer. Widely used to exchange information between two or more networks.']];
+S({o:210,k:'API · types',t:'Types of API, and what REST does',
+ l:`<p>Three basic forms, and four named styles. Tap each.</p><div class="chips" id="atC">${APIT.map((a,i)=>`<button data-v="${i}" class="${i?'':'on'}">${a[0]}</button>`).join('')}</div><div class="say" id="atS" style="margin-top:8px"></div>
+ <div class="g2" style="margin-top:10px"><div><h3 style="color:var(--g)">Advantages</h3>${accordion([['Efficiency','Quicker and more reliable results than doing the same work by hand.'],['Flexible delivery of services','Fast and flexible delivery according to the developer’s requirements.'],['Integration','Data can move between various sites, which gives an integrated user experience.'],['Automation','Computers do the work, so results are automated.'],['New functionality','Developers find new tools and functionality.']])}</div>
+ <div><h3 style="color:var(--r)">Disadvantages</h3>${accordion([['Cost','Developing and implementing an API is costly at times and needs maintenance and support from developers.'],['Security issues','An API adds another surface that can be attacked, so security risks are common.']])}</div></div>`,
+ r:`<div class="card"><h3>REST in action: one resource, four HTTP methods</h3><div class="row"><button class="btn" data-r="GET">GET</button><button class="btn" data-r="POST">POST</button><button class="btn" data-r="PUT">PUT</button><button class="btn" data-r="DELETE">DELETE</button></div><div class="logc" id="rsL" style="margin-top:8px;min-height:96px"></div></div>
+ <div class="card"><h3>/students on the server</h3><div id="rsT"></div></div>`,
+ init(el){seg(el,'atC',v=>$('#atS',el).innerHTML='<b>'+APIT[v][0]+'.</b> '+APIT[v][1]);$('#atS',el).innerHTML='<b>'+APIT[0][0]+'.</b> '+APIT[0][1];
+  let R=[[1,'Ram'],[2,'Sita']],n=3;const NM=['Hari','Gita','Rita','Shyam'],d=()=>$('#rsT',el).innerHTML='<table class="dbt"><tr><th>id</th><th>name</th></tr>'+(R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')||'<tr><td colspan="2" class="mu">empty</td></tr>')+'</table>',L=$('#rsL',el);
+  $$('[data-r]',el).forEach(b=>b.onclick=()=>{const m=b.dataset.r;let t;if(m==='GET')t=['GET /students','200 OK  '+JSON.stringify(R.map(r=>({id:r[0],name:r[1]}))),'GET reads data. Nothing changes on the server.'];
+    else if(m==='POST'){const nm=NM[n%4];R.push([n,nm]);t=['POST /students   {"name":"'+nm+'"}','201 Created  {"id":'+n+'}','POST creates a new record.'];n++}
+    else if(m==='PUT'){if(!R.length)t=['PUT /students/…','404 Not Found','Nothing to update.'];else{R[0][1]=R[0][1]+' K.';t=['PUT /students/'+R[0][0]+'   {"name":"'+R[0][1]+'"}','200 OK','PUT replaces an existing record.']}}
+    else{if(!R.length)t=['DELETE /students/…','404 Not Found','Nothing to delete.'];else{const x=R.pop();t=['DELETE /students/'+x[0],'200 OK','DELETE removes a record.']}}
+    L.innerHTML=`<div class="y">→ ${esc(t[0])}</div><div class="g">← ${esc(t[1])}</div><div>${t[2]}</div>`;d()});d()}});
+
+/* ===== JSON ===== */
+S({o:220,k:'JSON · the basics',t:'JSON: a format for sharing data',q5:true,steps:5,
+ l:Q5(['<b>JSON</b>, short for JavaScript Object Notation, is a <b>format for sharing data</b>. It comes from JavaScript but is used by many languages, including Python, Ruby, PHP and Java.',
+  'A PHP server and a Java app store data in different ways. They need one text format that both can write and read.',
+  'It is very <b>readable and lightweight</b>, a good alternative to XML that needs much less formatting, and easy to send between a web server and a client.',
+  'Almost every app that shows live data (weather, scores, news, chat) receives it as JSON.',
+  'An object is wrapped in <b>{ }</b>. Inside are <b>"key" : "value"</b> pairs with a colon between key and value, and a <b>comma</b> between pairs. Build one on the right.']),
+ r:`<div class="g2"><div class="card ins"><h3>Fill in a student</h3><label class="sm">sid<input id="jsA" value="111"></label><label class="sm">name<input id="jsB" value="Raazu Poudel"></label><label class="sm">address<input id="jsC" value="Birtamode"></label>
+ <div class="row" style="margin-top:8px" id="jsM"><button class="btn on" data-v="json">JSON</button><button class="btn" data-v="xml">Same data as XML</button></div>
+ <h3 style="margin-top:10px">Break it</h3><div class="row" id="jsX"><button class="btn" data-v="">Correct</button><button class="btn" data-v="comma">Remove a comma</button><button class="btn" data-v="quote">Remove the quotes from a key</button><button class="btn" data-v="brace">Remove the last }</button></div></div>
+ <div><div class="jt" id="jsO"></div><div class="say sm" id="jsS" style="margin-top:8px"></div><div class="cnt" style="margin-top:8px"><div><b id="jsL">0</b><span>characters as JSON</span></div><div class="r"><b id="jsXl">0</b><span>characters as XML</span></div></div></div></div>`,
+ init(el){let mode='json',br='';const d=()=>{const a=$('#jsA',el).value,b=$('#jsB',el).value,c=$('#jsC',el).value,P=[['sid',a],['name',b],['address',c]];
+   const js='{\n'+P.map(p=>`    "${p[0]}" : "${p[1]}"`).join(',\n')+'\n}',xml='<student>\n'+P.map(p=>`    <${p[0]}>${p[1]}</${p[0]}>`).join('\n')+'\n</student>';$('#jsL',el).textContent=js.length;$('#jsXl',el).textContent=xml.length;
+   if(mode==='xml'){$('#jsO',el).textContent=xml;$('#jsS',el).innerHTML='XML wraps every value in an opening and a closing tag. The same data needs more characters.';return}
+   let h='<span class="jp">{</span>\n'+P.map((p,i)=>`    <span class="jk">${br==='quote'&&i===1?esc(p[0]):'"'+esc(p[0])+'"'}</span> <span class="jp">:</span> <span class="jv">"${esc(p[1])}"</span>`+(i<2?(br==='comma'&&i===0?'<span class="hot"> </span>':'<span class="jp">,</span>'):'')).join('\n')+'\n'+(br==='brace'?'<span class="hot"> </span>':'<span class="jp">}</span>');$('#jsO',el).innerHTML=h;
+   $('#jsS',el).innerHTML=br==='comma'?'<b style="color:var(--r)">Invalid.</b> Each key-value pair must be separated by a comma.':br==='quote'?'<b style="color:var(--r)">Invalid.</b> In JSON a key is always written inside double quotes.':br==='brace'?'<b style="color:var(--r)">Invalid.</b> The object must end with a closing curly brace.':'<b style="color:var(--g)">Valid JSON.</b> Two curly braces, three key-value pairs, a colon inside each pair, commas between pairs.'};
+  ['jsA','jsB','jsC'].forEach(i=>$('#'+i,el).oninput=d);seg(el,'jsM',v=>{mode=v;d()});seg(el,'jsX',v=>{br=v;mode='json';pick(el,'jsM','json');d()});d()}});
+
+const GETPHP=`<?php
+$server="localhost";
+$username="root";
+$password="";
+$database="bcatest";
+
+// Create connection
+$conn = new mysqli($server, $username, $password,$database);
+
+// Check connection
+if ($conn->connect_error) {
+   die("Connection failed: " . $conn->connect_error);
+}
+
+//retrieving data
+$sql = "SELECT * FROM student";
+$result = $conn->query($sql);
+
+//encoding data in json format
+$json = array();
+if($result->num_rows>0){
+    while ($row = $result->fetch_array()) {
+        $json["data"][]=array("sid"=>$row["sid"],"name"=>$row["name"],
+                        "address"=>$row["address"]);
+    }
+}
+echo json_encode($json);
+$conn->close();
+?>`;
+const SRV=[{sid:6,name:'Ram',address:'Btm'},{sid:7,name:'Hari',address:'Ktm'}];
+const srvJSON=()=>SRV.length?JSON.stringify({data:SRV.map(r=>({sid:String(r.sid),name:r.name,address:r.address}))}):'[]';
+const srvTable=(c)=>'<table class="dbt"><tr><th>sid</th><th>name</th><th>address</th></tr>'+(SRV.map((r,i)=>`<tr class="${i===c?'cur':''}"><td>${r.sid}</td><td>${esc(r.name)}</td><td>${esc(r.address)}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">no rows</td></tr>')+'</table>';
+const PB=[null,[['$server="localhost"','$username="root"','$password=""','$database="bcatest"'],'<b>Server details.</b> The database is MySQL, running on localhost, and it is called <b>bcatest</b>.'],
+ [['$conn = new mysqli(','if ($conn->connect_error)','die("Connection failed'],'<b>Connect</b> to MySQL. If the connection fails, stop with a message.'],
+ [['$sql = "SELECT * FROM student"','$result = $conn->query($sql)'],'<b>Read every row</b> of the table <b>student</b>.'],
+ [['$json = array()','while ($row = $result->fetch_array())','$json["data"][]=array("sid"=>$row["sid"]','"address"=>$row["address"]);'],'<b>Loop over the rows.</b> Each row becomes a small array with the keys sid, name, address, and is added to <code>$json["data"]</code>.'],
+ [['echo json_encode($json)'],'<b>json_encode()</b> turns the PHP array into JSON text and <b>echo</b> sends it out. This text is what the app will receive.']];
+S({o:230,k:'JSON · encoding',t:'Encoding: the server turns table rows into JSON',wide:true,steps:5,
+ l:`<p>The server is written in PHP. It selects data from a table, then <b>encodes</b> it as JSON.</p><div class="say" id="pbS"></div>
+ <div class="card ins" style="margin-top:8px"><h3>Table student (database bcatest)</h3><div id="pbT"></div><div class="row" style="margin-top:6px"><input id="pbN" placeholder="name" style="flex:1;min-width:70px"><input id="pbA" placeholder="address" style="flex:1;min-width:70px"><button class="btn" id="pbAdd">Add row</button></div></div>`,
+ r:`<div class="two" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)"><div>${code(GETPHP,'pbC')}</div><div class="stage">${win('Browser · http://localhost/myproject/getdata.php','<div class="jt" id="pbO" style="border:0;padding:0;background:none;min-height:120px"></div>')}<p class="sm mu">Testing in a browser: open the address and you see the JSON the script prints.</p></div></div>`,
+ init(el){const me=this;me.d=()=>{$('#pbT',el).innerHTML=srvTable(me.n===4?SRV.length-1:-1);$('#pbO',el).textContent=me.n>=5?JSON.stringify(JSON.parse(srvJSON()),null,1):me.n?'(script still running)':''};$('#pbAdd',el).onclick=()=>{const a=$('#pbN',el).value.trim(),b=$('#pbA',el).value.trim();if(!a||!b)return;SRV.push({sid:(SRV[SRV.length-1]||{sid:5}).sid+1,name:a,address:b});$('#pbN',el).value=$('#pbA',el).value='';me.d()};me.n=0;me.d()},
+ step(n,el){this.n=n;mark($('#pbC',el),n?PB[n][0]:null);$('#pbS',el).innerHTML=n?PB[n][1]:'<b>getdata.php</b> is on the right. Press Next.';this.d()}});
+
+const DECJ=String.raw`public class DecodingJSON extends Activity{
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        decodeJson();
+    }
+    public void decodeJson(){
+        try{
+            //copy paste json string
+            String json_data="{\n" +
+                    " \"data\": [\n" +
+                    "    {\n" +
+                    "      \"sid\": \"6\",\n" +
+                    "      \"name\": \"Ram\",\n" +
+                    "      \"address\": \"Btm\"\n" +
+                    "    },\n" +
+                    "    {\n" +
+                    "      \"sid\": \"7\",\n" +
+                    "      \"name\": \"Hari\",\n" +
+                    "      \"address\": \"Ktm\"\n" +
+                    "    }\n" +
+                    " ]\n" +
+                    "}";
+
+            //decoding JSON
+            JSONObject result=new JSONObject(json_data);
+            JSONArray data=result.getJSONArray("data");
+            for(int i=0;i<data.length();i++){
+                //fetching each row
+                JSONObject student=data.getJSONObject(i);
+                int sid=student.getInt("sid");
+                String name=student.getString("name");
+                String address=student.getString("address");
+
+                //displaying data
+                Log.d("Row "+i,sid+" "+name+" "+address);
+            }
+        }catch (Exception ex){
+            Log.d("exception",ex.toString());
+        }
+    }
+}`;
+const DJ=[{sid:6,name:'Ram',address:'Btm'},{sid:7,name:'Hari',address:'Ktm'}];
+S({o:240,k:'JSON · decoding',t:'Decoding: the app takes the JSON apart',wide:true,steps:8,
+ l:`<p><b>Decoding</b> is the reverse: from JSON text back to values the Java code can use.</p><div class="say" id="djS"></div>
+ <div class="jt" id="djT" style="margin-top:8px"></div>
+ <div class="card" style="margin-top:8px"><h3>Variables</h3><div class="vars" id="djV"></div></div>`,
+ r:`<div class="lowcode">${code(DECJ,'djC')}</div><div class="card"><h3>Logcat</h3><div class="logc" id="djL"></div></div>`,
+ step(n,el){const T=$('#djT',el),hot=(w,i)=>{const cls=(a,b)=>(w===a&&(b==null||b===i))?' class="hot"':'';T.innerHTML=`<span${cls('obj')}>{</span>\n <span class="jk">"data"</span>: <span${cls('arr')}>[</span>\n`+DJ.map((r,k)=>`   <span${cls('row',k)}>{ <span class="jk">"sid"</span>: <span class="jv">"${r.sid}"</span>, <span class="jk">"name"</span>: <span class="jv">"${r.name}"</span>, <span class="jk">"address"</span>: <span class="jv">"${r.address}"</span> }</span>`).join(',\n')+`\n <span${cls('arr')}>]</span>\n<span${cls('obj')}>}</span>`};
+  const V=o=>$('#djV',el).innerHTML=Object.keys(o).length?Object.entries(o).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join(''):'<span class="sm mu">none yet</span>',say=t=>$('#djS',el).innerHTML=t,pre=$('#djC',el),lg=k=>$('#djL',el).innerHTML=DJ.slice(0,k).map((r,i)=>`<div>D/Row ${i}: ${r.sid} ${r.name} ${r.address}</div>`).join('');
+  const row=(i,part)=>{hot('row',i);const r=DJ[i];if(part===0){mark(pre,['for(int i=0;i<data.length();i++)','JSONObject student=data.getJSONObject(i)']);V({i,'data.length()':2,student:'{…} at index '+i});say(`<b>i = ${i}.</b> <code>getJSONObject(${i})</code> takes object number ${i} out of the array.`);lg(i)}
+   else{mark(pre,['int sid=student.getInt("sid")','String name=student.getString("name")','String address=student.getString("address")','Log.d("Row "+i']);V({i,sid:r.sid,name:'"'+r.name+'"',address:'"'+r.address+'"'});say(`Read the three values by their keys. <b>getInt("sid")</b> turns the text "${r.sid}" into the number ${r.sid}. Then <b>Log.d</b> prints the row.`);lg(i+1)}};
+  if(!n){hot();mark(pre,null);V({});lg(0);say('The JSON below is the text the server produced. Press Next.')}
+  else if(n===1){hot();mark(pre,['String json_data="{\\n" +']);V({json_data:'(the whole text)'});lg(0);say('<b>The JSON as a Java String.</b> Every <code>"</code> inside it is written <code>\\"</code>, and every new line <code>\\n</code>.')}
+  else if(n===2){hot('obj');mark(pre,['JSONObject result=new JSONObject(json_data)']);V({result:'{ data: […] }'});lg(0);say('<b>JSONObject</b> parses the text. The outer <b>{ }</b> is now an object called result.')}
+  else if(n===3){hot('arr');mark(pre,['JSONArray data=result.getJSONArray("data")']);V({data:'[ 2 objects ]'});lg(0);say('<b>getJSONArray("data")</b> gets the value of the key "data". Square brackets <b>[ ]</b> mean an array.')}
+  else if(n<8)row(n<6?0:1,(n-4)%2);
+  else{hot();mark(pre,['}catch (Exception ex){','Log.d("exception",ex.toString())']);V({});lg(2);say('The loop is finished: i is 2, which is not less than data.length(). If the JSON had been invalid, the <b>catch</b> block would log the error and the app would not crash.')}}});
+/* ===== Remote server with Volley ===== */
+S({o:305,k:'Remote server · the basics',t:'Volley: the five questions',q5:true,steps:5,
+ l:Q5(['<b>Volley</b> is an HTTP library that makes networking for Android apps <b>easier and faster</b>.',
+  'A network request can take seconds. If the app waited for it on the main thread, the whole screen would freeze, and writing the threads, queues and retries by hand is long and error-prone.',
+  'Volley schedules requests automatically, runs several connections at once, caches responses, supports priorities and cancelling, retries, and delivers the answer back in order so you can update the screen.',
+  'Any app that loads something from the internet: a news list, a login check, a weather reading, the students stored on your college server.',
+  'Create a <b>RequestQueue</b>, build a request with a URL and two listeners (success and error), and <b>add</b> it to the queue. Volley does the waiting in the background and calls your listener later.']),
+ r:`<div class="row"><button class="btn pri" id="voGo">Send a request</button><label class="row sm"><input type="checkbox" id="voS" checked> server is running</label><label class="row sm"><input type="checkbox" id="voP" checked> INTERNET permission in the manifest</label></div>
+ <div class="two"><div class="stage"><div class="card"><div class="lane"><b>Main (UI) thread</b><div><i id="voA" style="background:var(--g)"></i></div></div><div class="lane"><b>Volley, in the background</b><div><i id="voB"></i></div></div><div class="lane"><b>Server</b><div><i id="voC" style="background:var(--y)"></i></div></div></div>
+ <div class="logc" id="voL" style="min-height:110px"></div></div>${phone('p74','Volley demo')}</div>`,
+ init(el){const me=this,sc=$('#p74 .ph-sc',el);let taps=0;sc.innerHTML=`<div class="frm"><div class="bts"><button data-a="tap">Tap me while it loads</button></div><div id="voT" style="font-size:15px">Taps: 0</div><div id="voR" style="font-size:14px;color:#444;margin-top:8px">No data yet.</div></div>`;
+  sc.onclick=e=>{if(e.target.dataset.a==='tap')$('#voT',el).textContent='Taps: '+(++taps)+'   (the screen is not frozen)'};
+  const bar=(id,a,b)=>{const x=$('#'+id,el);x.style.left=a+'%';x.style.width=(b-a)+'%'},L=$('#voL',el),log=(t,c)=>L.insertAdjacentHTML('beforeend',`<div class="${c||''}">${t}</div>`);
+  $('#voGo',el).onclick=()=>{L.innerHTML='';['voA','voB','voC'].forEach(i=>bar(i,0,0));$('#voR',el).textContent='Loading…';const up=$('#voS',el).checked,perm=$('#voP',el).checked;
+   runSteps(me,[()=>{bar('voA',0,8);log('queue.add(request): takes almost no time. The main thread is free again.')},
+    ()=>{if(!perm){log('No INTERNET permission: the app is not allowed to use the network.','e')}else{bar('voB',8,up?70:55);log('Volley sends the request on a background thread…','y')}},
+    ()=>{if(perm&&up){bar('voC',25,55);log('The server prepares the JSON.')}else if(perm)log('No answer from the server…','e')},
+    ()=>{if(perm&&up){bar('voA',70,78);log('onResponse(response) is called on the main thread.','g');$('#voR',el).textContent='{"data":[{"sid":"6","name":"Ram",…}]}'}else{bar('voA',55,63);log('onErrorResponse(error) is called.','e');$('#voR',el).textContent='Could not load data.'}}],900)}},
+ leave(){this._r=(this._r||0)+1}});
+
+const VOL=`public void volleyRequest(){
+    // Instantiate the RequestQueue.
+    RequestQueue queue = Volley.newRequestQueue(this);
+    //url for localhost
+    String url ="http://10.0.2.2/myproject/getdata.php";
+
+    // Request a string response from the provided URL.
+    StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+            new Response.Listener<String>() {
+                @Override
+                public void onResponse(String response) {
+                    //displaying response string in logcat
+                    Log.d("result",response);
+                }
+            }, new Response.ErrorListener() {
+        @Override
+        public void onErrorResponse(VolleyError error) {
+            //displaying error response message
+            Log.d("exception",error.toString());
+        }
+    });
+
+    // Add the request to the RequestQueue.
+    queue.add(stringRequest);
+}`;
+const VB=[null,[['implementation'],'<b>1 · Add the library.</b> Volley is not part of Android, so it goes in the dependencies of build.gradle.','build.gradle'],
+ [['uses-permission'],'<b>2 · Ask for permission.</b> Without <b>android.permission.INTERNET</b> in the manifest, your app cannot connect to the network.','AndroidManifest.xml'],
+ [['RequestQueue queue = Volley.newRequestQueue(this)'],'<b>3 · The queue.</b> A RequestQueue holds requests and sends them in the background.','volleyRequest()'],
+ [['String url ="http://10.0.2.2/myproject/getdata.php"'],'<b>4 · The address.</b> <b>10.0.2.2</b> is how the Android emulator reaches “localhost” of your own computer, where the PHP file runs.','volleyRequest()'],
+ [['StringRequest stringRequest = new StringRequest(Request.Method.GET, url'],'<b>5 · The request:</b> method GET, the URL, and two listeners. “String” means the answer arrives as text.','volleyRequest()'],
+ [['queue.add(stringRequest)'],'<b>6 · Add it to the queue.</b> Only now is it sent. The method returns immediately; the answer comes later.','volleyRequest()'],
+ [['public void onResponse(String response)','Log.d("result",response)'],'<b>7 · Success.</b> The server answered, so Volley calls <b>onResponse</b> with the text. Here it is printed in Logcat.','volleyRequest()'],
+ [['public void onErrorResponse(VolleyError error)','Log.d("exception",error.toString())'],'<b>Or failure.</b> If the server cannot be reached, Volley calls <b>onErrorResponse</b> instead. Exactly one of the two listeners runs.','volleyRequest()']];
+S({o:310,k:'Remote server · setup and a GET request',t:'A Volley request, line by line',wide:true,steps:8,
+ l:`<p>Two things to set up, then one method.</p><div class="say" id="vbS"></div><div class="card" style="margin-top:8px"><h3>Logcat</h3><div class="logc" id="vbL"></div></div>
+ ${tip('On Android 9 and later, plain <code>http://</code> addresses are blocked by default. For a local test server add <code>android:usesCleartextTraffic="true"</code> to the <code>&lt;application&gt;</code> tag in the manifest, or use https.')}`,
+ r:`<div id="vbF"></div>`,
+ init(el){this.tb=tabsBox(el,'vbF',{'volleyRequest()':VOL,'build.gradle':"dependencies {\n    ...\n    implementation 'com.android.volley:volley:1.1.1'\n}",'AndroidManifest.xml':'<uses-permission android:name="android.permission.INTERNET"/>'})},
+ step(n,el){if(!n){this.tb.show('volleyRequest()');$('#vbS',el).innerHTML='Press <b>Next</b>.';$('#vbL',el).innerHTML='';return}const b=VB[n];this.tb.show(b[2],b[0]);$('#vbS',el).innerHTML=b[1];
+  $('#vbL',el).innerHTML=n===7?'<div class="g">D/result: '+esc(srvJSON())+'</div>':n===8?'<div class="e">D/exception: com.android.volley.NoConnectionError: failed to connect to /10.0.2.2</div>':''}});
+
+const JSONEX=`public class JsonExample extends AppCompatActivity{
+    RecyclerView recyclerView;
+    RecyclerView.Adapter recyclerAdapter;
+    RecyclerView.LayoutManager layoutManager;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.json_example);
+        recyclerView=findViewById(R.id.recyclerview);
+        volleyRequest();
+    }
+
+    public void volleyRequest(){
+        // Instantiate the RequestQueue.
+        RequestQueue queue = Volley.newRequestQueue(this);
+        //url for localhost
+        String url ="http://10.0.2.2/myproject/getdata.php";
+
+        // Request a string response from the provided URL.
+        StringRequest stringRequest = new StringRequest
+          (Request.Method.GET, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        //passing data for decoding
+                        decodeJson(response);
+                    }
+                }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                //displaying error response message
+                Log.d("exception",error.toString());
+            }
+        });
+        // Add the request to the RequestQueue.
+        queue.add(stringRequest);
+    }
+
+    public void decodeJson(String response){
+        try{
+            ArrayList<DataModel> data=new ArrayList<>();
+            JSONObject result=new JSONObject(response);
+            JSONArray array=result.getJSONArray("data");
+            for(int i=0;i<array.length();i++){
+                //fetching each row
+                JSONObject student=array.getJSONObject(i);
+                int sid=student.getInt("sid");
+                String name=student.getString("name");
+                String address=student.getString("address");
+                DataModel dataModel=new DataModel(sid,name,address);
+                data.add(dataModel);
+            }
+            //plotting data in recyclerview
+            layoutManager=new LinearLayoutManager(this);
+            recyclerView.setLayoutManager(layoutManager);
+            recyclerAdapter=new RecyclerViewAdapter
+                                      (JsonExample.this,data);
+            recyclerView.setAdapter(recyclerAdapter);
+        }catch (Exception ex){
+            Log.d("exception",ex.toString());
+        }
+    }
+}`;
+const JSON_XML=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_margin="5dp"
+    android:layout_height="match_parent">
+
+    <android.support.v7.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/recyclerview" />
+
+</RelativeLayout>`;
+const net3=(id,a,b,c)=>`<div class="node3" id="${id}"><div><b>${a}</b></div><i>⇄</i><div><b>${b}</b></div><i>⇄</i><div><b>${c}</b></div></div>`;
+S({o:320,k:'Remote server · retrieving',t:'Server → JSON → RecyclerView: the whole journey',wide:true,
+ l:`<p>Everything from this unit in one app. Press <b>Run the app</b>, then change the server’s table and run it again.</p><div class="row"><button class="btn pri" id="jeGo">▶ Run the app</button><label class="row sm"><input type="checkbox" id="jeUp" checked> server is running</label></div>
+ <div class="say" id="jeS" style="margin-top:8px">The phone has no data of its own. It must ask the server.</div>
+ ${net3('jeN','Phone app','getdata.php','MySQL: student')}
+ <div class="card ins" style="margin-top:8px"><h3>Table student on the server</h3><div id="jeT"></div><div class="row" style="margin-top:6px"><input id="jeA" placeholder="name" style="flex:1;min-width:70px"><input id="jeB" placeholder="address" style="flex:1;min-width:70px"><button class="btn" id="jeAdd">Add row</button></div></div>`,
+ r:`<div class="two"><div id="jeF" class="lowcode"></div>${phone('p75','JsonExample')}</div>`,
+ init(el){const me=this,sc=$('#p75 .ph-sc',el),N=$$('#jeN>*',el),hot=i=>N.forEach((n,k)=>n.classList.toggle('hot',k===i)),say=t=>$('#jeS',el).innerHTML=t,T=()=>$('#jeT',el).innerHTML=srvTable();
+  const tb=tabsBox(el,'jeF',{'JsonExample.java':JSONEX,'getdata.php':GETPHP,'DataModel.java':DATAMODEL,'RecyclerViewAdapter.java':RVAD7,'list_items.xml':LIST_ITEMS7,'json_example.xml':JSON_XML});
+  sc.innerHTML='<div class="empty">App not started</div>';T();
+  $('#jeAdd',el).onclick=()=>{const a=$('#jeA',el).value.trim(),b=$('#jeB',el).value.trim();if(!a||!b)return;SRV.push({sid:(SRV[SRV.length-1]||{sid:5}).sid+1,name:a,address:b});$('#jeA',el).value=$('#jeB',el).value='';T();say('The server has a new row. The phone does not know yet: run the app again.')};
+  $('#jeGo',el).onclick=()=>{const up=$('#jeUp',el).checked;sc.innerHTML='<div class="empty">Loading…</div>';
+   runSteps(me,[()=>{hot(0);tb.show('JsonExample.java',['setContentView(R.layout.json_example)','recyclerView=findViewById(R.id.recyclerview)','volleyRequest();']);say('<b>onCreate:</b> show the layout with an empty RecyclerView, then call volleyRequest().')},
+    ()=>{hot(1);tb.show('JsonExample.java',['RequestQueue queue = Volley.newRequestQueue(this)','(Request.Method.GET, url,','queue.add(stringRequest)']);say('A <b>GET</b> request leaves the phone for getdata.php.')},
+    ...(up?[()=>{hot(2);tb.show('getdata.php',['$conn = new mysqli(']);say('The PHP script starts on the server and connects to MySQL.')},
+     ()=>{hot(4);tb.show('getdata.php',['$sql = "SELECT * FROM student"','$result = $conn->query($sql)']);say('It selects every row of the table student.')},
+     ()=>{hot(2);tb.show('getdata.php',['$json["data"][]=array(','echo json_encode($json)']);say('It encodes the rows as JSON: <code>'+esc(srvJSON().slice(0,70))+'…</code>')},
+     ()=>{hot(1);tb.show('JsonExample.java',['public void onResponse(String response)','decodeJson(response)']);say('The JSON text travels back. Volley calls <b>onResponse</b>, which passes it to decodeJson().')},
+     ()=>{hot(0);tb.show('JsonExample.java',['JSONObject result=new JSONObject(response)','JSONArray array=result.getJSONArray("data")','JSONObject student=array.getJSONObject(i)','DataModel dataModel=new DataModel(sid,name,address)','data.add(dataModel)']);say('<b>Decode:</b> each object in the array becomes one DataModel in the list.')},
+     ()=>{tb.show('JsonExample.java',['layoutManager=new LinearLayoutManager(this)','recyclerView.setLayoutManager(layoutManager)','recyclerAdapter=new RecyclerViewAdapter','recyclerView.setAdapter(recyclerAdapter)']);sc.innerHTML=SRV.map(r=>row7({id:r.sid,name:r.name,address:r.address},' new')).join('')||'<div class="empty">No rows on the server</div>';say(`<b>Show:</b> the RecyclerView displays ${SRV.length} row${SRV.length===1?'':'s'} that came from the server.`)}]
+    :[()=>{hot(-1);tb.show('JsonExample.java',['public void onErrorResponse(VolleyError error)','Log.d("exception",error.toString())']);sc.innerHTML='<div class="empty">Nothing to show</div>';say('<b>The server did not answer.</b> Volley calls onErrorResponse. This code only logs the error, so the user sees an empty screen.')}])],1150)}},
+ leave(){this._r=(this._r||0)+1}});
+
+const SENDJ=`public class SendData extends AppCompatActivity {
+    EditText edtId,edtName,edtAddress;
+    Button btnSubmit;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.send_data);
+        edtId=findViewById(R.id.edtId);
+        edtName=findViewById(R.id.edtName);
+        edtAddress=findViewById(R.id.edtAddress);
+        btnSubmit=findViewById(R.id.btnSubmit);
+
+        btnSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                volleyRequest();
+            }
+        });
+    }
+
+    public void volleyRequest(){
+        // Instantiate the RequestQueue.
+        RequestQueue queue = Volley.newRequestQueue(this);
+        //url for localhost
+        String url ="http://10.0.2.2/myproject/setdata.php";
+
+        // Request a string response from the provided URL.
+        StringRequest stringRequest = new StringRequest
+          (Request.Method.POST, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        //displaying response message
+                        Toast.makeText(getApplicationContext(),response,
+                               Toast.LENGTH_LONG).show();
+                    }
+                }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                //displaying error response message
+                Log.d("exception",error.toString());
+            }
+        }){
+            //sending data to server
+            @Override
+            protected HashMap<String,String> getParams(){
+                HashMap<String,String> params = new HashMap<>();
+                params.put("sid",edtId.getText().toString());
+                params.put("name",edtName.getText().toString());
+                params.put("address",edtAddress.getText().toString());
+                return params;
+            }
+        };;
+        // Add the request to the RequestQueue.
+        queue.add(stringRequest);
+    }
+}`;
+const SETPHP=`<?php
+//getting post data
+$sid=$_POST["sid"];
+$name=$_POST["name"];
+$address=$_POST["address"];
+
+//server credentials
+$server="localhost";
+$username="root";
+$password="";
+$database="bcatest";
+
+// Create connection
+$conn = new mysqli($server, $username, $password,$database);
+
+// Check connection
+if ($conn->connect_error) {
+   die("Connection failed: " . $conn->connect_error);
+}
+
+//inserting data
+$sql = "INSERT INTO student(sid,name,address)
+VALUES('".$sid."','".$name."','".$address."')";
+$result = $conn->query($sql);
+
+if($result)
+       echo"Data Inserted Successfully !";
+else
+       echo"Failed to Insert Data !";
+$conn->close();
+?>`;
+const SEND_XML=`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="5dp"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Id"
+        android:inputType="number"
+        android:id="@+id/edtId" />
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name"
+        android:layout_below="@+id/edtId"
+        android:id="@+id/edtName" />
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Address"
+        android:layout_below="@+id/edtName"
+        android:id="@+id/edtAddress" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtAddress"
+        android:id="@+id/btnSubmit"
+        android:layout_centerHorizontal="true"
+        android:text="Submit" />
+</RelativeLayout>`;
+S({o:330,k:'Remote server · sending',t:'Sending data to the server with POST',wide:true,
+ l:`<p>Fill in the form on the phone and press <b>Submit</b>. Watch the row arrive in the server’s table.</p><div class="say" id="sdS">GET asks for data. <b>POST</b> carries data to the server.</div>
+ ${net3('sdN','Phone app','setdata.php','MySQL: student')}
+ <div class="g2" style="margin-top:8px"><div class="card"><h3>params (HashMap)</h3><div class="vars" id="sdP"><span class="sm mu">empty</span></div></div><div class="card"><h3>Table student</h3><div id="sdT"></div></div></div>
+ ${tip('This PHP joins the values straight into the SQL text. Anyone could type SQL into the name box and damage the table (SQL injection). Real servers use prepared statements.')}`,
+ r:`<div class="two"><div id="sdF" class="lowcode"></div>${phone('p76','SendData')}</div>`,
+ init(el){const me=this,ph=$('#p76',el),sc=$('.ph-sc',ph),N=$$('#sdN>*',el),hot=i=>N.forEach((n,k)=>n.classList.toggle('hot',k===i)),say=t=>$('#sdS',el).innerHTML=t,T=c=>$('#sdT',el).innerHTML=srvTable(c);
+  const tb=tabsBox(el,'sdF',{'SendData.java':SENDJ,'setdata.php':SETPHP,'send_data.xml':SEND_XML});T();
+  sc.innerHTML=`<div class="frm"><input data-f="id" placeholder="Enter Id" inputmode="numeric"><input data-f="name" placeholder="Enter Name"><input data-f="address" placeholder="Enter Address"><div class="bts" style="justify-content:center"><button data-a="go">Submit</button></div></div>`;
+  sc.onclick=e=>{if(e.target.dataset.a!=='go')return;const v=f=>$('[data-f='+f+']',sc).value.trim(),sid=v('id'),name=v('name'),address=v('address'),bad=!sid||SRV.some(r=>String(r.sid)===sid);
+   runSteps(me,[()=>{hot(0);tb.show('SendData.java',['volleyRequest();']);say('The click listener calls <b>volleyRequest()</b>.')},
+    ()=>{tb.show('SendData.java',['(Request.Method.POST, url,','String url ="http://10.0.2.2/myproject/setdata.php"']);say('The request uses <b>Request.Method.POST</b> and the address of setdata.php.')},
+    ()=>{tb.show('SendData.java',['protected HashMap<String,String> getParams()','params.put("sid"','params.put("name"','params.put("address"','return params']);$('#sdP',el).innerHTML=[['sid',sid],['name',name],['address',address]].map(p=>`<div><span>"${p[0]}"</span><b>"${esc(p[1])}"</b></div>`).join('');say('<b>getParams()</b> is where the data goes in. Volley calls it and sends this HashMap as the body of the POST.')},
+    ()=>{hot(1);tb.show('SendData.java',['queue.add(stringRequest)']);say('The request travels to the server with the three values.')},
+    ()=>{hot(2);tb.show('setdata.php',['$sid=$_POST["sid"]','$name=$_POST["name"]','$address=$_POST["address"]']);say('<b>$_POST</b> gives PHP the values by the same key names: sid, name, address.')},
+    ()=>{hot(4);tb.show('setdata.php',['$sql = "INSERT INTO student(sid,name,address)','VALUES(','$result = $conn->query($sql)']);if(!bad){SRV.push({sid:+sid||sid,name,address});T(SRV.length-1)}say(bad?'The INSERT <b>fails</b>: '+(sid?'sid '+esc(sid)+' is already in the table (taking sid as its primary key).':'sid is empty.'):'PHP builds an <b>INSERT</b> statement and runs it. The row is in the table.')},
+    ()=>{hot(2);tb.show('setdata.php',bad?['else','echo"Failed to Insert Data !"']:['if($result)','echo"Data Inserted Successfully !"']);say('The script <b>echo</b>es a message. That text is the response.')},
+    ()=>{hot(0);T();tb.show('SendData.java',['public void onResponse(String response)','Toast.makeText(getApplicationContext(),response']);toast(ph,bad?'Failed to Insert Data !':'Data Inserted Successfully !');say('Back on the phone, <b>onResponse</b> shows the server’s message in a Toast.')}],1150)}},
+ leave(){this._r=(this._r||0)+1}});
+
+/* ===== Google Maps ===== */
+const KEYBOX=(b,hot)=>`<div style="text-align:center;padding:18px 0">${b.map((x,i)=>`<span class="mb${i===hot?' hot':''}">${x}</span>`).join('')}</div>`;
+wizard({o:405,k:'Google Maps · API key',t:'Getting a Google Maps API key',
+ intro:'Google Maps comes through <b>Google Play Services</b>. Before the map will show, you must register your app in the Google developer console, enable the API, and get an <b>API key</b>.',
+ steps:[['Open the Google developer console and sign in','Sign in with your Gmail account.',KEYBOX(['console.developers.google.com/project','Sign in'],1),old('The address in older guides: console.developers.google.com','Today it is the <b>Google Cloud console</b>, console.cloud.google.com.')],
+  ['Create a new project','Click <b>Create Project</b> and give your project a name.',KEYBOX(['My First Project ▾','Create Project'],1)],
+  ['Open APIs & Services → Dashboard','From the menu, click <b>APIs & Services</b> and open the Dashboard.',KEYBOX(['☰ Menu','APIs & Services','Dashboard'],1)],
+  ['Click “Enable APIs and Services”','This opens the library of all Google APIs.',KEYBOX(['+ ENABLE APIS AND SERVICES'],0)],
+  ['Search for the Maps API for Android and enable it','Search, open the result, and press <b>Enable</b>.',`<span class="fld">🔍 Google Map Android API</span>`+KEYBOX(['ENABLE'],0),old('Named “Google Maps Android API” in older guides','It is now listed as <b>Maps SDK for Android</b>.')],
+  ['Refresh the page and go to Credentials','Credentials is where keys are made.',KEYBOX(['Dashboard','Library','Credentials'],2)],
+  ['Create credentials → API key','Click <b>Create credentials</b> and choose <b>API key</b>.',KEYBOX(['+ CREATE CREDENTIALS','API key'],1)],
+  ['Copy the key and keep it safe','Your key is generated. Copy it: you need it in the Android project.',`<div style="text-align:center;padding:12px 0"><div class="sm mu">API key created</div><span class="fld" style="display:inline-block">AIza……………………………………</span> <span class="mb hot">Copy</span></div>`,tip('Treat the key like a password. Do not post it online or put it in public code. In the console you can restrict it to your own app.')+old('“This key is free” with no other setup','The key is still free to create, but Google now asks you to set up a <b>billing account</b> on the project before Maps will work.')]]});
+
+const MAPF={'MapsActivity.java':`public class MapsActivity extends AppCompatActivity implements
+                                       OnMapReadyCallback {
+    GoogleMap mMap;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.map_activity);
+
+        // Obtain the SupportMapFragment and get notified when the map is
+        // ready to be used.
+        SupportMapFragment mapFragment = (SupportMapFragment)
+               getSupportFragmentManager().findFragmentById(R.id.map);
+        mapFragment.getMapAsync(this);
+    }
+
+    @Override
+    public void onMapReady(GoogleMap googleMap) {
+        mMap = googleMap;
+        // Adding latitude and longitude
+        LatLng location = new LatLng(26.644096, 87.989391);
+        //Adding red marker to point location
+        mMap.addMarker(new MarkerOptions().position(location).
+                              title("Marker in Birtamode"));
+        //Moving camera to desired location
+        mMap.moveCamera(CameraUpdateFactory.newLatLng(location));
+        //Adding zoom effect
+        mMap.animateCamera(CameraUpdateFactory.zoomTo(12.0f) );
+    }
+}`,'map_activity.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".MapsActivity" />
+
+</RelativeLayout>`,'AndroidManifest.xml':`<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+
+<application ... >
+    <meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="YOUR_API_KEY" />
+    ...
+</application>`,'build.gradle':`dependencies {
+    . . .
+    . . .
+    implementation 'com.google.android.gms:play-services-maps:15.0.1'
+}`};
+const PLACES=[['Birtamode',26.644,87.989],['Bhadrapur',26.544,88.094],['Damak',26.67,87.70],['Ilam',26.91,87.93],['Kakarbhitta',26.65,88.16],['Biratnagar',26.455,87.27],['Dharan',26.81,87.28],['Kathmandu',27.717,85.324],['Pokhara',28.21,83.99],['Delhi',28.61,77.21],['Kolkata',22.57,88.36],['Dhaka',23.81,90.41],['Lhasa',29.65,91.1]];
+const MB7=[null,['AndroidManifest.xml',['uses-permission'],'<b>Step 1 · Permission.</b> Add ACCESS_FINE_LOCATION to the manifest.'],
+ ['AndroidManifest.xml',['<meta-data','com.google.android.geo.API_KEY','android:value'],'<b>Step 2 · API key.</b> Put your generated key inside the application tag. Without a valid key the map stays blank.'],
+ ['build.gradle',['play-services-maps'],'<b>Step 3 · Dependency.</b> The maps library from Google Play Services.'],
+ ['map_activity.xml',['<fragment','SupportMapFragment'],'<b>Step 4 · Layout.</b> The map is a <b>fragment</b>: SupportMapFragment, with the id <b>map</b>.'],
+ ['MapsActivity.java',['implements','OnMapReadyCallback {','SupportMapFragment mapFragment','getSupportFragmentManager().findFragmentById(R.id.map)','mapFragment.getMapAsync(this)'],'<b>Step 5 · Activity.</b> Find the fragment and call <b>getMapAsync(this)</b>. Loading a map takes time, so you ask to be called back when it is ready.'],
+ ['MapsActivity.java',['public void onMapReady(GoogleMap googleMap)','mMap = googleMap'],'<b>onMapReady()</b> is the callback. The map has loaded and shows the whole world.'],
+ ['MapsActivity.java',['LatLng location = new LatLng(26.644096, 87.989391)'],'<b>LatLng</b> holds a latitude and a longitude: 26.644096° north, 87.989391° east. That is Birtamode.'],
+ ['MapsActivity.java',['mMap.addMarker(new MarkerOptions().position(location)','title("Marker in Birtamode")'],'<b>addMarker()</b> puts a red marker at that position. Tap the marker to see its title.'],
+ ['MapsActivity.java',['mMap.moveCamera(CameraUpdateFactory.newLatLng(location))'],'<b>moveCamera()</b> moves the view so the location is in the centre. The zoom has not changed yet.'],
+ ['MapsActivity.java',['mMap.animateCamera(CameraUpdateFactory.zoomTo(12.0f)'],'<b>animateCamera(zoomTo(12))</b> zooms in smoothly. Zoom 1 shows the world; around 12 shows a town.']];
+S({o:410,k:'Google Maps · the app',t:'Five steps to a map with a marker',wide:true,steps:10,
+ l:`<p>Press <b>Next</b>. Steps 1 to 4 are setup; from step 5 the map on the phone reacts to each line.</p><div class="say" id="gmS"></div>
+ <div class="card ctl" style="margin-top:8px"><label>zoom <input type="range" id="gmZ" min="1" max="15" step="0.5" value="1"><b id="gmZv">1</b></label><label class="sm"><input type="checkbox" id="gmK" checked> the API key is valid</label>
+ <div class="cnt"><div><b id="gmLat">0.000</b><span>latitude of the centre</span></div><div><b id="gmLng">0.000</b><span>longitude of the centre</span></div></div></div>
+ <p class="sm mu" style="margin-top:6px">The map here is a simple drawing with a few towns, not real Google map tiles.</p>`,
+ r:`<div class="two"><div id="gmF" class="lowcode"></div>${phone('p77','MapsActivity')}</div>`,
+ init(el){const me=this,sc=$('#p77 .ph-sc',el);me.tb=tabsBox(el,'gmF',MAPF);me.c={lat:0,lng:0,z:1,mk:0,ready:0,title:0};sc.style.overflow='hidden';
+  me.draw=()=>{const c=me.c,W=238,Hh=416,k=1.6*Math.pow(2,c.z-1)/4,X=g=>W/2+(g-c.lng)*k,Y=a=>Hh/2-(a-c.lat)*k;$('#gmZv',el).textContent=c.z;$('#gmLat',el).textContent=c.lat.toFixed(3);$('#gmLng',el).textContent=c.lng.toFixed(3);
+   if(!c.ready){sc.innerHTML='<div class="empty">No map yet</div>';return}if(!$('#gmK',el).checked){sc.innerHTML='<div style="height:100%;background:#e5e3df;display:grid;place-items:end start;padding:8px;color:#777;font-size:12px">Google<br>(blank map: the API key was rejected)</div>';return}
+   let o=`<svg class="map" viewBox="0 0 ${W} ${Hh}">`;const st=c.z<4?30:c.z<7?5:c.z<10?1:.1;for(let g=Math.floor((c.lng-W/k)/st)*st;g<c.lng+W/k;g+=st)o+=`<line x1="${X(g)}" y1="0" x2="${X(g)}" y2="${Hh}" stroke="#c4d2bd"/>`;for(let a=Math.floor((c.lat-Hh/k)/st)*st;a<c.lat+Hh/k;a+=st)o+=`<line x1="0" y1="${Y(a)}" x2="${W}" y2="${Y(a)}" stroke="#c4d2bd"/>`;
+   if(c.z<5)o+=`<rect x="${X(80)}" y="${Y(30.4)}" width="${8.2*k}" height="${4*k}" fill="#f3c96b" opacity=".8"/><text x="${X(84)}" y="${Y(31)}" font-size="10" text-anchor="middle" fill="#555">Nepal</text>`;
+   PLACES.forEach(p=>{const x=X(p[2]),y=Y(p[1]);if(x<-20||x>W+20||y<-20||y>Hh+20||c.z<5)return;o+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#555"/><text x="${x+6}" y="${y+4}" font-size="11" fill="#333">${p[0]}</text>`});
+   if(c.mk){const x=X(87.989391),y=Y(26.644096);o+=`<g id="gmM" style="cursor:pointer"><path d="M${x} ${y}c-9-12-9-22 0-22s9 10 0 22z" fill="#ea4335" stroke="#b31412"/><circle cx="${x}" cy="${y-13}" r="3.2" fill="#7a0c0a"/></g>`+(c.title?`<rect x="${x-62}" y="${y-50}" width="124" height="22" rx="4" fill="#fff" stroke="#999"/><text x="${x}" y="${y-35}" font-size="11" text-anchor="middle" fill="#111">Marker in Birtamode</text>`:'')}
+   sc.innerHTML=o+'</svg>';const m=$('#gmM',sc);if(m)m.onclick=()=>{c.title=!c.title;me.draw()}};
+  $('#gmZ',el).oninput=e=>{me._r=(me._r||0)+1;me.c.z=+e.target.value;me.draw()};$('#gmK',el).onchange=me.draw;me.draw()},
+ async step(n,el,fwd){const me=this,c=me.c,my=me._r=(me._r||0)+1;if(!n){me.tb.show('MapsActivity.java');$('#gmS',el).innerHTML='Four files are involved. Press Next.';Object.assign(c,{lat:0,lng:0,z:1,mk:0,ready:0,title:0});$('#gmZ',el).value=1;me.draw();return}
+  const b=MB7[n];me.tb.show(b[0],b[1]);$('#gmS',el).innerHTML=b[2];const at=n>=9;Object.assign(c,{ready:n>=6?1:0,mk:n>=8?1:0,lat:at?26.644096:0,lng:at?87.989391:0,title:0});
+  if(n===10&&fwd){for(let z=1;z<=12;z+=.5){if(my!==me._r)return;c.z=z;$('#gmZ',el).value=z;me.draw();await sleep(90)}}else{c.z=n>=10?12:1;$('#gmZ',el).value=c.z;me.draw()}},
+ leave(){this._r=(this._r||0)+1}});
+
+/* ===== Publishing ===== */
+S({o:505,k:'Publishing · the basics',t:'Why an app must be signed',q5:true,steps:5,
+ l:Q5(['A <b>signed APK</b> is your app packed in one file and stamped with your own secret key. The key lives in a <b>keystore file</b> protected by a password.',
+  'Anyone could copy a popular app, add harmful code, and offer it as an “update”. The phone needs a way to know that an update really comes from the same developer.',
+  'The Play Store and the phone accept an update <b>only if it is signed with the same key</b> as the version already installed. So remember the keystore file, the username and the password: if they are lost, you cannot update your app.',
+  'A signature on a cheque, or the seal on a medicine bottle: it shows who it came from and that nobody changed it on the way.',
+  'Two tasks: (1) generate a signed APK in Android Studio, (2) upload it in the Google Play console.']),
+ r:`<div class="card"><h3>Try an update</h3><div class="row"><button class="btn pri" id="sgA">Install version 1, signed with key A</button><button class="btn" id="sgB">Update to version 2, signed with key A</button><button class="btn" id="sgC" style="border-color:var(--r);color:var(--r)">Update to version 2, signed with a different key</button><button class="btn" id="sgR">Reset</button></div></div>
+ <div class="g2"><div class="card" style="text-align:center"><div class="sm mu">On the phone</div><div id="sgP" style="font:700 22px var(--fm);margin:8px 0">nothing installed</div><div class="sm" id="sgK"></div></div><div class="logc" id="sgL" style="min-height:120px"></div></div>
+ ${tip('Do not use <code>com.example…</code> as the package name: the Play Store does not accept it. Rename the package first.')}`,
+ init(el){let v=0;const L=$('#sgL',el),log=(t,c)=>{L.insertAdjacentHTML('beforeend',`<div class="${c||''}">${t}</div>`);L.scrollTop=L.scrollHeight},d=()=>{$('#sgP',el).textContent=v?'MyApp version '+v:'nothing installed';$('#sgK',el).textContent=v?'signed with key A':''};
+  $('#sgA',el).onclick=()=>{v=1;log('Version 1 installed. The phone remembers: this app is signed with key A.','g');d()};$('#sgB',el).onclick=()=>{if(!v)return log('Install version 1 first.','e');v=2;log('Signature matches key A → update accepted.','g');d()};
+  $('#sgC',el).onclick=()=>{if(!v)return log('Install version 1 first.','e');log('Signature does NOT match key A → update refused. The installed app is untouched.','e')};$('#sgR',el).onclick=()=>{v=0;L.innerHTML='';d()};d()}});
+
+const DLG=(rows,btn)=>`<div style="max-width:420px;margin:auto">${rows.map(r=>`<div class="row" style="margin:4px 0"><span class="sm mu" style="width:130px">${r[0]}</span><span class="fld" style="flex:1;margin:0">${r[1]}</span></div>`).join('')}<div style="text-align:right;margin-top:8px">${btn.map((b,i)=>`<span class="mb${i===btn.length-1?' hot':''}">${b}</span>`).join('')}</div></div>`;
+wizard({o:510,k:'Publishing · step 1 of 2',t:'Generating a signed APK in Android Studio',
+ intro:'This creates the release file and, the first time, your keystore.',
+ steps:[['Build → Generate Signed APK','In the Android Studio menu choose <b>Build</b>, then <b>Generate Signed APK</b>.',KEYBOX(['File','Edit','Build ▾','Generate Signed APK…'],3),old('Menu item “Generate Signed APK”','It is now <b>Generate Signed Bundle / APK</b>. New apps on Google Play must be uploaded as an <b>Android App Bundle (.aab)</b>; the steps are otherwise the same.')],
+  ['Create a new keystore file','Click <b>Create new…</b>. The keystore is needed to upload a new app and to update an existing one. If you already have one, click <b>Choose existing…</b>.',DLG([['Key store path','(empty)']],['Choose existing…','Create new…'])],
+  ['Fill in the keystore information and click OK','Choose where to save the file, set passwords, give the key an alias and your name.',DLG([['Key store path','C:\\keys\\mykey.jks'],['Password','••••••••'],['Alias','mykey'],['Validity (years)','25'],['First and Last Name','Your name']],['Cancel','OK']),tip('Remember the keystore file, the username (alias) and the password. If they are lost you will be unable to update your application.')],
+  ['Select the signature version and click Finish','Choose <b>V1 (Jar Signature)</b> and click <b>Finish</b>. This creates the signed APK for release.',DLG([['Build Type','release'],['Signature Versions','☑ V1 (Jar Signature)   ☐ V2 (Full APK Signature)']],['Previous','Finish']),old('Choosing V1 or V2 by hand','Newer Android Studio versions no longer show these boxes; they pick the right signature scheme for you.')],
+  ['Find the signed file','Click <b>Event Log</b> and <b>locate</b> the folder. The signed APK is inside the <b>release</b> folder.',`<div class="fld">Generate Signed APK: APK(s) generated successfully. <u>locate</u></div><div class="sm mu" style="margin-top:6px">app / release / app-release.apk</div>`]]});
+
+S({o:520,k:'Publishing · step 2 of 2',t:'Uploading to the Play Store: fill in the checklist',wide:true,
+ l:`<p>Work through the seven steps. The <b>Rollout</b> button only works when everything is done.</p>
+ <ol class="sm" id="upS" style="margin:0;padding-left:20px;display:grid;gap:4px"><li>Open the Play console and create a developer account: a one-time <b>$25</b> fee. You can upload many apps with one account.</li><li>Click <b>Create Application</b>.</li><li>Give the app a <b>title</b> and default language, then fill in the <b>Store listing</b>.</li><li>Go to <b>App Releases</b>, click <b>Create Release</b> and upload the signed file. Write what is new: it appears under “What’s New”.</li><li>Open <b>Content Rating</b> and answer the questions.</li><li>Open <b>Pricing & distribution</b>: free or paid, which countries, whether it contains ads.</li><li>Return to App Releases and click <b>Rollout</b> to publish.</li></ol>
+ ${old('Address play.google.com/apps/publish, and “tick Not submitting a privacy policy”','The console is now at <b>play.google.com/console</b>. A privacy policy is expected, and a new personal account must run a test with real testers before the app can go public.')}`,
+ r:`<div class="g2"><div class="card"><h3>Developer account</h3><label class="chk7"><input type="checkbox" data-k="acc"> Account created, $25 paid</label><label class="chk7"><input type="checkbox" data-k="app"> Application created with a title</label>
+ <h3 style="margin-top:8px">Store listing</h3>${[['sd','A short description'],['fd','A full description'],['ss','Screenshots (at least 2)'],['ic','A hi-resolution icon'],['fg','A feature graphic'],['cat','The application’s type and category'],['em','Your email'],['pp','Your privacy policy']].map(x=>`<label class="chk7"><input type="checkbox" data-k="${x[0]}"> ${x[1]}</label>`).join('')}</div>
+ <div class="card"><h3>Release</h3><label class="chk7"><input type="checkbox" data-k="apk"> Signed file uploaded</label><label class="chk7"><input type="checkbox" data-k="wn"> “What’s new” written</label>
+ <h3 style="margin-top:8px">Content rating</h3><label class="chk7"><input type="checkbox" data-k="cr"> Questionnaire answered</label>
+ <h3 style="margin-top:8px">Pricing & distribution</h3><label class="chk7"><input type="checkbox" data-k="pr"> Free or paid chosen</label><label class="chk7"><input type="checkbox" data-k="co"> Countries chosen</label><label class="chk7"><input type="checkbox" data-k="ad"> Contains ads: answered</label>
+ <div style="margin-top:12px"><div class="bar" id="upB" style="width:0"></div><div class="sm mu" id="upT" style="margin:4px 0 8px"></div><button class="btn pri" id="upGo">Rollout</button></div><div class="say sm" id="upSay" style="margin-top:8px"></div></div></div>`,
+ init(el){const C=$$('[data-k]',el),d=()=>{const n=C.filter(c=>c.checked).length;$('#upB',el).style.width=(n/C.length*100)+'%';$('#upT',el).textContent=n+' of '+C.length+' done';return n===C.length};C.forEach(c=>c.onchange=d);
+  $('#upGo',el).onclick=()=>{const miss=C.filter(c=>!c.checked);$('#upSay',el).innerHTML=miss.length?'<b style="color:var(--r)">Cannot publish yet.</b> Still missing: '+miss.slice(0,3).map(c=>c.parentNode.textContent.trim()).join('; ')+(miss.length>3?' and '+(miss.length-3)+' more.':'.'):'<b style="color:var(--g)">Rollout started.</b> Your app is sent for review and then appears in the Play Store.'};d()}});
+
+/* ===== Finish ===== */
+const Q7=[['Where does SQLite keep an Android app’s data?',['On a remote server','In a file on the device','Only in memory'],1],['Which method of SQLiteOpenHelper is called only once, when the database is first created?',['onUpgrade()','onCreate()','close()'],1],['What does a ContentValues object hold?',['Column name → value pairs for a row','The SQL text of a SELECT','The app’s layout'],0],['rawQuery() returns a…',['String','Cursor','Toast'],1],['After the select loop in the first example, why does the TextView show only one row?',['The table has one row','Each loop pass overwrites the same variables','SQLite returns one row at a time only'],1],['Which of these is valid JSON?',['{name : Ram}','{"name" : "Ram"}','<name>Ram</name>'],1],['In PHP, which function turns an array into JSON text?',['json_encode()','json_decode()','echo()'],0],['Which Volley listener runs when the server answers?',['onErrorResponse','onResponse','getParams'],1],['Which permission must be in the manifest for Volley to work?',['android.permission.INTERNET','android.permission.CAMERA','No permission is needed'],0],['Why must you keep your keystore file and password safe?',['Without them the app runs slower','Without them you cannot update your app','They hold the app’s database'],1]];
+S({o:600,k:'Finish · quiz',t:'Ten questions on the whole unit',
+ l:`<ul class="pt sm"><li><b>SQLite:</b> a database file on the phone; SQLiteOpenHelper creates it, SQLiteDatabase works on it.</li><li><b>CRUD:</b> insert, rawQuery with a Cursor, update, delete.</li><li><b>API and JSON:</b> programs talk through an API and exchange data as JSON.</li><li><b>Volley:</b> a request queue, a request, and two listeners.</li><li><b>Maps:</b> an API key, a map fragment, onMapReady.</li><li><b>Publishing:</b> sign the app, then upload it in the Play console.</li></ul>`,
+ r:`<div class="card qz" id="q7"></div>`,
+ init(el){let k=0,sc=0;const box=$('#q7',el);const show=()=>{if(k>=Q7.length){box.innerHTML=`<h3>Score: ${sc} / ${Q7.length}</h3><p class="mu">${sc>=8?'Well done.':sc>=5?'Good. Revisit the parts you missed.':'Go through the unit once more, then try again.'}</p><button class="btn pri" style="width:auto;display:inline-block">Try again</button>`;$('button',box).onclick=()=>{k=0;sc=0;show()};return}
+   const q=Q7[k];box.innerHTML=`<div class="sm mu">Question ${k+1} of ${Q7.length} · score ${sc}</div><h3 style="margin:4px 0 8px">${esc(q[0])}</h3>`+q[1].map(o=>`<button>${esc(o)}</button>`).join('');let done=0;
+   $$('button',box).forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;if(i===q[2])sc++;b.classList.add(i===q[2]?'ok':'no');$$('button',box)[q[2]].classList.add('ok');setTimeout(()=>{k++;show()},1200)})};show()}});
+const EX7=[['What do you mean by SQLite? Explain its features.','SQLite'],['Explain advantages and disadvantages of using SQLite.','SQLite'],['Differentiate SQLite and SQL with example.','SQLite'],['How can you establish connection using SQLite in android? Explain with the help of suitable example.','SQLite'],['Explain the process of creating Database and Tables using SQLite in android.','SQLite'],['Develop an android application to demonstrate basic crud operation using SQLite.','CRUD app'],['Develop a to-do list application using SQLite.','CRUD app'],['Develop a phone directory application using SQLite.','CRUD app'],['Develop an android application which track your daily income and expenses. Also your app should display daily savings.','CRUD app'],['What do you mean by API? Explain its types.','API & JSON'],['Define JSON. Explain JSON as a tool for creating API with example.','API & JSON'],['Explain the advantages of JSON over XML.','API & JSON'],['How do your communication your application with remote server? Explain with the help of suitable example.','Remote server'],['Develop an android application that demonstrates retrieval of contents from remote server.','Remote server'],['Develop an android application that demonstrates sending of contents to remote server.','Remote server'],['Develop a phone directory application (Phone records must be stored in remote server).','Remote server'],['Explain the procedure for generating API key for displaying google map in your application.','Google Maps'],['Develop an android application that displays google map.','Google Maps'],['Explain the procedure for generating signed APK.','Publishing'],['Explain the procedure for publishing signed APK in play store.','Publishing']];
+S({o:610,k:'Finish · exercise',t:'Exercise questions',full:true,
+ l:`<p class="lead">Twenty practice questions. The button beside each one opens the part that helps you answer it.</p><div class="card"><ol class="ex" id="ex7" style="margin:0;padding-left:24px"></ol></div>`,
+ init(el){$('#ex7',el).innerHTML=EX7.map(q=>`<li>${esc(q[0])} <button class="pill sm" data-n="${q[1]}">see: ${q[1]}</button></li>`).join('');$$('#ex7 button',el).forEach(b=>b.onclick=()=>goSec(b.dataset.n))}});
+/* ===== Unit 7 · exam questions ===== */
+const X7A={'MainActivity.java':`public class MainActivity extends AppCompatActivity {
+    EditText edtName,edtAge;
+    Button btnSend;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+        edtName=findViewById(R.id.edtName);
+        edtAge=findViewById(R.id.edtAge);
+        btnSend=findViewById(R.id.btnSend);
+
+        btnSend.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String name=edtName.getText().toString();
+                int age=Integer.parseInt(edtAge.getText().toString());
+
+                //passing data to second activity
+                Intent intent=new Intent(MainActivity.this,
+                                         SecondActivity.class);
+                intent.putExtra("name",name);
+                intent.putExtra("age",age);
+                startActivity(intent);
+            }
+        });
+    }
+}`,'SecondActivity.java':String.raw`public class SecondActivity extends AppCompatActivity {
+    TextView txtResult;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_second);
+        txtResult=findViewById(R.id.txtResult);
+
+        //receiving data from first activity
+        Intent intent=getIntent();
+        String name=intent.getStringExtra("name");
+        int age=intent.getIntExtra("age",0);
+
+        txtResult.setText("Name: "+name+"\nAge: "+age);
+    }
+}`,'activity_main.xml':`<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="5dp">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Name"
+        android:id="@+id/edtName" />
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Age"
+        android:inputType="number"
+        android:id="@+id/edtAge" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnSend"
+        android:text="Send" />
+</LinearLayout>`,'activity_second.xml':`<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="5dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:id="@+id/txtResult" />
+</LinearLayout>`,'AndroidManifest.xml':`<application ... >
+    <activity android:name=".MainActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <activity android:name=".SecondActivity" />
+</application>`};
+const X7AS=[null,['MainActivity.java',null],['MainActivity.java',null],['activity_main.xml',['android:id="@+id/edtName"','android:id="@+id/edtAge"','android:id="@+id/btnSend"']],['MainActivity.java',['String name=edtName.getText().toString()','int age=Integer.parseInt(edtAge.getText().toString())','Intent intent=new Intent(MainActivity.this,','SecondActivity.class);','intent.putExtra("name",name)','intent.putExtra("age",age)','startActivity(intent)']],['SecondActivity.java',['Intent intent=getIntent()','String name=intent.getStringExtra("name")','int age=intent.getIntExtra("age",0)','txtResult.setText("Name: "+name']],['AndroidManifest.xml',['<activity android:name=".SecondActivity" />']],['MainActivity.java',null]];
+exam({o:550,q5:true,t:'Types of API, and passing data between activities',paper:TU25,marks:'Question 10 · 4 + 6 marks',q:'Explain different types of API. Develop an android application to pass name and age of customer from one activity to another.',
+ steps:['<b>Part 1 (4 marks).</b> Write one line on what an API is, then the three basic forms with an example each. Open the answer on the right.','<b>Part 2 (6 marks): plan.</b> Two activities. The first has two text boxes and a button. The second shows what it receives. An <b>Intent</b> carries the data.','<b>First layout:</b> name box, age box, Send button.','<b>MainActivity:</b> read the boxes, create an Intent to SecondActivity, attach the values with <b>putExtra(key, value)</b>, call startActivity().','<b>SecondActivity:</b> getIntent(), then read each value with the <b>same key</b>: getStringExtra for text, getIntExtra for a number.','<b>Manifest:</b> every activity must be listed, or the app crashes when it tries to open it.','<b>Try it</b> on the phone: type a name and an age, press Send.'],
+ tip:'The second part uses Intents, from the unit on activities. The keys in putExtra and getStringExtra / getIntExtra must match exactly, including capital letters.',
+ r:`${xd('Model answer for part 1: types of API','4 marks','<p>An <b>API</b> (Application Programming Interface) is a collection of communication protocols and subroutines that lets two programs communicate with each other. There are three basic forms:</p><p><b>1. Web APIs</b>, also called web services. Used widely over the web and accessed with the HTTP protocol, by many clients on phones, tablets or PCs.</p><p><b>2. Local APIs.</b> They give the programmer local middleware services. Examples: TAPI (Telephony Application Programming Interface) and .NET.</p><p><b>3. Program APIs.</b> They make a remote program appear to be local by using RPCs (Remote Procedure Calls). Example: SOAP.</p><p>Other types: <b>SOAP</b> (messages in XML format), <b>REST</b> (uses HTTP GET, POST, PUT, DELETE), <b>JSON-RPC</b> (uses JSON) and <b>XML-RPC</b> (uses XML over HTTP).</p>')}
+ <div class="two"><div id="e7aF" class="lowcode"></div>${phone('pe7a','MainActivity')}</div>`,
+ init(el){const me=this,ph=$('#pe7a',el),sc=$('.ph-sc',ph);me.tb=tabsBox(el,'e7aF',X7A);
+  me.first=()=>{$('.ph-ab',ph).textContent='MainActivity';sc.innerHTML=`<div class="frm"><input data-f="name" placeholder="Enter Name" value="Ram Sharma"><input data-f="age" placeholder="Enter Age" inputmode="numeric" value="21"><div class="bts"><button data-a="send">Send</button></div></div>`};
+  sc.onclick=e=>{const a=e.target.dataset.a;if(a==='back'){me.first();me.tb.show('MainActivity.java');return}if(a!=='send')return;const name=$('[data-f=name]',sc).value,age=$('[data-f=age]',sc).value.trim();
+   if(!/^\d+$/.test(age)){me.tb.show('MainActivity.java',['int age=Integer.parseInt(edtAge.getText().toString())']);toast(ph,'Crash: age is not a number');return}
+   $('.ph-ab',ph).textContent='SecondActivity';sc.innerHTML=`<div class="frm"><div style="font-size:18px;white-space:pre-line">Name: ${esc(name)}\nAge: ${+age}</div><div class="bts"><button data-a="back">← Back</button></div></div>`;me.tb.show('SecondActivity.java',X7AS[5][1])};me.first()},
+ step(n,el){const s=X7AS[n]||X7AS[1];if(n<7)this.first();this.tb.show(s[0],s[1])}});
+
+const BOOKS=[[1,'Learn Java','Ram Sharma'],[2,'Android Basics','Sita Karki'],[3,'Swift for Beginners','Hari Thapa']];
+const X7B={'BookDbHelper.java':`public class BookDbHelper extends SQLiteOpenHelper{
+    private static final int DATABASE_VERSION = 1;
+    private static final String DATABASE_NAME = "BookStore";
+
+    public BookDbHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String createQuery="CREATE TABLE Book(book_id INTEGER PRIMARY KEY,"
+                          +"name TEXT,author TEXT)";
+        db.execSQL(createQuery);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int
+               newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS Book");
+        onCreate(db);
+    }
+
+    //code to insert a book
+    public void insertBook(int id,String name,String author){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues contentValues=new ContentValues();
+        contentValues.put("book_id",id);
+        contentValues.put("name",name);
+        contentValues.put("author",author);
+        db.insert("Book",null,contentValues);
+        db.close();
+    }
+
+    //code to select all books
+    public Cursor selectBooks(){
+        SQLiteDatabase db=this.getReadableDatabase();
+        Cursor cursor=db.rawQuery("SELECT * FROM Book",null);
+        return cursor;
+    }
+}`,'BookActivity.java':String.raw`public class BookActivity extends AppCompatActivity {
+    TextView txtBooks;
+    BookDbHelper dbHelper;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_book);
+        txtBooks=findViewById(R.id.txtBooks);
+
+        //connecting to the database
+        dbHelper=new BookDbHelper(this);
+
+        //inserting three book records
+        dbHelper.insertBook(1,"Learn Java","Ram Sharma");
+        dbHelper.insertBook(2,"Android Basics","Sita Karki");
+        dbHelper.insertBook(3,"Swift for Beginners","Hari Thapa");
+
+        //displaying book information
+        String result="";
+        Cursor cursor=dbHelper.selectBooks();
+        while (cursor.moveToNext()){
+            result=result+cursor.getInt(0)+"  "+cursor.getString(1)
+                  +"  "+cursor.getString(2)+"\n";
+        }
+        txtBooks.setText(result);
+    }
+}`,'activity_book.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_margin="5dp"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:id="@+id/txtBooks" />
+</RelativeLayout>`};
+const X7BS=[null,['BookDbHelper.java',null],['BookDbHelper.java',['public class BookDbHelper extends SQLiteOpenHelper','DATABASE_NAME = "BookStore"','super(context, DATABASE_NAME, null, DATABASE_VERSION)']],['BookDbHelper.java',['String createQuery="CREATE TABLE Book(book_id INTEGER PRIMARY KEY,"','+"name TEXT,author TEXT)"','db.execSQL(createQuery)']],['BookDbHelper.java',['public void insertBook','contentValues.put("book_id",id)','contentValues.put("name",name)','contentValues.put("author",author)','db.insert("Book",null,contentValues)']],['BookDbHelper.java',['public Cursor selectBooks','Cursor cursor=db.rawQuery("SELECT * FROM Book",null)','return cursor']],['activity_book.xml',['android:id="@+id/txtBooks"']],['BookActivity.java',['dbHelper=new BookDbHelper(this)','dbHelper.insertBook(1,','dbHelper.insertBook(2,','dbHelper.insertBook(3,']],['BookActivity.java',['Cursor cursor=dbHelper.selectBooks()','while (cursor.moveToNext())','result=result+cursor.getInt(0)','+"  "+cursor.getString(2)','txtBooks.setText(result)']]];
+exam({o:560,q5:true,t:'The BookStore database',paper:TU25,marks:'Question 11 · 10 marks',q:'Provided that a SQLite database named “BookStore” with a table named Book with the following columns (book_id as Integer, name as Text and author as Text). Develop an android application to connect to the database and insert three book records and display the book information.',
+ steps:['<b>Underline the facts:</b> database <b>BookStore</b>, table <b>Book</b>, columns book_id INTEGER, name TEXT, author TEXT. Three jobs: connect, insert three records, display.','<b>Connect:</b> a helper class that extends SQLiteOpenHelper, with DATABASE_NAME = "BookStore".','<b>onCreate():</b> CREATE TABLE Book with the three columns.','<b>insertBook():</b> ContentValues with the three column names, then db.insert().','<b>selectBooks():</b> rawQuery with SELECT * FROM Book, return the Cursor.','<b>Layout:</b> one TextView to show the books.','<b>Activity, part 1:</b> create the helper and call insertBook() three times.','<b>Activity, part 2:</b> loop over the Cursor, build one line per book, put the text in the TextView.'],
+ tip:'Use exactly the names given in the question. book_id is made the PRIMARY KEY here, so running the app a second time does not add the same three books again.',
+ r:`<div class="two"><div class="stage"><div id="e7bF" class="lowcode"></div><div class="card"><h3>Database BookStore · table Book</h3><div id="e7bT"></div></div></div>${phone('pe7b','BookActivity')}</div>`,
+ init(el){this.tb=tabsBox(el,'e7bF',X7B)},
+ step(n,el){const s=X7BS[n]||X7BS[1];this.tb.show(s[0],s[1]);const k=n>=7?3:0;
+  $('#e7bT',el).innerHTML=n<3?'<span class="sm mu">The table does not exist yet.</span>':'<table class="dbt"><tr><th>book_id</th><th>name</th><th>author</th></tr>'+(BOOKS.slice(0,k).map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">no rows</td></tr>')+'</table>';
+  $('#pe7b .ph-sc',el).innerHTML=n>=8?`<div style="padding:10px;font-size:15px;white-space:pre-line">${BOOKS.map(b=>b.join('  ')).join('\n')}</div>`:'<div class="empty">'+(n>=6?'Empty TextView':'Nothing on screen yet')+'</div>'}});
+
+/* short questions + XML vs JSON */
+S({o:570,k:'Exam questions · short answers',t:'Short questions from a past paper, with answers',wide:true,
+ l:`<p class="sm mu">${MG22}. Try to answer first, then open each one.</p>
+ ${xd('Which feature of SQLite signifies storage for Mobile Application Development?','2 marks','<p>SQLite is a <b>lightweight, serverless, embedded</b> database. It needs no configuration and no separate server process, and it keeps the whole database in <b>a single file on the device</b>. It comes with the Android OS, so an app can store persistent data locally.</p>')}
+ ${xd('What are the parameters used in insert() method?','2 marks','<p><code>long insert(String table, String nullColumnHack, ContentValues values)</code></p><p><b>table</b>: the name of the table. <b>nullColumnHack</b>: usually null; it controls what happens when the values are empty. <b>values</b>: a ContentValues object holding column-name → value pairs for the new row.</p><p>It returns the row id of the new row, or -1 if an error occurred.</p>')}
+ ${xd('Write the syntax of query() method.','2 marks','<p><code>Cursor query(String table, String[] columns, String selection, String[] selectionArgs, String groupBy, String having, String orderBy)</code></p><p>Example: <code>db.query("mytable", null, "id=?", new String[]{"1"}, null, null, null);</code></p><p>It returns a <b>Cursor</b> over the result set. The unit uses <code>rawQuery()</code>, which takes the SQL text directly; query() builds the same SELECT from its parts.</p>')}
+ ${xd('Write the syntax of JSON.','2 marks','<p>A JSON object is written inside curly braces as <b>"key" : value</b> pairs separated by commas:</p><p><code>{ "sid" : "111", "name" : "Raazu Poudel", "address" : "Birtamode" }</code></p><p>A list of values is written in square brackets: <code>[ {…}, {…} ]</code>. Keys are always in double quotes.</p>')}
+ ${xd('How do we identify the current user location?','2 marks','<p>Add the permission <code>ACCESS_FINE_LOCATION</code> (or ACCESS_COARSE_LOCATION) to the manifest and ask the user for it. Then request the position from the location service: the <b>FusedLocationProviderClient</b> of Google Play services (<code>getLastLocation()</code>), or Android’s <b>LocationManager</b>. The result gives a latitude and a longitude.</p><p class="mu">Location classes go beyond this unit; the permission is the same one used for the map.</p>')}
+ ${xd('With the help of the java code, explain how maps can be added to the app.','5 marks','<p><b>1.</b> Get an API key from the Google console and enable the Maps API. <b>2.</b> Add the location permission and the key (meta-data) to the manifest. <b>3.</b> Add the play-services-maps dependency. <b>4.</b> Put a SupportMapFragment in the layout. <b>5.</b> In the activity implement <b>OnMapReadyCallback</b>, call <code>getMapAsync(this)</code>, and in <code>onMapReady()</code> use addMarker(), moveCamera() and animateCamera().</p><p><button class="pill sm" data-go="Google Maps">Open the Google Maps part for the full code</button></p>')}`,
+ r:`${xq(MG22,'15 marks','Differentiate and compare between XML &amp; JSON with example.')}
+ <table style="margin-top:8px"><tr><th></th><th>XML</th><th>JSON</th></tr>
+ <tr><td>Full form</td><td>eXtensible Markup Language</td><td>JavaScript Object Notation</td></tr>
+ <tr><td>How data is written</td><td>Inside opening and closing <b>tags</b></td><td>As <b>"key" : value</b> pairs inside { }</td></tr>
+ <tr><td>Size</td><td>Longer: every value needs two tags</td><td>Shorter and lightweight; much less formatting</td></tr>
+ <tr><td>Data types</td><td>Everything is text</td><td>Strings, numbers, true/false, null, objects and arrays</td></tr>
+ <tr><td>Lists</td><td>No array type; you repeat a tag</td><td>Built-in arrays with [ ]</td></tr>
+ <tr><td>Comments</td><td>Supported: &lt;!-- … --&gt;</td><td>Not supported</td></tr>
+ <tr><td>Extra features</td><td>Attributes and namespaces</td><td>None: only keys and values</td></tr>
+ <tr><td>Reading it in Android</td><td>Needs an XML parser</td><td>JSONObject and JSONArray, a few lines</td></tr>
+ <tr><td>Typical use</td><td>Documents, configuration, Android layouts, SOAP</td><td>Exchanging data between a server and an app (REST)</td></tr></table>
+ <div class="g2" style="margin-top:8px"><div><div class="sm mu">The same student as XML</div><div class="jt">&lt;student&gt;
+  &lt;sid&gt;111&lt;/sid&gt;
+  &lt;name&gt;Raazu Poudel&lt;/name&gt;
+  &lt;address&gt;Birtamode&lt;/address&gt;
+&lt;/student&gt;</div></div><div><div class="sm mu">and as JSON</div><div class="jt">{
+  "sid" : "111",
+  "name" : "Raazu Poudel",
+  "address" : "Birtamode"
+}</div></div></div>`,
+ init(el){$$('[data-go]',el).forEach(b=>b.onclick=()=>goSec(b.dataset.go))}});
+
+const X7D={'MyDbHelper.java':`public class MyDbHelper extends SQLiteOpenHelper{
+    private static final int DATABASE_VERSION = 1;
+    private static final String DATABASE_NAME = "mydb";
+
+    public MyDbHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE student(regno INTEGER PRIMARY KEY,"
+                  +"name TEXT,address TEXT)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int
+               newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS student");
+        onCreate(db);
+    }
+
+    //code to delete a student
+    public void deleteStudent(String regno) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        //deleting row
+        db.delete("student","regno=?",new String[]{regno});
+        db.close();
+    }
+}`,'DeleteActivity.java':`public class DeleteActivity extends AppCompatActivity {
+    EditText edtRegno;
+    Button btnDelete;
+    MyDbHelper myDbHelper;
+    @Override
+    protected void onCreate(Bundle b){
+        super.onCreate(b);
+        setContentView(R.layout.activity_delete);
+        myDbHelper=new MyDbHelper(this);
+        edtRegno=findViewById(R.id.edtRegno);
+        btnDelete=findViewById(R.id.btnDelete);
+
+        btnDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String regno=edtRegno.getText().toString();
+                //calling delete function
+                myDbHelper.deleteStudent(regno);
+                Toast.makeText(getApplicationContext(),"Student Deleted !",
+                       Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}`,'activity_delete.xml':`<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_margin="5dp"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Reg No"
+        android:inputType="number"
+        android:id="@+id/edtRegno" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/edtRegno"
+        android:id="@+id/btnDelete"
+        android:text="Delete" />
+</RelativeLayout>`};
+exam({o:580,t:'Delete a student by registration number',paper:MG22,marks:'Question 20 · 5 marks',q:'Write a java and xml code to delete the details of student from sqlite table student(regno, name, address) whose regno is given.',
+ steps:['<b>What is asked:</b> XML for the screen, and Java that deletes one row. The table and its columns are given: use those names.','<b>XML:</b> one EditText for the regno and one Delete button.','<b>Helper method:</b> <code>db.delete("student","regno=?",new String[]{regno})</code>. The ? is replaced by the value.','<b>Activity:</b> on click, read the regno and call the helper method, then show a Toast.','<b>Try it:</b> type a regno on the phone and press Delete.'],
+ tip:'The heart of the answer is the db.delete() line. Explain its three arguments: table name, where clause, and the values for the question marks.',
+ r:`<div class="two"><div class="stage"><div id="e7dF" class="lowcode"></div><div class="card"><h3>Table student</h3><div id="e7dT"></div></div></div>${phone('pe7d','DeleteActivity')}</div>`,
+ init(el){const me=this,ph=$('#pe7d',el),sc=$('.ph-sc',ph);me.tb=tabsBox(el,'e7dF',X7D);me.R=[[101,'Ram','Birtamode'],[102,'Sita','Kathmandu'],[103,'Hari','Pokhara']];
+  me.T=()=>$('#e7dT',el).innerHTML='<table class="dbt"><tr><th>regno</th><th>name</th><th>address</th></tr>'+(me.R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">no rows</td></tr>')+'</table>';
+  sc.innerHTML=`<div class="frm"><input data-f="r" placeholder="Enter Reg No" inputmode="numeric"><div class="bts"><button data-a="del">Delete</button><button data-a="rs">Reset table</button></div></div>`;
+  sc.onclick=e=>{const a=e.target.dataset.a;if(a==='rs'){me.R=[[101,'Ram','Birtamode'],[102,'Sita','Kathmandu'],[103,'Hari','Pokhara']];me.T();return}if(a!=='del')return;const r=$('[data-f=r]',sc).value.trim(),i=me.R.findIndex(x=>String(x[0])===r);if(i>=0)me.R.splice(i,1);me.T();me.tb.show('MyDbHelper.java',['db.delete("student","regno=?",new String[]{regno})']);toast(ph,'Student Deleted !')};me.T()},
+ step(n,el){const m=[null,['MyDbHelper.java',null],['activity_delete.xml',['android:id="@+id/edtRegno"','android:id="@+id/btnDelete"']],['MyDbHelper.java',['public void deleteStudent','db.delete("student","regno=?",new String[]{regno})']],['DeleteActivity.java',['String regno=edtRegno.getText().toString()','myDbHelper.deleteStudent(regno)','Toast.makeText(getApplicationContext(),"Student Deleted !"']],['DeleteActivity.java',null]][n]||['MyDbHelper.java',null];this.tb.show(m[0],m[1])}});
+/* ---------- engine ---------- */
+SL.sort((a,b)=>a.o-b.o);
+SL.forEach(s=>{s.sec=SECN.filter(x=>s.o>=x[0]).pop()[1]});
+let CUR=-1,ST=0;const deck=$('#deck');
+deck.innerHTML=SL.map((s,i)=>`<section class="sl${s.q5?' q5s':s.wide?' wide':''}${s.full?' full':''}" data-i="${i}"><div><div class="kick">${s.k}</div><h1>${s.t}</h1>${s.l}</div>${s.full?'':`<div class="stage">${s.r}</div>`}</section>`).join('');
+const EL=$$('.sl');$('#dots').innerHTML=SL.map((s,i)=>`<button data-i="${i}" title="${esc(s.sec+' · '+s.t)}"></button>`).join('');
+$('#secs').innerHTML=SECN.slice(1).map(x=>`<button data-s="${x[1]}">${x[1]}</button>`).join('');
+function goSec(n){const i=SL.findIndex(s=>s.sec===n);if(i>=0)go(i)}
+SL.forEach((s,i)=>{try{s.init&&s.init(EL[i])}catch(e){console.error('init',i,s.t,e)}});
+function paint(fwd){const s=SL[CUR],el=EL[CUR];$$('[data-s]',el).forEach(x=>{const n=+x.dataset.s;x.classList.toggle('show',ST>=n);x.classList.toggle('now',ST===n)});
+  try{const p=s.step&&s.step(ST,el,!!fwd);if(p&&p.catch)p.catch(e=>console.error('step',s.t,e))}catch(e){console.error('step',s.t,e)}
+  $('#cnt').textContent=(CUR+1)+' / '+SL.length+(s.steps?' · step '+ST+' of '+s.steps:'');$$('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===CUR);b.classList.toggle('done',i<CUR)});
+  $$('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s.sec));
+  $('#next').textContent=s.steps&&ST<s.steps?'Next step ›':CUR<SL.length-1?'Next slide ›':'End';$('#prev').disabled=CUR===0&&ST===0}
+function go(i,atEnd){i=Math.max(0,Math.min(SL.length-1,i));if(CUR>=0&&SL[CUR].leave)try{SL[CUR].leave(EL[CUR])}catch(e){}CUR=i;ST=atEnd?(SL[i].steps||0):0;EL.forEach((e,k)=>e.classList.toggle('on',k===i));EL[i].scrollTop=0;paint(false)}
+function next(){const s=SL[CUR];if(s.steps&&ST<s.steps){ST++;paint(true)}else if(CUR<SL.length-1)go(CUR+1)}
+function prev(){if(ST>0){ST--;paint(false)}else if(CUR>0)go(CUR-1,true)}
+$('#next').onclick=next;$('#prev').onclick=prev;$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#secs').onclick=e=>{const b=e.target.closest('button');if(b)goSec(b.dataset.s)};
+/* keys: a text box keeps its keys; a slider keeps the arrows; everything else moves the deck */
+addEventListener('keydown',e=>{const t=e.target,tg=t.tagName,txt=tg==='TEXTAREA'||tg==='SELECT'||(tg==='INPUT'&&!/range|checkbox/.test(t.type));if(txt||e.ctrlKey||e.metaKey||e.altKey)return;const rng=tg==='INPUT'&&t.type==='range';
+  if(e.key==='PageDown'||(!rng&&(e.key==='ArrowRight'||e.key===' '))){e.preventDefault();next()}else if(e.key==='PageUp'||(!rng&&e.key==='ArrowLeft')){e.preventDefault();prev()}else if(e.key==='f'||e.key==='F')fs()});
+/* after a tap, give the keyboard back to the deck so a clicker never gets stuck on a control */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&b.blur)b.blur()});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[type=range],input[type=checkbox],select'))t.blur()});
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='light'?'dark':'light'};
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}}
+$('#fsB').onclick=fs;
+/* fit the whole deck to the screen: designed at 1440 x 810, scaled up for a smart board */
+let ZM=1;const BW=1440,BH=810;
+function fit(){const W=window.innerWidth||BW,H=window.innerHeight||BH,b=document.body;let z=(W<1000?1:Math.max(.55,Math.min(W/BW,H/BH)))*ZM;
+  b.style.width=(W/z)+'px';b.style.height=(H/z)+'px';
+  if(window.CSS&&CSS.supports&&CSS.supports('zoom','1')){b.style.zoom=z;b.style.transform=''}else{b.style.transformOrigin='0 0';b.style.transform='scale('+z+')'}
+  $('#zmV').textContent=Math.round(ZM*100)+'%'}
+$('#zmP').onclick=()=>{ZM=Math.min(1.6,+(ZM+.1).toFixed(2));fit()};$('#zmM').onclick=()=>{ZM=Math.max(.7,+(ZM-.1).toFixed(2));fit()};
+addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);fit();
+go(0);
+
+</script>
+</body>
+</html>
